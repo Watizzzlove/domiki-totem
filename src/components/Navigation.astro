@@ -25,56 +25,54 @@ const contactsHref = '#footer';
 ---
 
 <header class="site-nav" data-site-nav>
-  <div class="site-nav__capsule" data-nav-capsule>
-    <div class="site-nav__inner">
-      <a href={withBase('/')} class="site-nav__logo" aria-label="База отдыха ТОТЕМ — на главную">
-        <img src={withBase('/assets/brand/logo-light.svg')} alt="Логотип ТОТЕМ" width="74" height="63" />
+  <div class="site-nav__capsule">
+    <a href={withBase('/')} class="site-nav__logo" aria-label="База отдыха ТОТЕМ — на главную">
+      <img src={withBase('/assets/brand/logo-light.svg')} alt="Логотип ТОТЕМ" width="74" height="63" />
+    </a>
+
+    <nav class="site-nav__links" aria-label="Основная навигация">
+      <a href={cabinsHref} class="site-nav__link">ДОМИКИ</a>
+      <a
+        href={territoryHref}
+        class:list={['site-nav__link', { 'is-active': activePage === 'territory' }]}
+        aria-current={activePage === 'territory' ? 'page' : undefined}
+      >
+        ТЕРРИТОРИЯ
       </a>
+      <a href={docsHref} class="site-nav__link" data-open-legal="docs">ДОКУМЕНТЫ</a>
+      <a href={contactsHref} class="site-nav__link">КОНТАКТЫ</a>
+    </nav>
 
-      <nav class="site-nav__links" aria-label="Основная навигация">
-        <a href={cabinsHref} class="site-nav__link">ДОМИКИ</a>
-        <a
-          href={territoryHref}
-          class:list={['site-nav__link', { 'is-active': activePage === 'territory' }]}
-          aria-current={activePage === 'territory' ? 'page' : undefined}
-        >
-          ТЕРРИТОРИЯ
-        </a>
-        <a href={docsHref} class="site-nav__link" data-open-legal="docs">ДОКУМЕНТЫ</a>
-        <a href={contactsHref} class="site-nav__link">КОНТАКТЫ</a>
-      </nav>
-
-      <div class="site-nav__actions">
-        <Button
-          variant="light"
-          label="ЗАБРОНИРОВАТЬ"
-          action="open-booking"
-          class="site-nav__book-btn"
-        />
-        <button
-          type="button"
-          class="site-nav__burger"
-          data-burger-open
-          aria-label="Открыть меню навигации"
-          aria-expanded="false"
-          aria-controls="totem-burger-overlay"
-        >
-          <Icon name="burger" theme="light" size={27} class="site-nav__burger-icon" />
-        </button>
-      </div>
+    <div class="site-nav__actions">
+      <Button
+        variant="light"
+        label="ЗАБРОНИРОВАТЬ"
+        action="open-booking"
+        class="site-nav__book-btn"
+      />
+      <button
+        type="button"
+        class="site-nav__burger"
+        data-burger-open
+        aria-label="Открыть меню навигации"
+        aria-expanded="false"
+        aria-controls="totem-burger-overlay"
+      >
+        <Icon name="burger" theme="light" size={27} class="site-nav__burger-icon" />
+      </button>
     </div>
-
-    <button
-      type="button"
-      class="site-nav__chevron"
-      data-nav-expand
-      aria-label="Развернуть меню навигации"
-      aria-expanded="false"
-      tabindex="-1"
-    >
-      <Icon name="chevron-down" theme="light" size={20} class="site-nav__chevron-icon" />
-    </button>
   </div>
+
+  <button
+    type="button"
+    class="site-nav__pill"
+    data-nav-expand
+    aria-label="Развернуть меню навигации"
+    aria-expanded="false"
+    tabindex="-1"
+  >
+    <Icon name="chevron-down" theme="light" size={20} class="site-nav__pill-icon" />
+  </button>
 </header>
 
 <div
@@ -141,7 +139,7 @@ const contactsHref = '#footer';
     right: 0;
     margin-inline: auto;
     width: 100%;
-    max-width: 144rem;
+    max-width: min(144rem, 100vw);
     z-index: var(--z-header);
     display: flex;
     justify-content: center;
@@ -151,7 +149,6 @@ const contactsHref = '#footer';
 
   .site-nav__capsule {
     --ease-morph: cubic-bezier(0.32, 0.72, 0, 1);
-    position: relative;
     pointer-events: auto;
     width: 100%;
     max-width: 100%;
@@ -159,81 +156,68 @@ const contactsHref = '#footer';
     height: 5.4rem;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 0.8rem;
     padding: 0.8rem 1.2rem 0.8rem 0.8rem;
     background-color: var(--totem-blur-img-darker);
     backdrop-filter: blur(1.2rem);
     -webkit-backdrop-filter: blur(1.2rem);
     border-radius: var(--radius-header);
     box-shadow: var(--totem-shadow-header);
-    overflow: hidden;
-    transition:
-      width 520ms var(--ease-morph),
-      height 520ms var(--ease-morph),
-      padding 520ms var(--ease-morph);
-    will-change: width, height;
-  }
-
-  .site-nav__inner {
-    width: 100%;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.8rem;
+    transform-origin: top center;
+    transform: translate3d(0, 0, 0) scale(1);
     opacity: 1;
-    transform: scale(1);
     transition:
-      opacity 260ms ease 140ms,
-      transform 460ms var(--ease-morph) 60ms;
-    will-change: opacity, transform;
+      transform 380ms var(--ease-morph),
+      opacity 260ms ease;
+    will-change: transform, opacity;
   }
 
-  .site-nav__chevron {
+  .site-nav__pill {
+    --ease-morph: cubic-bezier(0.32, 0.72, 0, 1);
     position: absolute;
-    inset: 0;
-    display: flex;
+    top: 0;
+    left: 50%;
+    transform: translate3d(-50%, -115%, 0) scale(0.88);
+    opacity: 0;
+    pointer-events: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transform: scale(0.6);
-    pointer-events: none;
+    padding: 0.6rem 2.4rem;
+    background-color: var(--totem-blur-img-darker);
+    backdrop-filter: blur(1.2rem);
+    -webkit-backdrop-filter: blur(1.2rem);
+    border-radius: var(--radius-header);
+    box-shadow: var(--totem-shadow-header);
     cursor: pointer;
     transition:
-      opacity 160ms ease,
-      transform 280ms var(--ease-morph);
-    will-change: opacity, transform;
+      transform 380ms var(--ease-morph),
+      opacity 240ms ease;
+    will-change: transform, opacity;
   }
 
-  .site-nav__chevron-icon {
+  .site-nav__pill-icon {
     width: 1.6rem;
     height: 1.6rem;
     display: block;
   }
 
   .site-nav.is-collapsed .site-nav__capsule {
-    width: 6.4rem;
-    height: 2.8rem;
-    padding: 0;
-    cursor: pointer;
-  }
-
-  .site-nav.is-collapsed .site-nav__inner {
+    transform: translate3d(0, -115%, 0) scale(0.92);
     opacity: 0;
-    transform: scale(0.92);
     pointer-events: none;
-    transition:
-      opacity 160ms ease,
-      transform 320ms var(--ease-morph);
   }
 
-  .site-nav.is-collapsed .site-nav__chevron {
+  .site-nav.is-collapsed .site-nav__pill {
+    transform: translate3d(-50%, 0, 0) scale(1);
     opacity: 1;
-    transform: scale(1);
     pointer-events: auto;
-    transition:
-      opacity 240ms ease 180ms,
-      transform 420ms var(--ease-morph) 140ms;
+  }
+
+  :global(.site-nav__book-btn) {
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   .site-nav__logo {
@@ -285,23 +269,18 @@ const contactsHref = '#footer';
     .site-nav__capsule {
       width: min(64.8rem, 100%);
       height: 6.8rem;
+      justify-content: center;
+      gap: 2.4rem;
       padding: 0.8rem 1.6rem;
     }
 
-    .site-nav__inner {
-      justify-content: center;
-      gap: 2.4rem;
+    .site-nav__pill {
+      padding: 0.4rem 4.8rem;
     }
 
-    .site-nav__chevron-icon {
+    .site-nav__pill-icon {
       width: 2rem;
       height: 2rem;
-    }
-
-    .site-nav.is-collapsed .site-nav__capsule {
-      width: 11.6rem;
-      height: 2.8rem;
-      padding: 0;
     }
 
     .site-nav__logo {
@@ -345,17 +324,12 @@ const contactsHref = '#footer';
     .site-nav__capsule {
       width: min(93.6rem, 100%);
       height: 8.7rem;
+      gap: 4.8rem;
       padding: 1.2rem 2.4rem;
     }
 
-    .site-nav__inner {
-      gap: 4.8rem;
-    }
-
-    .site-nav.is-collapsed .site-nav__capsule {
-      width: 14.8rem;
-      height: 2.8rem;
-      padding: 0;
+    .site-nav__pill {
+      padding: 0.4rem 6.4rem;
     }
 
     .site-nav__logo {

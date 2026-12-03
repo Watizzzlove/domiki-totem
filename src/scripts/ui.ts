@@ -149,18 +149,18 @@ function initGlobalActions(): void {
 
 function initHeaderScrollBehavior(): void {
   const nav = document.querySelector<HTMLElement>('[data-site-nav]');
-  const capsule = nav?.querySelector<HTMLElement>('[data-nav-capsule]');
   const pill = nav?.querySelector<HTMLButtonElement>('[data-nav-expand]');
-  if (!nav || !capsule || !pill) return;
+  if (!nav || !pill) return;
 
-  const TOP_LOCK_Y = 72;
-  const COLLAPSE_DELTA = 18;
-  const EXPAND_DELTA = 14;
+  const TOP_LOCK_Y = 48;
+  const COLLAPSE_DELTA = 10;
+  const EXPAND_DELTA = 10;
 
   let isCollapsed = false;
   let lastY = window.scrollY || window.pageYOffset || 0;
   let accDelta = 0;
   let lastDir: 1 | -1 | 0 = 0;
+  let ticking = false;
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   const setCollapsed = (next: boolean) => {
@@ -178,21 +178,15 @@ function initHeaderScrollBehavior(): void {
     setCollapsed(false);
   };
 
-  capsule.addEventListener('pointerenter', (event) => {
+  pill.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse' && canHover.matches) {
       expandManually();
     }
   });
 
-  capsule.addEventListener('click', (event) => {
-    if (!isCollapsed) return;
-    event.preventDefault();
-    expandManually();
-  });
-
   pill.addEventListener('click', expandManually);
 
-  subscribeScroll((currentY) => {
+  const handleScrollPosition = (currentY: number) => {
     if (document.body.classList.contains('is-locked')) {
       lastY = currentY;
       return;
@@ -224,7 +218,22 @@ function initHeaderScrollBehavior(): void {
       accDelta = 0;
       setCollapsed(false);
     }
-  });
+  };
+
+  subscribeScroll(handleScrollPosition);
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        handleScrollPosition(window.scrollY || window.pageYOffset || 0);
+      });
+    },
+    { passive: true }
+  );
 }
 
 function initRevealFooter(): void {

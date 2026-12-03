@@ -6,6 +6,12 @@
   padding: 0;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   font-family: var(--font-main);
   font-weight: 400;
@@ -13,8 +19,8 @@ body {
   line-height: var(--lh-p-big);
   color: var(--totem-spruce);
   background-color: var(--totem-beige-light);
-  overflow-x: clip;
-  min-height: 100dvh;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 section[id],
@@ -48,6 +54,7 @@ body.is-locked {
   max-width: 144rem;
   margin-inline: auto;
   position: relative;
+  overflow-x: clip;
   background-color: var(--totem-beige-light);
 }
 

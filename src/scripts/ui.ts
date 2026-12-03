@@ -5,7 +5,7 @@ import {
   focusFirstInteractive,
   trapFocusInModal,
 } from './runtime';
-import { scrollToTarget, subscribeScroll } from './smooth-scroll';
+import { scrollToTarget } from './smooth-scroll';
 import { withBase } from '../lib/base';
 
 function initBurgerMenu(): void {
@@ -219,8 +219,6 @@ function initHeaderScrollBehavior(): void {
       setCollapsed(false);
     }
   };
-
-  subscribeScroll(handleScrollPosition);
 
   window.addEventListener(
     'scroll',

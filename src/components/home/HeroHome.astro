@@ -1,0 +1,153 @@
+---
+import BookingSearch from '../BookingSearch.astro';
+import { defaultContent } from '../../lib/content';
+import { phpBind } from '../../lib/php-bridge';
+
+const { homePage } = defaultContent;
+
+const title1 = phpBind('homePage.heroTitleLine1', homePage.heroTitleLine1);
+const title2 = phpBind('homePage.heroTitleLine2', homePage.heroTitleLine2);
+const title3 = phpBind('homePage.heroTitleLine3', homePage.heroTitleLine3);
+const subtitle = phpBind('homePage.heroSubtitle', homePage.heroSubtitle);
+const heroImg = phpBind('homePage.heroImage', homePage.heroImage, 'url');
+const heroAlt = phpBind('homePage.heroImageAlt', homePage.heroImageAlt, 'attr');
+---
+
+<section class="hero-home">
+  <div class="hero-home__bg skeleton-surface skeleton-surface--dark" aria-hidden="true">
+    <img
+      src={heroImg}
+      alt={heroAlt}
+      class="hero-home__img"
+      fetchpriority="high"
+      decoding="sync"
+    />
+    <div class="hero-home__scrim"></div>
+  </div>
+
+  <div class="hero-home__spacer" aria-hidden="true"></div>
+
+  <div class="hero-home__content">
+    <h1 class="hero-home__title">
+      <span class="hero-home__line" set:html={title1} />
+      <span class="hero-home__line" set:html={title2} />
+      <span class="hero-home__line" set:html={title3} />
+    </h1>
+
+    <p class="hero-home__subtitle" set:html={subtitle} />
+  </div>
+
+  <BookingSearch class="hero-home__booking" />
+</section>
+
+<style>
+  .hero-home {
+    position: relative;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 3.2rem;
+    overflow: clip;
+  }
+
+  .hero-home__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-home__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .hero-home__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 30, 23, 0.34) 0%,
+      rgba(18, 30, 23, 0.18) 45%,
+      rgba(18, 30, 23, 0.42) 100%
+    );
+    pointer-events: none;
+  }
+
+  .hero-home__spacer {
+    height: 6.4rem;
+    flex-shrink: 0;
+  }
+
+  .hero-home__content {
+    position: relative;
+    z-index: 2;
+    padding: 2.4rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    width: 100%;
+  }
+
+  .hero-home__title {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: var(--fs-h1);
+    line-height: var(--lh-h1);
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  .hero-home__line {
+    display: block;
+  }
+
+  .hero-home__subtitle {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-white);
+    max-width: 50.4rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero-home {
+      padding-bottom: 4.8rem;
+    }
+
+    .hero-home__spacer {
+      height: 8.4rem;
+    }
+
+    .hero-home__content {
+      padding: 2.4rem;
+      gap: 2.4rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-home {
+      min-height: 90rem;
+      padding-bottom: 12.8rem;
+    }
+
+    .hero-home__spacer {
+      height: 11.2rem;
+    }
+
+    .hero-home__content {
+      padding: 3.2rem;
+      gap: 4.8rem;
+      max-width: 123.2rem;
+    }
+
+    .hero-home__subtitle {
+      padding-left: 1.6rem;
+      max-width: 52rem;
+    }
+  }
+</style>

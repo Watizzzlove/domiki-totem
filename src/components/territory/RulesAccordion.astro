@@ -1,0 +1,270 @@
+---
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import { defaultContent } from '../../lib/content';
+import { phpBind, isPhpBuild } from '../../lib/php-bridge';
+import { withBase } from '../../lib/base';
+
+const { territoryPage } = defaultContent;
+const bgImg = phpBind('territoryPage.rulesBgImage', territoryPage.rulesBgImage, 'url');
+const bgAlt = phpBind('territoryPage.rulesBgImageAlt', territoryPage.rulesBgImageAlt, 'attr');
+const phpDynamicRules = isPhpBuild()
+  ? `<?php foreach (($TOTEM_DATA['territoryPage']['rules'] ?? []) as $rule): $isOpen = !empty($rule['defaultOpen']); ?>
+      <article class="rule-card<?php echo $isOpen ? ' is-open' : ''; ?>" data-rule-item>
+        <button type="button" class="rule-card__header" data-rule-toggle aria-expanded="<?php echo $isOpen ? 'true' : 'false'; ?>">
+          <img src="<?php echo totem_url((string)($rule['icon'] ?? '/assets/icons/forest-clock-light.svg')); ?>" alt="" class="rule-card__icon" width="36" height="36" loading="lazy" />
+          <span class="rule-card__title"><?php echo totem_e((string)($rule['title'] ?? '')); ?></span>
+          <img src="/assets/icons/chevron-down-brand.svg" alt="" class="rule-card__chevron" width="20" height="20" aria-hidden="true" />
+        </button>
+        <div class="rule-card__body-wrap" data-rule-body aria-hidden="<?php echo $isOpen ? 'false' : 'true'; ?>">
+          <div class="rule-card__body-inner">
+            <p class="rule-card__body"><?php echo totem_e((string)($rule['body'] ?? '')); ?></p>
+          </div>
+        </div>
+      </article>
+    <?php endforeach; ?>`
+  : '';
+---
+
+<section id="rules" class="rules-section">
+  <div class="rules-section__bg" aria-hidden="true">
+    <img src={bgImg} alt={bgAlt} loading="lazy" decoding="async" />
+    <div class="rules-section__scrim"></div>
+  </div>
+
+  <div class="rules-section__inner">
+    <div class="rules-section__manifesto">
+      <Heading
+        titleLine1={territoryPage.rulesHeadingLine1}
+        titleLine2={territoryPage.rulesHeadingLine2}
+        description={territoryPage.rulesDescription}
+        titleLine1Bind="territoryPage.rulesHeadingLine1"
+        titleLine2Bind="territoryPage.rulesHeadingLine2"
+        descriptionBind="territoryPage.rulesDescription"
+        layout="stack"
+        theme="light"
+      />
+
+      <Button
+        variant="light"
+        label={territoryPage.rulesCtaLabel}
+        bindPath="territoryPage.rulesCtaLabel"
+        action="open-booking"
+        class="rules-section__cta"
+      />
+    </div>
+
+    <div class="rules-list" data-rules-accordion>
+      {phpDynamicRules ? (
+        <Fragment set:html={phpDynamicRules} />
+      ) : (
+        territoryPage.rules.map((rule, idx) => (
+          <article class:list={['rule-card', { 'is-open': rule.defaultOpen }]} data-rule-item>
+            <button
+              type="button"
+              class="rule-card__header"
+              data-rule-toggle
+              aria-expanded={rule.defaultOpen ? 'true' : 'false'}
+            >
+              <img src={rule.icon} alt="" class="rule-card__icon" width="36" height="36" loading="lazy" />
+              <span class="rule-card__title" set:html={phpBind(`territoryPage.rules.${idx}.title`, rule.title)} />
+              <img src={withBase('/assets/icons/chevron-down-brand.svg')} alt="" class="rule-card__chevron" width="20" height="20" aria-hidden="true" />
+            </button>
+
+            <div class="rule-card__body-wrap" data-rule-body aria-hidden={rule.defaultOpen ? 'false' : 'true'}>
+              <div class="rule-card__body-inner">
+                <p class="rule-card__body" set:html={phpBind(`territoryPage.rules.${idx}.body`, rule.body)} />
+              </div>
+            </div>
+          </article>
+        ))
+      )}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .rules-section {
+    position: relative;
+    width: 100%;
+    padding: 4.8rem 1.6rem;
+    overflow: hidden;
+  }
+
+  .rules-section__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .rules-section__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rules-section__scrim {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.36);
+  }
+
+  .rules-section__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    width: 100%;
+  }
+
+  .rules-section__manifesto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+    width: 100%;
+  }
+
+  :global(.rules-section__cta) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  .rule-card {
+    backdrop-filter: blur(1.2rem);
+    -webkit-backdrop-filter: blur(1.2rem);
+    background-color: var(--totem-blur-coniferous);
+    border-radius: var(--radius-panel);
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rule-card__header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-align: left;
+  }
+
+  .rule-card__icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    flex-shrink: 0;
+  }
+
+  .rule-card__title {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: var(--fs-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    line-height: 1.2;
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  .rule-card__chevron {
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-shrink: 0;
+    transition: transform 280ms var(--ease-out-expo);
+  }
+
+  .rule-card.is-open .rule-card__chevron {
+    transform: rotate(180deg);
+  }
+
+  .rule-card__body-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 320ms var(--ease-out-expo);
+  }
+
+  .rule-card.is-open .rule-card__body-wrap {
+    grid-template-rows: 1fr;
+  }
+
+  .rule-card__body-inner {
+    overflow: hidden;
+  }
+
+  .rule-card__body {
+    padding-top: 1rem;
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-soft-coniferous);
+  }
+
+  /* Tablet >= 640px */
+  @media (min-width: 640px) {
+    .rules-section {
+      padding: 6.4rem 1.6rem;
+    }
+
+    :global(.rules-section__cta) {
+      width: auto;
+    }
+
+    .rule-card {
+      padding: 2rem;
+    }
+
+    .rule-card__icon {
+      width: 3.2rem;
+      height: 3.2rem;
+    }
+  }
+
+  /* Desktop >= 1024px */
+  @media (min-width: 1024px) {
+    .rules-section {
+      padding: 6.4rem 3.2rem 6.4rem 3.2rem;
+    }
+
+    .rules-section__inner {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 2.4rem;
+    }
+
+    .rules-section__manifesto {
+      flex: 1 1 0;
+      min-width: 0;
+      gap: 3.2rem;
+    }
+
+    .rules-list {
+      flex: 1 1 0;
+      min-width: 0;
+      gap: 1.6rem;
+    }
+
+    .rule-card {
+      padding: 2.4rem;
+    }
+
+    .rule-card__icon {
+      width: 3.6rem;
+      height: 3.6rem;
+    }
+
+    .rule-card__chevron {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .rule-card__body {
+      padding-top: 1.2rem;
+    }
+  }
+</style>

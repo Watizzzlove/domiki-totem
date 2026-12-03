@@ -1,0 +1,370 @@
+---
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import { defaultContent } from '../../lib/content';
+import { phpBind } from '../../lib/php-bridge';
+
+const { territoryPage } = defaultContent;
+const elements = territoryPage.elements;
+---
+
+<section id="elements" class="elements-section">
+  <Heading
+    titleLine1={territoryPage.elementsHeadingLine1}
+    titleLine2={territoryPage.elementsHeadingLine2}
+    description={territoryPage.elementsDescription}
+    titleLine1Bind="territoryPage.elementsHeadingLine1"
+    titleLine2Bind="territoryPage.elementsHeadingLine2"
+    descriptionBind="territoryPage.elementsDescription"
+    layout="split"
+    theme="dark"
+  />
+
+  <div class="elements-list">
+    {elements.map((el, idx) => (
+      <>
+        <article id={`element-${el.id}`} class="element-row totem-card-interactive">
+          <div class="element-row__photo-box">
+            <div class="element-row__media skeleton-surface">
+              <img
+                src={phpBind(`territoryPage.elements.${idx}.image`, el.image, 'url')}
+                alt={phpBind(`territoryPage.elements.${idx}.imageAlt`, el.imageAlt, 'attr')}
+                class="element-row__img totem-photo-zoom"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="element-row__overlay" aria-hidden="true"></div>
+
+            <div class="element-metrics">
+              {el.metrics.map((metric, mIdx) => (
+                <div class="element-metric-pill">
+                  <p
+                    class="element-metric-pill__val"
+                    set:html={phpBind(`territoryPage.elements.${idx}.metrics.${mIdx}.value`, metric.value)}
+                  />
+                  <p
+                    class="element-metric-pill__lbl"
+                    set:html={phpBind(`territoryPage.elements.${idx}.metrics.${mIdx}.label`, metric.label)}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="element-row__details">
+            <div class="element-row__copy">
+              <h3 class="element-row__title" set:html={phpBind(`territoryPage.elements.${idx}.title`, el.title)} />
+              <p class="element-row__desc" set:html={phpBind(`territoryPage.elements.${idx}.description`, el.description)} />
+            </div>
+
+            <div class="element-terms">
+              <div class="element-terms__head">
+                <img src={el.icon} alt="" class="element-terms__icon" width="28" height="28" loading="lazy" />
+                <span class="element-terms__title">УСЛОВИЯ ПОЛЬЗОВАНИЯ</span>
+              </div>
+              <p class="element-terms__body" set:html={phpBind(`territoryPage.elements.${idx}.terms`, el.terms)} />
+            </div>
+          </div>
+        </article>
+
+        {idx === 2 && (
+          <div class="elements-cta-wrap">
+            <Button
+              variant="dark"
+              label={territoryPage.elementsCtaMidLabel}
+              bindPath="territoryPage.elementsCtaMidLabel"
+              action="open-booking"
+              class="elements-cta"
+            />
+          </div>
+        )}
+      </>
+    ))}
+  </div>
+
+  <div class="elements-cta-wrap">
+    <Button
+      variant="dark"
+      label={territoryPage.elementsCtaEndLabel}
+      bindPath="territoryPage.elementsCtaEndLabel"
+      action="open-booking"
+      class="elements-cta"
+    />
+  </div>
+</section>
+
+<style>
+  .elements-section {
+    background-color: var(--totem-beige-light);
+    padding: 4.8rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    width: 100%;
+  }
+
+  .elements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    padding-inline: 0.4rem;
+    width: 100%;
+  }
+
+  .element-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    width: 100%;
+  }
+
+  .element-row__photo-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 328 / 260;
+    border-radius: var(--radius-card);
+    padding: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+
+  .element-row__media {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .element-row__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .element-row__overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--totem-blur-img-darker);
+    pointer-events: none;
+  }
+
+  .element-metrics {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.2rem;
+    width: 100%;
+  }
+
+  .element-metric-pill {
+    backdrop-filter: blur(1.2rem);
+    -webkit-backdrop-filter: blur(1.2rem);
+    background-color: var(--totem-blur-coniferous);
+    border-radius: var(--radius-card);
+    padding: 0.8rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .element-metric-pill__val {
+    font-size: 1.4rem;
+    letter-spacing: 0.05rem;
+    color: var(--totem-beige-brand);
+  }
+
+  .element-metric-pill__lbl {
+    font-size: 1rem;
+    letter-spacing: 0.08rem;
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  .element-row__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  .element-row__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .element-row__title {
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+    color: var(--totem-wood);
+    text-transform: uppercase;
+  }
+
+  .element-row__desc {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-coniferous);
+  }
+
+  .element-terms {
+    background-color: var(--totem-white);
+    border-radius: var(--radius-compact);
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .element-terms__head {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .element-terms__icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-shrink: 0;
+  }
+
+  .element-terms__title {
+    font-size: var(--fs-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    line-height: 1.2;
+    color: var(--totem-spruce);
+    text-transform: uppercase;
+  }
+
+  .element-terms__body {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-coniferous);
+  }
+
+  .elements-cta-wrap {
+    padding-inline: 1.6rem;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  :global(.elements-cta) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Tablet >= 640px */
+  @media (min-width: 640px) {
+    .elements-section {
+      padding: 6.4rem 0;
+      gap: 3.2rem;
+    }
+
+    .elements-list {
+      padding-inline: 1.6rem;
+      gap: 3.2rem;
+    }
+
+    .element-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+
+    .element-row__photo-box {
+      aspect-ratio: auto;
+      min-height: 28rem;
+    }
+
+    .element-row__details {
+      gap: 1.6rem;
+    }
+
+    .element-terms {
+      border-radius: var(--radius-panel);
+      padding: 1.6rem;
+    }
+
+    .element-terms__icon {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+
+    :global(.elements-cta) {
+      width: auto;
+    }
+  }
+
+  /* Desktop >= 1024px */
+  @media (min-width: 1024px) {
+    .elements-section {
+      padding: 12.8rem 0;
+      gap: 4.8rem;
+    }
+
+    .elements-list {
+      padding-inline: 0;
+      gap: 4.8rem;
+    }
+
+    .element-row {
+      gap: 2.4rem;
+      align-items: start;
+    }
+
+    .element-row__photo-box {
+      aspect-ratio: 732 / 500;
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+      padding: 2.4rem;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .element-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      width: 19.2rem;
+    }
+
+    .element-metric-pill {
+      padding: 1.6rem;
+    }
+
+    .element-metric-pill__val {
+      font-size: var(--fs-label-lg);
+      letter-spacing: var(--ls-label-lg);
+    }
+
+    .element-metric-pill__lbl {
+      font-size: var(--fs-label-sm);
+      letter-spacing: var(--ls-label-sm);
+    }
+
+    .element-row__details {
+      padding-right: 3.2rem;
+      padding-top: 3.2rem;
+    }
+
+    .element-terms {
+      padding: 2.4rem;
+      gap: 1.2rem;
+    }
+
+    .element-terms__icon {
+      width: 2.8rem;
+      height: 2.8rem;
+    }
+  }
+</style>

@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon">
+<path id="contour_01" d="M24 24C20.5 24 18 27 18 30.5C18 33 20.2 34.5 24 34.5C27.8 34.5 30 33 30 30.5C30 27 27.5 24 24 24Z" stroke-width="1.5" stroke="#19271E"/>
+<path id="contour_02" d="M18.2 20.5C18.2 21.715 17.215 22.7 16 22.7C14.785 22.7 13.8 21.715 13.8 20.5C13.8 19.285 14.785 18.3 16 18.3C17.215 18.3 18.2 19.285 18.2 20.5Z" stroke-width="1.4" stroke="#2F4A3A"/>
+<path id="contour_03" d="M23.2 16.5C23.2 17.715 22.215 18.7 21 18.7C19.785 18.7 18.8 17.715 18.8 16.5C18.8 15.285 19.785 14.3 21 14.3C22.215 14.3 23.2 15.285 23.2 16.5Z" stroke-width="1.4" stroke="#2F4A3A"/>
+<path id="contour_04" d="M29.2 16.5C29.2 17.715 28.215 18.7 27 18.7C25.785 18.7 24.8 17.715 24.8 16.5C24.8 15.285 25.785 14.3 27 14.3C28.215 14.3 29.2 15.285 29.2 16.5Z" stroke-width="1.4" stroke="#2F4A3A"/>
+<path id="contour_05" d="M34.2 20.5C34.2 21.715 33.215 22.7 32 22.7C30.785 22.7 29.8 21.715 29.8 20.5C29.8 19.285 30.785 18.3 32 18.3C33.215 18.3 34.2 19.285 34.2 20.5Z" stroke-width="1.4" stroke="#2F4A3A"/>
+<path id="contour_06" d="M12 38C16 40 20 40.5 24 40.5C28 40.5 32 40 36 38" stroke-width="1.4" stroke-linecap="round" stroke="#706059"/>
+</g>
+</svg>

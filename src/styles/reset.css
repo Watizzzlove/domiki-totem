@@ -1,0 +1,105 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  font-weight: 400;
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+  color: var(--totem-spruce);
+  background-color: var(--totem-beige-light);
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+section[id],
+article[id],
+footer[id] {
+  scroll-margin-top: 7.2rem;
+}
+
+@media (min-width: 640px) {
+  section[id],
+  article[id],
+  footer[id] {
+    scroll-margin-top: 8.8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  section[id],
+  article[id],
+  footer[id] {
+    scroll-margin-top: 10.4rem;
+  }
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+.site-canvas {
+  width: 100%;
+  max-width: 144rem;
+  margin-inline: auto;
+  position: relative;
+  background-color: var(--totem-beige-light);
+}
+
+main {
+  position: relative;
+  z-index: var(--z-page);
+  background-color: var(--totem-beige-light);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 0.2rem solid var(--totem-beige-brand);
+  outline-offset: 0.2rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

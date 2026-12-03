@@ -1,0 +1,461 @@
+---
+import Button from './Button.astro';
+import { defaultContent } from '../lib/content';
+import { withBase } from '../lib/base';
+
+export interface Props {
+  class?: string;
+}
+
+const { class: extraClass = '' } = Astro.props;
+const cabins = defaultContent.cabins;
+---
+
+<div class:list={['booking-search-wrap', extraClass]}>
+  <form class="booking-search" data-booking-search novalidate>
+    <div class="booking-search__fields">
+      <div class="booking-search__group">
+        <label class="booking-search__field booking-search__field--date" data-date-field>
+          <span class="booking-search__label">ЗАЕЗД</span>
+          <span class="booking-search__value-row">
+            <span class="booking-search__value is-placeholder" data-booking-checkin-label>Выбрать дату</span>
+            <img src={withBase('/assets/icons/chevron-down-brand.svg')} alt="" class="booking-search__chevron" width="12" height="12" aria-hidden="true" />
+          </span>
+          <input
+            type="date"
+            name="checkIn"
+            class="booking-search__native-date"
+            data-booking-checkin
+            aria-label="Дата заезда"
+          />
+        </label>
+
+        <label class="booking-search__field booking-search__field--date" data-date-field>
+          <span class="booking-search__label">ВЫЕЗД</span>
+          <span class="booking-search__value-row">
+            <span class="booking-search__value is-placeholder" data-booking-checkout-label>Выбрать дату</span>
+            <img src={withBase('/assets/icons/chevron-down-brand.svg')} alt="" class="booking-search__chevron" width="12" height="12" aria-hidden="true" />
+          </span>
+          <input
+            type="date"
+            name="checkOut"
+            class="booking-search__native-date"
+            data-booking-checkout
+            aria-label="Дата выезда"
+          />
+        </label>
+      </div>
+
+      <div class="booking-search__group">
+        <div class="booking-search__field booking-search__field--popover" data-dropdown-host>
+          <button
+            type="button"
+            class="booking-search__trigger"
+            data-dropdown-trigger
+            aria-expanded="false"
+            aria-haspopup="dialog"
+          >
+            <span class="booking-search__label">ГОСТИ</span>
+            <span class="booking-search__value-row">
+              <span class="booking-search__value" data-booking-guests-label>2 гостя</span>
+              <img src={withBase('/assets/icons/chevron-down-brand.svg')} alt="" class="booking-search__chevron" width="12" height="12" aria-hidden="true" />
+            </span>
+          </button>
+
+          <div class="booking-popover" data-dropdown-panel hidden role="dialog" aria-label="Количество гостей">
+            <div class="booking-popover__row">
+              <div class="booking-popover__meta">
+                <span class="booking-popover__title">Взрослые</span>
+                <span class="booking-popover__hint">от 14 лет</span>
+              </div>
+              <div class="booking-popover__stepper">
+                <button type="button" class="booking-popover__step-btn" data-adults-dec aria-label="Уменьшить число взрослых">−</button>
+                <span class="booking-popover__step-val" data-adults-value>2</span>
+                <button type="button" class="booking-popover__step-btn" data-adults-inc aria-label="Увеличить число взрослых">+</button>
+              </div>
+            </div>
+
+            <div class="booking-popover__row">
+              <div class="booking-popover__meta">
+                <span class="booking-popover__title">Дети</span>
+                <span class="booking-popover__hint">манеж и стульчик бесплатно</span>
+              </div>
+              <div class="booking-popover__stepper">
+                <button type="button" class="booking-popover__step-btn" data-children-dec aria-label="Уменьшить число детей">−</button>
+                <span class="booking-popover__step-val" data-children-value>0</span>
+                <button type="button" class="booking-popover__step-btn" data-children-inc aria-label="Увеличить число детей">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-search__field booking-search__field--category booking-search__field--popover" data-dropdown-host>
+          <button
+            type="button"
+            class="booking-search__trigger"
+            data-dropdown-trigger
+            aria-expanded="false"
+            aria-haspopup="listbox"
+          >
+            <span class="booking-search__label">КАТЕГОРИЯ</span>
+            <span class="booking-search__value-row">
+              <span class="booking-search__value" data-booking-category-label>Все домики</span>
+              <img src={withBase('/assets/icons/chevron-down-brand.svg')} alt="" class="booking-search__chevron" width="12" height="12" aria-hidden="true" />
+            </span>
+          </button>
+
+          <div class="booking-popover booking-popover--wide" data-dropdown-panel hidden role="listbox" aria-label="Категория домика">
+            <button
+              type="button"
+              class="booking-popover__option is-selected"
+              data-category-option=""
+              role="option"
+              aria-selected="true"
+            >
+              <span>Все домики (8 шт.)</span>
+              <span class="booking-popover__opt-meta">от 5 000 ₽</span>
+            </button>
+            {cabins.map((cabin) => (
+              <button
+                type="button"
+                class="booking-popover__option"
+                data-category-option={cabin.id}
+                role="option"
+                aria-selected="false"
+              >
+                <span>{cabin.areaSqm} м² · {cabin.guestsSummary}</span>
+                <span class="booking-popover__opt-meta">{cabin.priceLabel}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <Button
+      variant="accent"
+      type="submit"
+      label="ПОДОБРАТЬ ДОМИК"
+      action="none"
+      class="booking-search__submit"
+    />
+  </form>
+</div>
+
+<style>
+  .booking-search-wrap {
+    width: 100%;
+    padding-inline: 1.6rem;
+    position: relative;
+    z-index: 25;
+  }
+
+  .booking-search {
+    width: 100%;
+    background-color: var(--totem-white);
+    border-radius: var(--radius-card);
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.6rem;
+    box-shadow: var(--totem-shadow-header);
+  }
+
+  .booking-search__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  .booking-search__group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  .booking-search__field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.4rem;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .booking-search__field--date:has(:focus-visible) {
+    outline: 0.2rem solid var(--totem-beige-brand);
+    outline-offset: 0.3rem;
+    border-radius: 0.8rem;
+  }
+
+  .booking-search__trigger {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.4rem;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .booking-search__label {
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    line-height: 1.2;
+    color: var(--totem-moss);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .booking-search__value-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .booking-search__value {
+    font-size: var(--fs-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    line-height: 1.2;
+    color: var(--totem-spruce);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .booking-search__value.is-placeholder {
+    color: var(--totem-spruce);
+  }
+
+  .booking-search__chevron {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    filter: brightness(0) saturate(100%) invert(14%) sepia(14%) saturate(900%) hue-rotate(89deg);
+    opacity: 0.72;
+  }
+
+  .booking-search__native-date {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.001;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  :global(.booking-search__submit) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Popovers */
+  .booking-popover {
+    position: absolute;
+    top: calc(100% + 1.4rem);
+    left: 0;
+    min-width: 24rem;
+    background-color: var(--totem-white);
+    border: max(1px, 0.1rem) solid rgba(114, 132, 121, 0.22);
+    border-radius: var(--radius-panel);
+    padding: 1.4rem 1.6rem;
+    box-shadow: var(--totem-shadow-header);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .booking-popover[hidden] {
+    display: none;
+  }
+
+  .booking-popover--wide {
+    right: 0;
+    left: auto;
+    min-width: 27rem;
+    gap: 0.4rem;
+    padding: 0.8rem;
+  }
+
+  .booking-popover__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+  }
+
+  .booking-popover__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .booking-popover__title {
+    font-size: var(--fs-p-small);
+    color: var(--totem-spruce);
+  }
+
+  .booking-popover__hint {
+    font-size: var(--fs-label-sm);
+    color: var(--totem-moss);
+  }
+
+  .booking-popover__stepper {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .booking-popover__step-btn {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    border: max(1px, 0.1rem) solid var(--totem-moss);
+    color: var(--totem-spruce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .booking-popover__step-btn:hover {
+      background-color: var(--totem-coniferous);
+      border-color: var(--totem-coniferous);
+      color: var(--totem-white);
+    }
+  }
+
+  .booking-popover__step-val {
+    min-width: 1.8rem;
+    text-align: center;
+    font-size: var(--fs-p-small);
+    color: var(--totem-spruce);
+  }
+
+  .booking-popover__option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    border-radius: 1.4rem;
+    font-size: var(--fs-p-small);
+    color: var(--totem-spruce);
+    text-align: left;
+    transition: background-color 160ms ease;
+  }
+
+  .booking-popover__opt-meta {
+    font-size: var(--fs-label-sm);
+    color: var(--totem-moss);
+    white-space: nowrap;
+  }
+
+  .booking-popover__option.is-selected {
+    background-color: var(--totem-beige-light);
+    color: var(--totem-coniferous);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .booking-popover__option:hover {
+      background-color: var(--totem-beige-light);
+    }
+  }
+
+  /* Tablet 640–1023 */
+  @media (min-width: 640px) {
+    .booking-search {
+      padding: 1.6rem 2.4rem;
+    }
+
+    .booking-search__fields {
+      flex-direction: row;
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .booking-search__group {
+      gap: 1.6rem;
+    }
+  }
+
+  /* Desktop >= 1024 */
+  @media (min-width: 1024px) {
+    .booking-search-wrap {
+      padding-inline: 4.8rem;
+    }
+
+    .booking-search {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 4.8rem;
+      padding: 1.6rem 2.4rem;
+      gap: 2.4rem;
+    }
+
+    .booking-search__fields {
+      flex-direction: row;
+      align-items: center;
+      gap: 4.8rem;
+      width: auto;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .booking-search__group {
+      display: flex;
+      align-items: center;
+      gap: 4.8rem;
+      width: auto;
+    }
+
+    .booking-search__field--date {
+      width: 18.5rem;
+      height: 6rem;
+      flex-shrink: 0;
+    }
+
+    .booking-search__field--popover {
+      width: 16rem;
+      height: 6rem;
+      flex-shrink: 0;
+    }
+
+    .booking-search__field--category {
+      width: 22rem;
+    }
+
+    .booking-search__trigger {
+      height: 100%;
+    }
+
+    .booking-search__value-row {
+      justify-content: flex-start;
+      gap: 1rem;
+    }
+
+    .booking-popover--wide {
+      left: 0;
+      right: auto;
+      min-width: 31rem;
+    }
+
+    :global(.booking-search__submit) {
+      width: auto;
+      flex-shrink: 0;
+    }
+  }
+</style>

@@ -1,0 +1,307 @@
+---
+import { withBase } from '../../lib/base';
+---
+
+<div
+  id="totem-booking-modal"
+  class="totem-modal"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="bnovo-modal-heading"
+>
+  <button type="button" class="totem-modal__scrim" data-modal-close aria-label="Закрыть окно бронирования" tabindex="-1"></button>
+
+  <div class="totem-modal__dialog totem-modal__dialog--booking" data-modal-dialog>
+    <div class="totem-modal__head">
+      <div>
+        <h2 id="bnovo-modal-heading" class="totem-modal__title" data-bnovo-modal-title>БРОНИРОВАНИЕ В ТОТЕМ</h2>
+        <p class="totem-modal__subtitle" data-bnovo-modal-subtitle></p>
+      </div>
+      <button type="button" class="totem-modal__close" data-modal-close aria-label="Закрыть">
+        <img src={withBase('/assets/icons/close-dark.svg')} alt="" width="20" height="20" />
+      </button>
+    </div>
+
+    <div class="totem-modal__body" data-bnovo-modal-body></div>
+  </div>
+</div>
+
+<style is:global>
+  .totem-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.6rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 240ms var(--ease-out-expo), visibility 0s linear 240ms;
+  }
+
+  .totem-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 240ms var(--ease-out-expo), visibility 0s linear 0s;
+  }
+
+  .totem-modal__scrim {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(18, 30, 23, 0.56);
+    backdrop-filter: blur(1.2rem);
+    -webkit-backdrop-filter: blur(1.2rem);
+  }
+
+  .totem-modal__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 78rem;
+    max-height: calc(100dvh - 3.2rem);
+    overflow-y: auto;
+    background-color: var(--totem-beige-light);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    box-shadow: var(--totem-shadow-drawer);
+    transform: translateY(1.2rem) scale(0.98);
+    transition: transform 300ms var(--ease-out-expo);
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  @media (min-width: 640px) {
+    .totem-modal__dialog {
+      padding: 3.2rem;
+      gap: 2.4rem;
+    }
+  }
+
+  .totem-modal.is-open .totem-modal__dialog {
+    transform: translateY(0) scale(1);
+  }
+
+  .totem-modal__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.6rem;
+  }
+
+  .totem-modal__title {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+    color: var(--totem-wood);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .totem-modal__subtitle {
+    margin-top: 0.4rem;
+    font-size: var(--fs-p-small);
+    line-height: var(--lh-p-small);
+    color: var(--totem-coniferous);
+  }
+
+  .totem-modal__close {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    border: max(1px, 0.1rem) solid rgba(25, 39, 30, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 180ms ease;
+  }
+
+  .totem-modal__close img {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .totem-modal__close:hover {
+      background-color: rgba(25, 39, 30, 0.08);
+    }
+  }
+
+  .booking-modal__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .booking-modal__summary-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  @media (min-width: 640px) {
+    .booking-modal__summary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .booking-modal__summary-cell {
+    background-color: var(--totem-white);
+    border-radius: var(--radius-panel);
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .booking-modal__k {
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    color: var(--totem-moss);
+    text-transform: uppercase;
+  }
+
+  .booking-modal__v {
+    font-size: var(--fs-p-small);
+    font-weight: 400;
+    color: var(--totem-spruce);
+  }
+
+  .booking-modal__chips-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .booking-modal__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .booking-modal__chip {
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius-pill);
+    border: max(1px, 0.1rem) solid var(--totem-spruce);
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    color: var(--totem-spruce);
+    background-color: transparent;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .booking-modal__chip.is-active {
+    background-color: var(--totem-coniferous);
+    border-color: var(--totem-coniferous);
+    color: var(--totem-white);
+  }
+
+  .booking-modal__estimate {
+    background-color: rgba(47, 74, 58, 0.08);
+    border-radius: var(--radius-panel);
+    padding: 1.4rem 1.8rem;
+    font-size: var(--fs-p-small);
+    color: var(--totem-spruce);
+  }
+
+  .booking-modal__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding-top: 0.4rem;
+  }
+
+  .booking-modal__contacts-note {
+    font-size: var(--fs-p-small);
+    color: var(--totem-coniferous);
+  }
+
+  .booking-modal__cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .booking-modal__primary-btn,
+  .booking-modal__secondary-btn {
+    padding: 1rem 2rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .booking-modal__primary-btn {
+    background-color: var(--totem-coniferous);
+    color: var(--totem-white);
+    border: max(1px, 0.1rem) solid var(--totem-coniferous);
+  }
+
+  .booking-modal__secondary-btn {
+    border: max(1px, 0.1rem) solid var(--totem-spruce);
+    color: var(--totem-spruce);
+  }
+
+  .bnovo-frame-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .bnovo-frame-loading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 2.4rem;
+    background-color: var(--totem-white);
+    border-radius: var(--radius-panel);
+    font-size: var(--fs-p-small);
+    color: var(--totem-coniferous);
+  }
+
+  .bnovo-frame-loading[hidden] {
+    display: none;
+  }
+
+  .bnovo-spinner {
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 0.2rem solid var(--totem-soft-coniferous);
+    border-top-color: var(--totem-coniferous);
+    border-radius: 50%;
+    animation: bnovo-spin 800ms linear infinite;
+  }
+
+  @keyframes bnovo-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .bnovo-widget-container {
+    min-height: 36rem;
+    background-color: var(--totem-white);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+  }
+
+  .bnovo-frame-fallback {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .bnovo-direct-link {
+    font-size: var(--fs-label-sm);
+    color: var(--totem-coniferous);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+</style>

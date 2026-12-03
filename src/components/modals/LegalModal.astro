@@ -1,0 +1,144 @@
+---
+import { defaultContent } from '../../lib/content';
+import { withBase } from '../../lib/base';
+
+const { site, geography } = defaultContent;
+---
+
+<div
+  id="totem-legal-modal"
+  class="totem-modal"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="legal-modal-heading"
+>
+  <button type="button" class="totem-modal__scrim" data-modal-close aria-label="Закрыть документы" tabindex="-1"></button>
+
+  <div class="totem-modal__dialog totem-modal__dialog--legal" data-modal-dialog>
+    <div class="totem-modal__head">
+      <div>
+        <h2 id="legal-modal-heading" class="totem-modal__title">ДОКУМЕНТЫ И РЕКВИЗИТЫ</h2>
+        <p class="totem-modal__subtitle">База отдыха «ТОТЕМ» · с. Дивноморское</p>
+      </div>
+      <button type="button" class="totem-modal__close" data-modal-close aria-label="Закрыть">
+        <img src={withBase('/assets/icons/close-dark.svg')} alt="" width="20" height="20" />
+      </button>
+    </div>
+
+    <div class="legal-modal__tabs" role="tablist">
+      <button type="button" class="legal-modal__tab is-active" data-legal-tab="docs" role="tab" aria-selected="true">
+        Реквизиты и правила
+      </button>
+      <button type="button" class="legal-modal__tab" data-legal-tab="privacy" role="tab" aria-selected="false">
+        Политика персональных данных
+      </button>
+    </div>
+
+    <div class="legal-modal__panel" data-legal-panel="docs" role="tabpanel">
+      <div class="legal-modal__card">
+        <h3>Реквизиты исполнителя</h3>
+        <p><strong>Наименование:</strong> <span data-legal-field="legalName">{site.legalName}</span></p>
+        <p><strong>ИНН:</strong> <span data-legal-field="inn">{site.inn}</span></p>
+        <p><strong>ОГРНИП:</strong> <span data-legal-field="ogrnip">{site.ogrnip}</span></p>
+        <p><strong>Адрес базы отдыха:</strong> <span data-legal-field="address">{geography.address}</span></p>
+        <p><strong>Телефон:</strong> <span data-legal-field="phone">{site.phoneDisplay}</span></p>
+        <p><strong>E-mail:</strong> <span data-legal-field="email">{site.email}</span></p>
+      </div>
+
+      <div class="legal-modal__card">
+        <h3>Основные правила проживания</h3>
+        <ul>
+          <li>Заезд гостей — с 14:00, выезд — до 12:00. Администратор дежурит 24/7.</li>
+          <li>Режим тишины на территории действует ежедневно с 22:00 до 10:00.</li>
+          <li>Закрытая территория 60 соток предназначена только для проживающих гостей.</li>
+          <li>Курение внутри домиков запрещено; мангалы у каждого дома, шампуры бесплатно.</li>
+          <li>Проживание с небольшими собаками бесплатно, с крупными — от 1 000 ₽ по согласованию.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legal-modal__panel" data-legal-panel="privacy" hidden role="tabpanel">
+      <div class="legal-modal__card">
+        <h3>Политика обработки персональных данных</h3>
+        <p>
+          Настоящая Политика определяет порядок обработки персональных данных гостей базы отдыха «ТОТЕМ»
+          (<span data-legal-field="legalName">{site.legalName}</span>, ИНН <span data-legal-field="inn">{site.inn}</span>)
+          в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».
+        </p>
+        <p>
+          Персональные данные (ФИО, контактный телефон, электронная почта, даты проживания) используются
+          исключительно для оформления и подтверждения бронирования домиков, связи с гостем и выполнения
+          требований законодательства РФ.
+        </p>
+        <p>
+          Передача данных третьим лицам не осуществляется, за исключением модуля онлайн-бронирования при его
+          использовании гостем и случаев, прямо предусмотренных законом. Запросы на уточнение или удаление
+          данных направляйте на <span data-legal-field="email">{site.email}</span>.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .legal-modal__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .legal-modal__tab {
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--radius-pill);
+    border: max(1px, 0.1rem) solid var(--totem-spruce);
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    text-transform: uppercase;
+    color: var(--totem-spruce);
+  }
+
+  .legal-modal__tab.is-active {
+    background-color: var(--totem-coniferous);
+    border-color: var(--totem-coniferous);
+    color: var(--totem-white);
+  }
+
+  .legal-modal__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .legal-modal__panel[hidden] {
+    display: none;
+  }
+
+  .legal-modal__card {
+    background-color: var(--totem-white);
+    border-radius: var(--radius-panel);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    font-size: var(--fs-p-small);
+    line-height: var(--lh-p-small);
+    color: var(--totem-spruce);
+  }
+
+  .legal-modal__card h3 {
+    font-size: var(--fs-label-lg);
+    font-weight: 400;
+    color: var(--totem-wood);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .legal-modal__card ul {
+    list-style: disc;
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+</style>

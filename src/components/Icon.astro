@@ -1,0 +1,45 @@
+---
+import { withBase } from '../lib/base';
+
+export type IconName = 'banya-steam' | 'burger' | 'chevron-down' | 'chevron-up' | 'close' | 'closed-territory' | 'fire-safety' | 'forest-clock' | 'guests' | 'map-cabin' | 'map-entry' | 'map-gear' | 'no-smoking' | 'parking-included' | 'pets-and-care' | 'pool-included' | 'price-ruble' | 'water-safety';
+
+export type IconTheme = 'light' | 'dark' | 'brand';
+
+export interface Props {
+  name: IconName;
+  theme?: IconTheme;
+  size?: number;
+  class?: string;
+  alt?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  name,
+  theme = 'light',
+  size = 24,
+  class: extraClass = '',
+  alt = '',
+  loading,
+} = Astro.props;
+
+const resolvedTheme: IconTheme =
+  (name === 'chevron-down' || name === 'chevron-up')
+    ? theme
+    : theme === 'brand'
+      ? 'light'
+      : theme;
+
+const src = withBase(`/assets/icons/${name}-${resolvedTheme}.svg`);
+---
+
+<img
+  src={src}
+  alt={alt}
+  width={size}
+  height={size}
+  class:list={['totem-icon', extraClass]}
+  aria-hidden={alt === '' ? 'true' : undefined}
+  loading={loading}
+  decoding="async"
+/>

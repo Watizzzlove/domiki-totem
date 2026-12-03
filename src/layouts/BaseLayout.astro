@@ -1,0 +1,163 @@
+---
+import '../styles/tokens.css';
+import '../styles/reset.css';
+import '../styles/animations.css';
+import BnovoModal from '../components/modals/BnovoModal.astro';
+import CabinDetailModal from '../components/modals/CabinDetailModal.astro';
+import LegalModal from '../components/modals/LegalModal.astro';
+import { defaultContent } from '../lib/content';
+import { phpBind, phpBindJson, isPhpBuild } from '../lib/php-bridge';
+import { withBase } from '../lib/base';
+
+export interface Props {
+  page: 'main' | 'territory';
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  canonicalPath: string;
+  titleBind: string;
+  descriptionBind: string;
+  ogTitleBind: string;
+  ogDescriptionBind: string;
+}
+
+const {
+  page,
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  canonicalPath,
+  titleBind,
+  descriptionBind,
+  ogTitleBind,
+  ogDescriptionBind,
+} = Astro.props;
+
+const { site, geography, seo, territoryPage, cabins } = defaultContent;
+const metaTitle = phpBind(titleBind, title);
+const metaDesc = phpBind(descriptionBind, description);
+const metaOgTitle = phpBind(ogTitleBind, ogTitle);
+const metaOgDesc = phpBind(ogDescriptionBind, ogDescription);
+
+const lodgingJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LodgingBusiness',
+  name: 'База отдыха «ТОТЕМ»',
+  description: seo.main.description,
+  telephone: site.phoneDisplay,
+  email: site.email,
+  priceRange: '5000-15000 RUB',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'ул. Ленина, 71Б',
+    addressLocality: 'с. Дивноморское, Геленджик',
+    addressRegion: 'Краснодарский край',
+    addressCountry: 'RU',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: geography.lat,
+    longitude: geography.lng,
+  },
+  checkinTime: '14:00',
+  checkoutTime: '12:00',
+  petsAllowed: true,
+  amenityFeature: [
+    { '@type': 'LocationFeatureSpecification', name: 'Подогреваемый открытый бассейн 10×4 м до +30 °C', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Русская баня на дровах (2 000 ₽/ч)', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Бесплатная закрытая парковка с видеонаблюдением 24/7', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Бесплатный Wi-Fi на территории', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Своя мангальная зона у каждого домика', value: true },
+  ],
+  numberOfRooms: cabins.reduce((acc, c) => acc + c.countOnSite, 0),
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: territoryPage.rules.map((rule) => ({
+    '@type': 'Question',
+    name: rule.title,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: rule.body,
+    },
+  })),
+};
+
+const runtimeJsonToken = phpBindJson('__ROOT__', defaultContent);
+const jsonLdEnabledStart = isPhpBuild() ? '<?php if (!empty($TOTEM_DATA["seo"]["enableJsonLd"])): ?>' : '';
+const jsonLdEnabledEnd = isPhpBuild() ? '<?php endif; ?>' : '';
+const dynamicLodgingLd = isPhpBuild()
+  ? '<?php echo totem_lodging_jsonld($TOTEM_DATA); ?>'
+  : JSON.stringify(lodgingJsonLd);
+const dynamicFaqLd = isPhpBuild()
+  ? '<?php echo totem_faq_jsonld($TOTEM_DATA); ?>'
+  : JSON.stringify(faqJsonLd);
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title set:html={metaTitle} />
+    <meta name="description" content={metaDesc} />
+    <link rel="canonical" href={withBase(canonicalPath)} />
+    <meta name="theme-color" content="#19271E" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content={metaOgTitle} />
+    <meta property="og:description" content={metaOgDesc} />
+    <meta property="og:image" content={withBase('/assets/photos/hero-main.jpg')} />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/assets/brand/logo-dark.svg')} />
+    <link rel="preload" href={withBase('/fonts/futura-pt-book.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/futura-pt-light.woff2')} as="font" type="font/woff2" crossorigin />
+
+    {jsonLdEnabledStart && <Fragment set:html={jsonLdEnabledStart} />}
+    <script type="application/ld+json" set:html={dynamicLodgingLd} />
+    {page === 'territory' && <script type="application/ld+json" set:html={dynamicFaqLd} />}
+    {jsonLdEnabledEnd && <Fragment set:html={jsonLdEnabledEnd} />}
+  </head>
+  <body>
+    <div class="site-canvas">
+      <slot />
+    </div>
+
+    <BnovoModal />
+    <CabinDetailModal />
+    <LegalModal />
+
+    <script id="totem-runtime-data" type="application/json" set:html={runtimeJsonToken} />
+
+    <script>
+      import { initSmoothScroll } from '../scripts/smooth-scroll';
+      import { initUi } from '../scripts/ui';
+      import { initBooking } from '../scripts/booking';
+      import { initModals } from '../scripts/modals';
+      import { initTerritoryMap } from '../scripts/territory-map';
+      import { initAccordion } from '../scripts/accordion';
+      import { initNearbySlider } from '../scripts/nearby-slider';
+
+      const boot = () => {
+        initSmoothScroll();
+        initUi();
+        initBooking();
+        initModals();
+        initTerritoryMap();
+        initAccordion();
+        initNearbySlider();
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot, { once: true });
+      } else {
+        boot();
+      }
+    </script>
+  </body>
+</html>

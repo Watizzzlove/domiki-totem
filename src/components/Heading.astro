@@ -1,0 +1,110 @@
+---
+import { phpBind } from '../lib/php-bridge';
+
+export interface Props {
+  titleLine1: string;
+  titleLine2?: string;
+  description: string;
+  titleLine1Bind?: string;
+  titleLine2Bind?: string;
+  descriptionBind?: string;
+  layout?: 'split' | 'stack';
+  theme?: 'dark' | 'light';
+  class?: string;
+}
+
+const {
+  titleLine1,
+  titleLine2,
+  description,
+  titleLine1Bind,
+  titleLine2Bind,
+  descriptionBind,
+  layout = 'split',
+  theme = 'dark',
+  class: extraClass = '',
+} = Astro.props;
+
+const line1Html = titleLine1Bind ? phpBind(titleLine1Bind, titleLine1) : titleLine1;
+const line2Html = titleLine2 ? (titleLine2Bind ? phpBind(titleLine2Bind, titleLine2) : titleLine2) : '';
+const descHtml = descriptionBind ? phpBind(descriptionBind, description) : description;
+---
+
+<div class:list={['totem-heading', `totem-heading--${layout}`, `totem-heading--${theme}`, extraClass]}>
+  <h2 class="totem-heading__title">
+    <span class="totem-heading__line" set:html={line1Html} />
+    {line2Html && <span class="totem-heading__line" set:html={line2Html} />}
+  </h2>
+  <p class="totem-heading__desc" set:html={descHtml} />
+</div>
+
+<style>
+  .totem-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    padding-inline: 0.4rem;
+  }
+
+  .totem-heading__title {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--ls-h2);
+    text-transform: uppercase;
+  }
+
+  .totem-heading__line {
+    display: block;
+  }
+
+  .totem-heading__desc {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+  }
+
+  .totem-heading--dark .totem-heading__title {
+    color: var(--totem-wood);
+  }
+
+  .totem-heading--dark .totem-heading__desc {
+    color: var(--totem-coniferous);
+  }
+
+  .totem-heading--light .totem-heading__title {
+    color: var(--totem-white);
+  }
+
+  .totem-heading--light .totem-heading__desc {
+    color: var(--totem-soft-coniferous);
+  }
+
+  @media (min-width: 640px) {
+    .totem-heading {
+      padding-inline: 0.8rem;
+      gap: 1.6rem;
+    }
+
+    .totem-heading--split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.4rem;
+      align-items: start;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .totem-heading--split {
+      padding-inline: 3.2rem;
+    }
+
+    .totem-heading--stack {
+      padding-inline: 1.2rem;
+      gap: 2.4rem;
+    }
+  }
+</style>

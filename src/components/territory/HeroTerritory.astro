@@ -1,0 +1,173 @@
+---
+import Button from '../Button.astro';
+import { defaultContent } from '../../lib/content';
+import { phpBind } from '../../lib/php-bridge';
+
+const { territoryPage } = defaultContent;
+
+const title1 = phpBind('territoryPage.heroTitleLine1', territoryPage.heroTitleLine1);
+const title2 = phpBind('territoryPage.heroTitleLine2', territoryPage.heroTitleLine2);
+const subtitle = phpBind('territoryPage.heroSubtitle', territoryPage.heroSubtitle);
+const heroImg = phpBind('territoryPage.heroIllustration', territoryPage.heroIllustration, 'url');
+const heroAlt = phpBind('territoryPage.heroIllustrationAlt', territoryPage.heroIllustrationAlt, 'attr');
+---
+
+<section class="hero-territory">
+  <div class="hero-territory__spacer" aria-hidden="true"></div>
+
+  <div class="hero-territory__content">
+    <h1 class="hero-territory__title">
+      <span class="hero-territory__line" set:html={title1} />
+      <span class="hero-territory__line" set:html={title2} />
+    </h1>
+
+    <p class="hero-territory__subtitle" set:html={subtitle} />
+
+    <Button
+      variant="dark"
+      label={territoryPage.heroCtaLabel}
+      bindPath="territoryPage.heroCtaLabel"
+      action="open-booking"
+      class="hero-territory__cta"
+    />
+  </div>
+
+  <div class="hero-territory__illustration">
+    <img
+      src={heroImg}
+      alt={heroAlt}
+      class="hero-territory__cottage"
+      fetchpriority="high"
+      decoding="sync"
+    />
+  </div>
+</section>
+
+<style>
+  .hero-territory {
+    position: relative;
+    background-color: var(--totem-beige-light);
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    padding-bottom: 3.2rem;
+    width: 100%;
+    overflow: clip;
+  }
+
+  .hero-territory__spacer {
+    height: 6.2rem;
+    flex-shrink: 0;
+  }
+
+  .hero-territory__content {
+    position: relative;
+    z-index: 2;
+    padding: 0 1.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+    width: 100%;
+  }
+
+  .hero-territory__title {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: var(--fs-h1);
+    line-height: var(--lh-h1);
+    color: var(--totem-wood);
+    text-transform: uppercase;
+  }
+
+  .hero-territory__line {
+    display: block;
+  }
+
+  .hero-territory__subtitle {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-coniferous);
+  }
+
+  :global(.hero-territory__cta) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-territory__illustration {
+    width: 100%;
+    padding-inline: 1.6rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-territory__cottage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1531 / 1027;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  @media (min-width: 640px) {
+    .hero-territory {
+      padding-bottom: 3.2rem;
+    }
+
+    .hero-territory__spacer {
+      height: 7.6rem;
+    }
+
+    .hero-territory__content {
+      padding-top: 1.6rem;
+    }
+
+    :global(.hero-territory__cta) {
+      width: auto;
+    }
+
+    .hero-territory__cottage {
+      width: 52rem;
+      height: 32.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-territory {
+      min-height: 72rem;
+      padding-bottom: 12.8rem;
+      gap: 6.4rem;
+    }
+
+    .hero-territory__spacer {
+      height: 8.7rem;
+    }
+
+    .hero-territory__content {
+      padding: 3.2rem;
+      gap: 3.2rem;
+    }
+
+    .hero-territory__subtitle {
+      max-width: 82rem;
+    }
+
+    .hero-territory__illustration {
+      position: absolute;
+      left: 82.4rem;
+      top: 30.7rem;
+      width: 61.6rem;
+      height: 41.3rem;
+      padding: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-territory__cottage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+</style>

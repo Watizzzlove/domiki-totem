@@ -1,0 +1,383 @@
+---
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import { defaultContent } from '../../lib/content';
+import { phpBind } from '../../lib/php-bridge';
+import { withBase } from '../../lib/base';
+
+const { homePage, cabins } = defaultContent;
+
+const countNumber = phpBind('homePage.cabinsCountNumber', homePage.cabinsCountNumber);
+const countLabel1 = phpBind('homePage.cabinsCountLabelLine1', homePage.cabinsCountLabelLine1);
+const countLabel2 = phpBind('homePage.cabinsCountLabelLine2', homePage.cabinsCountLabelLine2);
+const countText = phpBind('homePage.cabinsCountText', homePage.cabinsCountText);
+
+// Exact visual order preserved cleanly: 50 -> 90 -> 65 -> 30 (mobile puts count banner above cards)
+const layoutClassById: Record<string, string> = {
+  'cabin-50': 'cabins-card--50',
+  'cabin-90': 'cabins-card--90',
+  'cabin-65': 'cabins-card--65',
+  'cabin-30': 'cabins-card--30',
+};
+---
+
+<section id="cabins" class="cabins-section">
+  <Heading
+    titleLine1={homePage.cabinsHeadingLine1}
+    titleLine2={homePage.cabinsHeadingLine2}
+    description={homePage.cabinsDescription}
+    titleLine1Bind="homePage.cabinsHeadingLine1"
+    titleLine2Bind="homePage.cabinsHeadingLine2"
+    descriptionBind="homePage.cabinsDescription"
+    layout="split"
+    theme="dark"
+  />
+
+  <div class="cabins-bento">
+    <div class="cabins-count">
+      <div class="cabins-count__top">
+        <p class="cabins-count__num" set:html={countNumber} />
+        <div class="cabins-count__labels">
+          <p set:html={countLabel1} />
+          <p set:html={countLabel2} />
+        </div>
+      </div>
+      <p class="cabins-count__desc" set:html={countText} />
+    </div>
+
+    {cabins.map((cabin, idx) => (
+      <article class:list={['cabins-card totem-card-interactive', layoutClassById[cabin.id] || '']}>
+        <div class="cabins-card__media skeleton-surface">
+          <img
+            src={phpBind(`cabins.${idx}.mainImage`, cabin.mainImage, 'url')}
+            alt={phpBind(`cabins.${idx}.mainImageAlt`, cabin.mainImageAlt, 'attr')}
+            class="cabins-card__img totem-photo-zoom"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="cabins-card__overlay" aria-hidden="true"></div>
+
+        <div class="cabins-card__glass">
+          <div class="cabins-card__header">
+            <h3 class="cabins-card__title" set:html={phpBind(`cabins.${idx}.title`, cabin.title)} />
+            <p class="cabins-card__specs" set:html={phpBind(`cabins.${idx}.specsLine`, cabin.specsLine)} />
+          </div>
+
+          <div class="cabins-card__footer">
+            <p class="cabins-card__price" set:html={phpBind(`cabins.${idx}.priceLabel`, cabin.priceLabel)} />
+            <Button
+              variant="light"
+              label="ПОДРОБНЕЕ"
+              action="open-cabin"
+              cabinId={cabin.id}
+              class="cabins-card__btn"
+            />
+          </div>
+        </div>
+      </article>
+    ))}
+
+    <img
+      src={withBase('/assets/photos/decor-pine-cabins.webp')}
+      alt=""
+      aria-hidden="true"
+      class="cabins-bento__pine"
+      width="356"
+      height="353"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</section>
+
+<style>
+  .cabins-section {
+    background-color: var(--totem-beige-light);
+    padding: 6.4rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.2rem;
+    width: 100%;
+    position: relative;
+  }
+
+  .cabins-bento {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    width: 100%;
+  }
+
+  .cabins-count {
+    order: 0;
+    position: relative;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    color: var(--totem-coniferous);
+    z-index: 2;
+  }
+
+  .cabins-count__top {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .cabins-count__num {
+    font-weight: 300;
+    font-size: var(--fs-accent);
+    line-height: 1;
+  }
+
+  .cabins-count__labels {
+    font-size: var(--fs-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .cabins-count__desc {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+  }
+
+  .cabins-card {
+    position: relative;
+    height: 42rem;
+    width: 100%;
+    border-radius: var(--radius-card);
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    z-index: 2;
+  }
+
+  .cabins-card--50 { order: 1; }
+  .cabins-card--90 { order: 2; }
+  .cabins-card--65 { order: 3; }
+  .cabins-card--30 {
+    order: 4;
+    align-items: center;
+  }
+
+  .cabins-card__media {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+
+  .cabins-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cabins-card__overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+    background-color: var(--totem-blur-img-darker);
+    pointer-events: none;
+  }
+
+  .cabins-card__glass {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 1.2rem;
+    border-radius: var(--radius-panel);
+    background-color: var(--totem-blur-transparent);
+    backdrop-filter: blur(2.4rem);
+    -webkit-backdrop-filter: blur(2.4rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .cabins-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .cabins-card__title {
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+    color: var(--totem-beige-light);
+    text-transform: uppercase;
+  }
+
+  .cabins-card__specs {
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    line-height: 1.2;
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  .cabins-card__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .cabins-card__price {
+    font-size: var(--fs-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    line-height: 1.2;
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  :global(.cabins-card__btn) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cabins-bento__pine {
+    position: absolute;
+    width: 16rem;
+    height: 15.8rem;
+    right: calc(50% - 50vw - 3.2rem);
+    top: -4.2rem;
+    transform: rotate(-29.8deg);
+    opacity: 0.9;
+    filter: drop-shadow(0.3rem 0.4rem 0.5rem rgba(38, 43, 26, 0.25));
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Tablet >= 640px (6x8 Bento Grid) */
+  @media (min-width: 640px) {
+    .cabins-section {
+      padding: 7.2rem 1.6rem;
+    }
+
+    .cabins-bento {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: repeat(8, minmax(0, 1fr));
+      gap: 1.2rem;
+      height: 102rem;
+      order: 0;
+    }
+
+    .cabins-card {
+      height: auto;
+      order: initial;
+    }
+
+    .cabins-card--50 {
+      grid-column: 1 / span 3;
+      grid-row: 1 / span 3;
+    }
+
+    .cabins-card--65 {
+      grid-column: 1 / span 3;
+      grid-row: 4 / span 3;
+    }
+
+    .cabins-card--90 {
+      grid-column: 4 / span 3;
+      grid-row: 1 / span 4;
+    }
+
+    .cabins-count {
+      grid-column: 4 / span 3;
+      grid-row: 5 / span 2;
+      justify-content: center;
+      padding: 1.2rem;
+    }
+
+    .cabins-card--30 {
+      grid-column: 1 / span 6;
+      grid-row: 7 / span 2;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+
+    .cabins-card--30 .cabins-card__glass {
+      width: 25.2rem;
+      max-width: 100%;
+    }
+
+    .cabins-bento__pine {
+      width: 24rem;
+      height: 23.6rem;
+      top: 56rem;
+      right: calc(50% - 50vw - 6rem);
+    }
+  }
+
+  /* Desktop >= 1024px (6x8 Bento Grid) */
+  @media (min-width: 1024px) {
+    .cabins-section {
+      padding: 12.8rem 0;
+      gap: 4.8rem;
+    }
+
+    .cabins-bento {
+      padding-inline: 3.2rem;
+      gap: 1.6rem;
+      height: 132rem;
+    }
+
+    .cabins-card {
+      padding: 1.6rem;
+    }
+
+    .cabins-card__glass {
+      padding: 1.6rem;
+      min-height: 18.4rem;
+      justify-content: space-between;
+    }
+
+    .cabins-card__footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cabins-card--30 .cabins-card__glass {
+      width: fit-content;
+      max-width: 100%;
+      align-items: flex-start;
+    }
+
+    .cabins-card--30 .cabins-card__footer {
+      width: 100%;
+      gap: 3.2rem;
+    }
+
+    :global(.cabins-card__btn) {
+      width: auto;
+    }
+
+    .cabins-count {
+      padding: 2.4rem;
+      gap: 1.6rem;
+      align-items: flex-start;
+    }
+
+    .cabins-count__top {
+      gap: 2.4rem;
+    }
+
+    .cabins-bento__pine {
+      width: 35.6rem;
+      height: 35.3rem;
+      top: 73rem;
+      right: calc(50% - 50vw - 8rem);
+      z-index: 3;
+    }
+  }
+</style>

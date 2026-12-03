@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon">
+<path id="contour_01" d="M28.5 17C28.5 19.4853 26.4853 21.5 24 21.5C21.5147 21.5 19.5 19.4853 19.5 17C19.5 14.5147 21.5147 12.5 24 12.5C26.4853 12.5 28.5 14.5147 28.5 17Z" stroke-width="1.6" stroke="#2F4A3A"/>
+<path id="contour_02" d="M15 35C15 30 19 26.5 24 26.5C29 26.5 33 30 33 35" stroke-width="1.6" stroke-linecap="round" stroke="#19271E"/>
+<path id="contour_03" d="M16 21C16 22.6569 14.6569 24 13 24C11.3431 24 10 22.6569 10 21C10 19.3431 11.3431 18 13 18C14.6569 18 16 19.3431 16 21Z" stroke-width="1.4" stroke="#706059"/>
+<path id="contour_04" d="M38 21C38 22.6569 36.6569 24 35 24C33.3431 24 32 22.6569 32 21C32 19.3431 33.3431 18 35 18C36.6569 18 38 19.3431 38 21Z" stroke-width="1.4" stroke="#706059"/>
+<path id="contour_05" d="M8 35C8 31.5 10.5 29 13.5 29M40 35C40 31.5 37.5 29 34.5 29" stroke-width="1.4" stroke-linecap="round" stroke="#706059"/>
+</g>
+</svg>

@@ -1,0 +1,434 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { defaultContent } from '../lib/content';
+import { phpBind } from '../lib/php-bridge';
+import { withBase } from '../lib/base';
+
+export interface Props {
+  activePage: 'home' | 'territory';
+}
+
+const { activePage } = Astro.props;
+const site = defaultContent.site;
+const geo = defaultContent.geography;
+
+const phoneDisplay = phpBind('site.phoneDisplay', site.phoneDisplay);
+const phoneHref = phpBind('site.phoneHref', site.phoneHref, 'url');
+const address = phpBind('geography.address', geo.address);
+const reception = phpBind('site.receptionHours', site.receptionHours);
+
+const cabinsHref = activePage === 'home' ? '#cabins' : withBase('/#cabins');
+const territoryHref = withBase('/territory/');
+const docsHref = '#footer';
+const contactsHref = '#footer';
+---
+
+<header class="site-nav" data-site-nav>
+  <div class="site-nav__capsule">
+    <a href={withBase('/')} class="site-nav__logo" aria-label="База отдыха ТОТЕМ — на главную">
+      <img src={withBase('/assets/brand/logo-light.svg')} alt="Логотип ТОТЕМ" width="74" height="63" />
+    </a>
+
+    <nav class="site-nav__links" aria-label="Основная навигация">
+      <a href={cabinsHref} class="site-nav__link">ДОМИКИ</a>
+      <a
+        href={territoryHref}
+        class:list={['site-nav__link', { 'is-active': activePage === 'territory' }]}
+        aria-current={activePage === 'territory' ? 'page' : undefined}
+      >
+        ТЕРРИТОРИЯ
+      </a>
+      <a href={docsHref} class="site-nav__link" data-open-legal="docs">ДОКУМЕНТЫ</a>
+      <a href={contactsHref} class="site-nav__link">КОНТАКТЫ</a>
+    </nav>
+
+    <div class="site-nav__actions">
+      <Button
+        variant="light"
+        label="ЗАБРОНИРОВАТЬ"
+        action="open-booking"
+        class="site-nav__book-btn"
+      />
+      <button
+        type="button"
+        class="site-nav__burger"
+        data-burger-open
+        aria-label="Открыть меню навигации"
+        aria-expanded="false"
+        aria-controls="totem-burger-overlay"
+      >
+        <Icon name="burger" theme="light" size={27} class="site-nav__burger-icon" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="totem-burger-overlay"
+  class="burger-overlay"
+  data-burger-overlay
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Меню навигации"
+>
+  <button
+    type="button"
+    class="burger-overlay__scrim"
+    data-burger-close
+    aria-label="Закрыть меню"
+    tabindex="-1"
+  ></button>
+
+  <div class="burger-overlay__drawer" data-burger-drawer data-lenis-prevent>
+    <div class="burger-overlay__top">
+      <div class="burger-overlay__header">
+        <span class="burger-overlay__brand">TOTEM · ДИВНОМОРСКОЕ</span>
+        <button
+          type="button"
+          class="burger-overlay__close"
+          data-burger-close
+          aria-label="Закрыть меню"
+        >
+          <img src={withBase('/assets/icons/close-dark.svg')} alt="" width="20" height="20" />
+        </button>
+      </div>
+
+      <nav class="burger-overlay__links" aria-label="Мобильная навигация">
+        <a href={cabinsHref} class="burger-overlay__link" data-burger-link style="--stagger: 0">ДОМИКИ</a>
+        <a href={territoryHref} class="burger-overlay__link" data-burger-link style="--stagger: 1">ТЕРРИТОРИЯ</a>
+        <a href={docsHref} class="burger-overlay__link" data-burger-link data-open-legal="docs" style="--stagger: 2">ДОКУМЕНТЫ</a>
+        <a href={contactsHref} class="burger-overlay__link" data-burger-link style="--stagger: 3">КОНТАКТЫ</a>
+      </nav>
+
+      <div class="burger-overlay__cta" style="--stagger: 4">
+        <Button
+          variant="dark"
+          label="ЗАБРОНИРОВАТЬ"
+          action="open-booking"
+          class="burger-overlay__book-btn"
+        />
+      </div>
+    </div>
+
+    <div class="burger-overlay__footer">
+      <a href={phoneHref} class="burger-overlay__phone" set:html={phoneDisplay} />
+      <p class="burger-overlay__address" set:html={address} />
+      <p class="burger-overlay__hours" set:html={reception} />
+    </div>
+  </div>
+</div>
+
+<style>
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 144rem;
+    z-index: var(--z-header);
+    display: flex;
+    justify-content: center;
+    padding-inline: 1.2rem;
+    pointer-events: none;
+  }
+
+  .site-nav__capsule {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 5.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.8rem 1.2rem 0.8rem 0.8rem;
+    background-color: var(--totem-blur-img-darker);
+    backdrop-filter: blur(1.2rem);
+    -webkit-backdrop-filter: blur(1.2rem);
+    border-radius: var(--radius-header);
+    box-shadow: var(--totem-shadow-header);
+  }
+
+  .site-nav__logo {
+    display: block;
+    width: 4.4rem;
+    height: 3.8rem;
+    flex-shrink: 0;
+  }
+
+  .site-nav__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .site-nav__links {
+    display: none;
+  }
+
+  .site-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .site-nav__burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    cursor: pointer;
+  }
+
+  .site-nav__burger-icon {
+    width: 2.7rem;
+    height: 2.7rem;
+    display: block;
+  }
+
+  /* Tablet >= 640px */
+  @media (min-width: 640px) {
+    .site-nav {
+      padding-inline: 1.6rem;
+    }
+
+    .site-nav__capsule {
+      width: min(64.8rem, 100%);
+      height: 6.8rem;
+      justify-content: center;
+      gap: 2.4rem;
+      padding: 0.8rem 1.6rem;
+    }
+
+    .site-nav__logo {
+      width: 5.6rem;
+      height: 4.8rem;
+    }
+
+    .site-nav__links {
+      display: flex;
+      align-items: center;
+      gap: 2.4rem;
+    }
+
+    .site-nav__link {
+      font-family: var(--font-main);
+      font-size: var(--fs-label-sm);
+      letter-spacing: var(--ls-label-sm);
+      line-height: 1.2;
+      color: var(--totem-white);
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: opacity 200ms ease;
+    }
+
+    .site-nav__link.is-active {
+      text-decoration: underline;
+      text-underline-offset: 0.4rem;
+    }
+
+    .site-nav__burger {
+      display: none;
+    }
+  }
+
+  /* Desktop >= 1024px */
+  @media (min-width: 1024px) {
+    .site-nav {
+      padding-inline: 2.4rem;
+    }
+
+    .site-nav__capsule {
+      width: min(93.6rem, 100%);
+      height: 8.7rem;
+      gap: 4.8rem;
+      padding: 1.2rem 2.4rem;
+    }
+
+    .site-nav__logo {
+      width: 7.4rem;
+      height: 6.3rem;
+    }
+
+    .site-nav__links {
+      gap: 4.8rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .site-nav__link:hover {
+        opacity: 0.72;
+        text-decoration: underline;
+        text-underline-offset: 0.5rem;
+      }
+    }
+  }
+
+  /* Burger Overlay with smooth radial clip-path reveal from button coordinates */
+  .burger-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: var(--z-burger);
+    pointer-events: none;
+    visibility: hidden;
+    clip-path: circle(0px at var(--cx, 90%) var(--cy, 2.7rem));
+    transition:
+      clip-path 560ms cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s linear 560ms;
+    will-change: clip-path;
+  }
+
+  .burger-overlay.is-open {
+    pointer-events: auto;
+    visibility: visible;
+    clip-path: circle(120vmax at var(--cx, 90%) var(--cy, 2.7rem));
+    transition:
+      clip-path 820ms cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s linear 0s;
+  }
+
+  .burger-overlay__scrim {
+    position: absolute;
+    inset: 0;
+    background-color: var(--totem-blur-img-darker);
+    backdrop-filter: blur(2.4rem);
+    -webkit-backdrop-filter: blur(2.4rem);
+    opacity: 0;
+    transition: opacity 620ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .burger-overlay.is-open .burger-overlay__scrim {
+    opacity: 1;
+  }
+
+  .burger-overlay__drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: 29.6rem;
+    max-width: calc(100vw - 2.4rem);
+    background-color: var(--totem-beige-light);
+    border-radius: 3.2rem 0 0 3.2rem;
+    box-shadow: var(--totem-shadow-drawer);
+    padding: clamp(1.4rem, 2.4dvh, 2.4rem) 2.4rem clamp(1.8rem, 3.2dvh, 3.2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transform: translate3d(2.4rem, 0, 0);
+    transition: transform 720ms cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: transform;
+  }
+
+  .burger-overlay.is-open .burger-overlay__drawer {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .burger-overlay__top {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.2rem, 2.4dvh, 2.4rem);
+  }
+
+  .burger-overlay__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .burger-overlay__brand {
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    line-height: 1.2;
+    color: var(--totem-wood);
+    text-transform: uppercase;
+  }
+
+  .burger-overlay__close {
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .burger-overlay__close img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .burger-overlay__links {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.8rem, 2dvh, 1.6rem);
+  }
+
+  .burger-overlay__link,
+  .burger-overlay__cta {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 480ms cubic-bezier(0.32, 0.72, 0, 1),
+      transform 480ms cubic-bezier(0.32, 0.72, 0, 1);
+    transition-delay: calc(140ms + var(--stagger, 0) * 55ms);
+  }
+
+  .burger-overlay.is-open .burger-overlay__link,
+  .burger-overlay.is-open .burger-overlay__cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .burger-overlay__link {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+    color: var(--totem-spruce);
+    text-transform: uppercase;
+  }
+
+  :global(.burger-overlay__book-btn) {
+    width: 100%;
+  }
+
+  .burger-overlay__footer {
+    margin-top: auto;
+    padding-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .burger-overlay__phone {
+    font-size: var(--fs-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    color: var(--totem-wood);
+  }
+
+  .burger-overlay__address {
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    color: var(--totem-coniferous);
+    text-transform: uppercase;
+  }
+
+  .burger-overlay__hours {
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    color: var(--totem-moss);
+    text-transform: uppercase;
+  }
+</style>

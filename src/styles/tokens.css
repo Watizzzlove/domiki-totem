@@ -1,0 +1,162 @@
+@font-face {
+  font-family: 'Futura PT';
+  src: url('/domiki-totem/fonts/futura-pt-book.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Futura PT';
+  src: url('/domiki-totem/fonts/futura-pt-light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Fluid breakpoint scale: 1rem = 10px at reference 360 / 768 / 1440 */
+  --bp-base: 360;
+  --vw-clamped: clamp(360px, 100vw, 639px);
+
+  /* Palette (totem / colors) */
+  --totem-white: #ffffff;
+  --totem-beige-light: #f4ece7;
+  --totem-beige-brand: #d6b9aa;
+  --totem-wood: #706059;
+  --totem-soft-coniferous: #b4beb8;
+  --totem-moss: #728479;
+  --totem-coniferous: #2f4a3a;
+  --totem-spruce: #19271e;
+
+  /* Blur & overlays */
+  --totem-blur-transparent: rgba(47, 74, 58, 0.01);
+  --totem-blur-coniferous: rgba(47, 74, 58, 0.24);
+  --totem-blur-img-darker: rgba(0, 0, 0, 0.32);
+
+  /* Shadows & lighting */
+  --totem-shadow-header: 0 1rem 3rem rgba(18, 30, 23, 0.13);
+  --totem-shadow-forest: 0 1rem 1.5rem rgba(18, 30, 23, 0.13);
+  --totem-shadow-drawer: -1.2rem 0 4rem rgba(18, 30, 23, 0.18);
+  --totem-lighting-hover: drop-shadow(0 0 3.2rem rgba(255, 255, 255, 0.5));
+  --totem-lighting-active: drop-shadow(0 0 3.2rem rgba(255, 255, 255, 1));
+
+  /* Typography tokens */
+  --font-main: 'Futura PT', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fs-h1: 2.8rem;
+  --lh-h1: 1.2;
+  --fs-h2: 2.6rem;
+  --lh-h2: 1.1;
+  --ls-h2: 0.05rem;
+  --fs-h3: 2rem;
+  --lh-h3: 1.15;
+  --ls-h3: 0.05rem;
+  --fs-label-lg: 1.4rem;
+  --ls-label-lg: 0.05rem;
+  --fs-label-sm: 1rem;
+  --ls-label-sm: 0.08rem;
+  --fs-accent: 5.6rem;
+  --fs-p-big: 1.6rem;
+  --lh-p-big: 1.45;
+  --fs-p-small: 1.2rem;
+  --lh-p-small: 1.45;
+  --fs-contact: 2.2rem;
+  --fs-wordmark: 6.4rem;
+  --ls-wordmark: 3.2rem;
+
+  /* Radii & transitions */
+  --radius-pill: 999px;
+  --radius-card: 3.2rem;
+  --radius-panel: 2.4rem;
+  --radius-compact: 1.6rem;
+  --radius-header: 0 0 1.2rem 1.2rem;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-btn-fill: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Layer scale */
+  --z-footer-bottom: 1;
+  --z-page: 2;
+  --z-header: 60;
+  --z-burger: 80;
+  --z-modal: 100;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --bp-base: 768;
+    --vw-clamped: clamp(640px, 100vw, 1023px);
+
+    --fs-h1: 3.8rem;
+    --lh-h1: 1.2;
+    --fs-h2: 3.6rem;
+    --lh-h2: 1.05;
+    --ls-h2: 0.1rem;
+    --fs-h3: 2.4rem;
+    --lh-h3: 1.1;
+    --ls-h3: 0.1rem;
+    --fs-label-lg: 1.6rem;
+    --ls-label-lg: 0.1rem;
+    --fs-label-sm: 1.2rem;
+    --ls-label-sm: 0.1rem;
+    --fs-accent: 7.2rem;
+    --fs-p-big: 1.8rem;
+    --lh-p-big: 1.5;
+    --fs-p-small: 1.3rem;
+    --lh-p-small: 1.5;
+    --fs-contact: 2.8rem;
+    --fs-wordmark: 13.6rem;
+    --ls-wordmark: 6.8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --bp-base: 1440;
+    --vw-clamped: clamp(1024px, 100vw, 1900px);
+
+    --fs-h1: 5.6rem;
+    --lh-h1: 7rem;
+    --fs-h2: 4.8rem;
+    --lh-h2: 1.05;
+    --ls-h2: 0.1rem;
+    --fs-h3: 3.2rem;
+    --lh-h3: 1.1;
+    --ls-h3: 0.1rem;
+    --fs-label-lg: 2.2rem;
+    --ls-label-lg: 0.1rem;
+    --fs-label-sm: 1.4rem;
+    --ls-label-sm: 0.1rem;
+    --fs-accent: 9.6rem;
+    --fs-p-big: 2.1rem;
+    --lh-p-big: 1.5;
+    --fs-p-small: 1.4rem;
+    --lh-p-small: 1.5;
+    --fs-contact: 3.6rem;
+    --fs-wordmark: 25.6rem;
+    --ls-wordmark: 12.8rem;
+  }
+}
+
+html {
+  font-size: calc(10 * var(--vw-clamped) / var(--bp-base));
+  scroll-behavior: smooth;
+  background-color: var(--totem-beige-light);
+  color: var(--totem-spruce);
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

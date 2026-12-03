@@ -5,7 +5,7 @@ import {
   focusFirstInteractive,
   trapFocusInModal,
 } from './runtime';
-import { scrollToTarget } from './smooth-scroll';
+import { scrollToTarget, subscribeScroll } from './smooth-scroll';
 import { withBase } from '../lib/base';
 
 function initBurgerMenu(): void {
@@ -147,6 +147,86 @@ function initGlobalActions(): void {
   });
 }
 
+function initHeaderScrollBehavior(): void {
+  const nav = document.querySelector<HTMLElement>('[data-site-nav]');
+  const capsule = nav?.querySelector<HTMLElement>('[data-nav-capsule]');
+  const pill = nav?.querySelector<HTMLButtonElement>('[data-nav-expand]');
+  if (!nav || !capsule || !pill) return;
+
+  const TOP_LOCK_Y = 72;
+  const COLLAPSE_DELTA = 18;
+  const EXPAND_DELTA = 14;
+
+  let isCollapsed = false;
+  let lastY = window.scrollY || window.pageYOffset || 0;
+  let accDelta = 0;
+  let lastDir: 1 | -1 | 0 = 0;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  const setCollapsed = (next: boolean) => {
+    if (next === isCollapsed) return;
+    isCollapsed = next;
+    nav.classList.toggle('is-collapsed', next);
+    pill.setAttribute('aria-expanded', String(!next));
+    pill.tabIndex = next ? 0 : -1;
+  };
+
+  const expandManually = () => {
+    if (!isCollapsed) return;
+    accDelta = 0;
+    lastDir = 0;
+    setCollapsed(false);
+  };
+
+  capsule.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse' && canHover.matches) {
+      expandManually();
+    }
+  });
+
+  capsule.addEventListener('click', (event) => {
+    if (!isCollapsed) return;
+    event.preventDefault();
+    expandManually();
+  });
+
+  pill.addEventListener('click', expandManually);
+
+  subscribeScroll((currentY) => {
+    if (document.body.classList.contains('is-locked')) {
+      lastY = currentY;
+      return;
+    }
+
+    if (currentY <= TOP_LOCK_Y) {
+      accDelta = 0;
+      lastDir = 0;
+      lastY = currentY;
+      setCollapsed(false);
+      return;
+    }
+
+    const dy = currentY - lastY;
+    lastY = currentY;
+    if (Math.abs(dy) < 0.5) return;
+
+    const dir: 1 | -1 = dy > 0 ? 1 : -1;
+    if (dir !== lastDir) {
+      accDelta = 0;
+      lastDir = dir;
+    }
+    accDelta += Math.abs(dy);
+
+    if (dir === 1 && accDelta >= COLLAPSE_DELTA) {
+      accDelta = 0;
+      setCollapsed(true);
+    } else if (dir === -1 && accDelta >= EXPAND_DELTA) {
+      accDelta = 0;
+      setCollapsed(false);
+    }
+  });
+}
+
 function initRevealFooter(): void {
   const footer = document.querySelector<HTMLElement>('[data-reveal-footer]');
   const bottom = footer?.querySelector<HTMLElement>('[data-footer-bottom]');
@@ -191,6 +271,7 @@ function initRevealFooter(): void {
 
 export function initUi(): void {
   initBurgerMenu();
+  initHeaderScrollBehavior();
   initRevealFooter();
   initImageLoadStates();
   initGlobalActions();

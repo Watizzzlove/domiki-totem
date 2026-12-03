@@ -149,8 +149,9 @@ function initGlobalActions(): void {
 
 function initHeaderScrollBehavior(): void {
   const nav = document.querySelector<HTMLElement>('[data-site-nav]');
+  const capsule = nav?.querySelector<HTMLElement>('[data-nav-capsule]');
   const pill = nav?.querySelector<HTMLButtonElement>('[data-nav-expand]');
-  if (!nav || !pill) return;
+  if (!nav || !capsule || !pill) return;
 
   const TOP_LOCK_Y = 48;
   const COLLAPSE_DELTA = 10;
@@ -178,10 +179,16 @@ function initHeaderScrollBehavior(): void {
     setCollapsed(false);
   };
 
-  pill.addEventListener('pointerenter', (event) => {
+  capsule.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse' && canHover.matches) {
       expandManually();
     }
+  });
+
+  capsule.addEventListener('click', (event) => {
+    if (!isCollapsed) return;
+    event.preventDefault();
+    expandManually();
   });
 
   pill.addEventListener('click', expandManually);

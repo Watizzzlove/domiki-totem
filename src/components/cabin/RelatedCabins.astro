@@ -1,0 +1,103 @@
+---
+import CabinCard from '../CabinCard.astro';
+import { defaultContent, getRelatedCabins, type CabinItem } from '../../lib/content';
+import { phpBind } from '../../lib/php-bridge';
+
+export interface Props {
+  currentCabin: CabinItem;
+  currentIdx: number;
+}
+
+const { currentCabin, currentIdx } = Astro.props;
+const related = getRelatedCabins(currentCabin.id);
+const heading = currentCabin.relatedHeading || 'ДРУГИЕ ДОМИКИ';
+---
+
+<section id="related-cabins" class="related-section">
+  <h2
+    class="related-section__title"
+    set:html={phpBind(`cabins.${currentIdx}.relatedHeading`, heading)}
+  />
+
+  <div class="related-grid">
+    {related.map((cabin) => {
+      const origIdx = defaultContent.cabins.findIndex((c) => c.id === cabin.id);
+      return (
+        <div class="related-grid__item">
+          <CabinCard cabin={cabin} cabinIdx={origIdx} />
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .related-section {
+    background-color: var(--totem-white);
+    padding: 4rem var(--container-px);
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    width: 100%;
+  }
+
+  .related-section__title {
+    font-weight: 400;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--ls-h2);
+    color: var(--totem-coniferous);
+    text-transform: uppercase;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    width: 100%;
+  }
+
+  .related-grid__item {
+    width: 100%;
+    height: 40rem;
+  }
+
+  @media (min-width: 640px) {
+    .related-section {
+      padding: 4.8rem var(--container-px);
+      gap: 3.2rem;
+    }
+
+    .related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .related-grid__item {
+      height: 36rem;
+    }
+
+    .related-grid__item:last-child {
+      grid-column: 1 / -1;
+      height: 32rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .related-section {
+      padding: 7.2rem var(--container-px);
+      gap: 3.2rem;
+    }
+
+    .related-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.4rem;
+    }
+
+    .related-grid__item,
+    .related-grid__item:last-child {
+      grid-column: auto;
+      height: 43rem;
+    }
+  }
+</style>

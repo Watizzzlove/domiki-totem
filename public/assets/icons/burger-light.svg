@@ -1,5 +1,5 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="icon">
-<path id="contour_01" d="M6 8.5H24M6 16.5H24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="contour_01" d="M24 15.5C24.5523 15.5 25 15.9477 25 16.5C25 17.0523 24.5523 17.5 24 17.5H6C5.44772 17.5 5 17.0523 5 16.5C5 15.9477 5.44772 15.5 6 15.5H24ZM24 7.5C24.5523 7.5 25 7.94772 25 8.5C25 9.05228 24.5523 9.5 24 9.5H6C5.44772 9.5 5 9.05228 5 8.5C5 7.94772 5.44772 7.5 6 7.5H24Z" fill="white"/>
 </g>
 </svg>

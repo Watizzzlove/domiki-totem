@@ -1,105 +1,65 @@
 ---
 import Button from '../Button.astro';
 import Heading from '../Heading.astro';
+import InfraCard from '../InfraCard.astro';
+import MetricCard from '../MetricCard.astro';
+import Pagination from '../Pagination.astro';
 import { defaultContent } from '../../lib/content';
 import { phpBind } from '../../lib/php-bridge';
 
-const { territoryPage, geography } = defaultContent;
-const locations = territoryPage.nearbyLocations;
+const { nearbySection } = defaultContent.territoryPage;
+const { cards, metricCard } = nearbySection;
 
-const seaKm = phpBind('geography.distanceToSeaKm', String(geography.distanceToSeaKm));
-const seaDesc = phpBind('geography.distanceMetricDescriptionTerritory', geography.distanceMetricDescriptionTerritory);
-const closingTag = phpBind('territoryPage.nearbyClosingTag', territoryPage.nearbyClosingTag);
-const closingText = phpBind('territoryPage.nearbyClosingText', territoryPage.nearbyClosingText);
+const closingTag = phpBind('territoryPage.nearbySection.closingTag', nearbySection.closingTag);
+const closingText = phpBind('territoryPage.nearbySection.closingText', nearbySection.closingText);
 
-const gridClassByIdx = [
-  'nearby-card--beach',
-  'nearby-card--dzhankhot',
-  'nearby-card--gelendzhik',
-  'nearby-card--trails',
+const slotClasses = [
+  'nearby-bento__slot--beach',
+  'nearby-bento__slot--trails',
+  'nearby-bento__slot--dzhankhot',
+  'nearby-bento__slot--gelendzhik',
 ];
 ---
 
 <section id="nearby" class="nearby-section">
-  <div class="nearby-section__head-wrap">
+  <div class="heading-wrapper">
     <Heading
-      titleLine1={territoryPage.nearbyHeadingLine1}
-      titleLine2={territoryPage.nearbyHeadingLine2}
-      description={territoryPage.nearbyDescription}
-      titleLine1Bind="territoryPage.nearbyHeadingLine1"
-      titleLine2Bind="territoryPage.nearbyHeadingLine2"
-      descriptionBind="territoryPage.nearbyDescription"
+      titleLine1={nearbySection.headingLines[0]}
+      titleLine2={nearbySection.headingLines[1]}
+      description={nearbySection.description}
+      titleLine1Bind="territoryPage.nearbySection.headingLines.0"
+      titleLine2Bind="territoryPage.nearbySection.headingLines.1"
+      descriptionBind="territoryPage.nearbySection.description"
       layout="split"
       theme="dark"
+      titleTone="coniferous"
     />
   </div>
 
-  <div class="nearby-slider" data-nearby-slider>
-    <div class="nearby-bento" data-nearby-track>
-      {locations.map((loc, idx) => (
-        <article
-          class:list={['nearby-card totem-card-interactive', gridClassByIdx[idx] || '']}
-          data-nearby-card
-        >
-          <div class="nearby-card__media skeleton-surface">
-            <img
-              src={phpBind(`territoryPage.nearbyLocations.${idx}.image`, loc.image, 'url')}
-              alt={phpBind(`territoryPage.nearbyLocations.${idx}.imageAlt`, loc.imageAlt, 'attr')}
-              class="nearby-card__img totem-photo-zoom"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="nearby-card__overlay" aria-hidden="true"></div>
-
-          {loc.badgeTop && (
-            <div class="nearby-card__badge">
-              <p class="nearby-card__badge-val" set:html={phpBind(`territoryPage.nearbyLocations.${idx}.badgeTop`, loc.badgeTop)} />
-              {loc.badgeBottom && (
-                <p class="nearby-card__badge-cap" set:html={phpBind(`territoryPage.nearbyLocations.${idx}.badgeBottom`, loc.badgeBottom)} />
-              )}
-            </div>
-          )}
-
-          <div class="nearby-card__content">
-            <h3 class="nearby-card__title" set:html={phpBind(`territoryPage.nearbyLocations.${idx}.title`, loc.title)} />
-            <p class="nearby-card__desc" set:html={phpBind(`territoryPage.nearbyLocations.${idx}.description`, loc.description)} />
-          </div>
-        </article>
+  <div class="nearby-carousel" data-carousel>
+    <div class="nearby-bento" data-carousel-track>
+      {cards.map((card, idx) => (
+        <div class:list={['nearby-bento__slot', slotClasses[idx] || '']} data-carousel-card>
+          <InfraCard card={card} bindPrefix={`territoryPage.nearbySection.cards.${idx}`} />
+        </div>
       ))}
 
-      <div class="nearby-metric nearby-metric--desktop">
-        <div class="nearby-metric__top">
-          <span class="nearby-metric__label">ДО МОРЯ</span>
-          <span class="nearby-metric__val"><span set:html={seaKm} /> км</span>
-        </div>
-        <p class="nearby-metric__desc" set:html={seaDesc} />
+      <div class="nearby-bento__slot nearby-bento__slot--metric">
+        <MetricCard metric={metricCard} bindPrefix="territoryPage.nearbySection.metricCard" />
       </div>
     </div>
 
-    <!-- Mobile slider dots -->
-    <div class="nearby-dots" role="tablist" aria-label="Навигация по локациям">
-      {locations.map((loc, idx) => (
-        <button
-          type="button"
-          class:list={['nearby-dot', { 'is-active': idx === 0 }]}
-          data-nearby-dot={idx}
-          aria-label={`Слайд ${idx + 1}: ${loc.title}`}
-          aria-current={idx === 0 ? 'true' : 'false'}
-        />
-      ))}
+    <div class="nearby-pagination-wrap">
+      <Pagination
+        count={cards.length}
+        ariaLabel="Навигация по ближайшим локациям"
+        itemLabels={cards.map((c) => c.title)}
+      />
     </div>
   </div>
 
-  <!-- Mobile standalone Sea Metric -->
-  <div class="nearby-mobile-metric-wrap">
-    <div class="nearby-metric nearby-metric--mobile">
-      <div class="nearby-metric__top">
-        <span class="nearby-metric__label">ДО МОРЯ</span>
-        <span class="nearby-metric__val"><span set:html={seaKm} /> км</span>
-      </div>
-      <p class="nearby-metric__desc" set:html={seaDesc} />
-    </div>
+  <div class="nearby-mobile-metric">
+    <MetricCard metric={metricCard} bindPrefix="territoryPage.nearbySection.metricCard" />
   </div>
 
   <div class="nearby-closing">
@@ -110,9 +70,9 @@ const gridClassByIdx = [
   <div class="nearby-cta-wrap">
     <Button
       variant="dark"
-      label={territoryPage.nearbyCtaLabel}
-      bindPath="territoryPage.nearbyCtaLabel"
-      action="open-booking"
+      label={nearbySection.ctaLabel}
+      bindPath="territoryPage.nearbySection.ctaLabel"
+      bookingAction="booking-open"
       class="nearby-cta"
     />
   </div>
@@ -128,12 +88,15 @@ const gridClassByIdx = [
     width: 100%;
   }
 
-  .nearby-section__head-wrap {
-    padding-inline: 1.6rem;
+  .heading-wrapper,
+  .nearby-mobile-metric,
+  .nearby-closing,
+  .nearby-cta-wrap {
+    padding-inline: var(--container-px);
     width: 100%;
   }
 
-  .nearby-slider {
+  .nearby-carousel {
     display: flex;
     flex-direction: column;
     gap: 1.6rem;
@@ -154,160 +117,24 @@ const gridClassByIdx = [
     display: none;
   }
 
-  .nearby-card {
-    position: relative;
+  .nearby-bento__slot {
+    flex: 0 0 29.6rem;
     width: 29.6rem;
     height: 30rem;
-    flex-shrink: 0;
-    scroll-snap-align: start;
-    border-radius: var(--radius-card);
-    padding: 1.6rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
+    scroll-snap-align: center;
   }
 
-  .nearby-card__media {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius-card);
-  }
-
-  .nearby-card__img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .nearby-card__overlay {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius-card);
-    background-color: var(--totem-blur-img-darker);
-    pointer-events: none;
-  }
-
-  .nearby-card__badge {
-    position: relative;
-    z-index: 2;
-    align-self: flex-start;
-    backdrop-filter: blur(1.4rem);
-    -webkit-backdrop-filter: blur(1.4rem);
-    background-color: var(--totem-blur-coniferous);
-    border-radius: var(--radius-compact);
-    padding: 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .nearby-card__badge-val {
-    font-weight: 300;
-    font-size: var(--fs-accent);
-    line-height: 1;
-    color: var(--totem-beige-brand);
-  }
-
-  .nearby-card__badge-cap {
-    font-size: var(--fs-label-sm);
-    letter-spacing: var(--ls-label-sm);
-    line-height: 1.2;
-    color: var(--totem-white);
-    text-transform: uppercase;
-  }
-
-  .nearby-card__content {
-    position: relative;
-    z-index: 2;
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    color: var(--totem-white);
-  }
-
-  .nearby-card__title {
-    font-weight: 400;
-    font-size: var(--fs-h3);
-    line-height: var(--lh-h3);
-    letter-spacing: var(--ls-h3);
-    text-transform: uppercase;
-  }
-
-  .nearby-card__desc {
-    font-size: var(--fs-p-big);
-    line-height: var(--lh-p-big);
-  }
-
-  .nearby-dots {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding-inline: 1.6rem;
-  }
-
-  .nearby-dot {
-    height: 0.8rem;
-    width: 0.4rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--totem-soft-coniferous);
-    transition: width 260ms var(--ease-out-expo), background-color 220ms ease;
-  }
-
-  .nearby-dot.is-active {
-    width: 2.4rem;
-    background-color: var(--totem-wood);
-  }
-
-  .nearby-metric--desktop {
+  .nearby-bento__slot--metric {
     display: none;
   }
 
-  .nearby-mobile-metric-wrap {
+  .nearby-pagination-wrap {
+    display: flex;
+    justify-content: center;
     padding-inline: 1.6rem;
-    width: 100%;
-  }
-
-  .nearby-metric {
-    background-color: var(--totem-coniferous);
-    border-radius: var(--radius-card);
-    padding: 1.6rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 0.8rem;
-  }
-
-  .nearby-metric__top {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.6rem;
-  }
-
-  .nearby-metric__label {
-    font-size: var(--fs-label-sm);
-    letter-spacing: var(--ls-label-sm);
-    line-height: 1.2;
-    color: var(--totem-white);
-    text-transform: uppercase;
-  }
-
-  .nearby-metric__val {
-    font-weight: 300;
-    font-size: var(--fs-accent);
-    line-height: 1;
-    color: var(--totem-beige-brand);
-  }
-
-  .nearby-metric__desc {
-    font-size: var(--fs-p-big);
-    line-height: var(--lh-p-big);
-    color: var(--totem-white);
   }
 
   .nearby-closing {
-    padding-inline: 1.6rem;
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
@@ -316,8 +143,8 @@ const gridClassByIdx = [
 
   .nearby-closing__tag {
     font-size: var(--fs-label-sm);
+    line-height: var(--lh-label-sm);
     letter-spacing: var(--ls-label-sm);
-    line-height: 1.2;
     text-transform: uppercase;
   }
 
@@ -327,8 +154,6 @@ const gridClassByIdx = [
   }
 
   .nearby-cta-wrap {
-    padding-inline: 1.6rem;
-    width: 100%;
     display: flex;
     justify-content: center;
   }
@@ -338,21 +163,21 @@ const gridClassByIdx = [
     justify-content: center;
   }
 
-  /* Tablet >= 640px (12x5 Bento Grid) */
+  /* Tablet >= 640px (12x5 Bento Grid, h: 642px) */
   @media (min-width: 640px) {
     .nearby-section {
-      padding: 6.4rem 1.6rem;
+      padding: 6.4rem var(--container-px);
       gap: 3.2rem;
     }
 
-    .nearby-section__head-wrap,
+    .heading-wrapper,
     .nearby-closing,
     .nearby-cta-wrap {
       padding-inline: 0;
     }
 
-    .nearby-dots,
-    .nearby-mobile-metric-wrap {
+    .nearby-pagination-wrap,
+    .nearby-mobile-metric {
       display: none;
     }
 
@@ -366,46 +191,36 @@ const gridClassByIdx = [
       padding-inline: 0;
     }
 
-    .nearby-card {
+    .nearby-bento__slot {
+      flex: initial;
       width: auto;
-      height: auto;
+      height: 100%;
     }
 
-    .nearby-card--beach {
+    .nearby-bento__slot--beach {
       grid-column: 1 / span 7;
       grid-row: 1 / span 3;
     }
 
-    .nearby-card--trails {
+    .nearby-bento__slot--trails {
       grid-column: 8 / span 5;
       grid-row: 1 / span 3;
     }
 
-    .nearby-card--dzhankhot {
+    .nearby-bento__slot--dzhankhot {
       grid-column: 1 / span 4;
       grid-row: 4 / span 2;
     }
 
-    .nearby-card--gelendzhik {
+    .nearby-bento__slot--gelendzhik {
       grid-column: 5 / span 4;
       grid-row: 4 / span 2;
     }
 
-    .nearby-metric--desktop {
-      display: flex;
+    .nearby-bento__slot--metric {
+      display: block;
       grid-column: 9 / span 4;
       grid-row: 4 / span 2;
-    }
-
-    .nearby-metric__top {
-      flex-direction: column;
-      gap: 0.4rem;
-      width: 100%;
-    }
-
-    .nearby-metric__val {
-      width: 100%;
-      text-align: right;
     }
 
     .nearby-closing {
@@ -419,62 +234,43 @@ const gridClassByIdx = [
     }
   }
 
-  /* Desktop >= 1024px (8x5 Bento Grid) */
+  /* Desktop >= 1024px (8x5 Bento Grid, h: 809px) */
   @media (min-width: 1024px) {
     .nearby-section {
-      padding: 12.8rem 0;
+      padding: 12.8rem var(--container-px);
       gap: 4.8rem;
     }
 
     .nearby-bento {
       grid-template-columns: repeat(8, minmax(0, 1fr));
       grid-template-rows: repeat(5, minmax(0, 1fr));
-      padding-inline: 3.2rem;
       gap: 1.6rem;
-      height: 82rem;
+      height: 80.9rem;
     }
 
-    .nearby-card,
-    .nearby-metric--desktop {
-      padding: 2.4rem;
-    }
-
-    .nearby-card__badge {
-      border-radius: var(--radius-panel);
-      padding: 1.6rem;
-    }
-
-    .nearby-card__content {
-      gap: 1.2rem;
-    }
-
-    .nearby-card--beach {
+    .nearby-bento__slot--beach {
       grid-column: 1 / span 5;
       grid-row: 1 / span 3;
     }
 
-    .nearby-card--trails {
+    .nearby-bento__slot--trails {
       grid-column: 6 / span 3;
       grid-row: 1 / span 3;
     }
 
-    .nearby-card--dzhankhot {
+    .nearby-bento__slot--dzhankhot {
       grid-column: 1 / span 3;
       grid-row: 4 / span 2;
     }
 
-    .nearby-card--gelendzhik {
+    .nearby-bento__slot--gelendzhik {
       grid-column: 4 / span 3;
       grid-row: 4 / span 2;
     }
 
-    .nearby-metric--desktop {
+    .nearby-bento__slot--metric {
       grid-column: 7 / span 2;
       grid-row: 4 / span 2;
-    }
-
-    .nearby-closing {
-      padding-inline: 3.2rem;
     }
   }
 </style>

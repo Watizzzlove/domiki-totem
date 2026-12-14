@@ -2,413 +2,1167 @@
   "site": {
     "brand": "ТОТЕМ",
     "brandLatin": "TOTEM",
-    "phoneDisplay": "8 (928) 662-45-22",
+    "brandLocationTag": "TOTEM · ДИВНОМОРСКОЕ",
+    "phoneDisplay": "+7 (928) 662-45-22",
     "phoneHref": "tel:+79286624522",
-    "email": "Domikitotem@mail.ru",
-    "workingHours": "пн-пт 09:00 - 20:00",
-    "receptionHours": "Администратор 24/7 · Заезд с 14:00",
-    "legalName": "ИП Каурцева А.А",
-    "inn": "250813525925",
-    "ogrnip": "324237500056818",
-    "copyright": "© TOTEM, 2026",
-    "studioCredit": "Дизайн и разработка - KUPTSOFT ATELIER"
+    "email": "domikitotem@mail.ru",
+    "responseTimeHint": "ответим в течение 5 минут",
+    "addressShort": "ул. Ленина, 71Б, с. Дивноморское",
+    "addressFull": "Краснодарский край, г. Геленджик, с. Дивноморское, ул. Ленина, 71Б",
+    "addressLabel": "Адрес",
+    "workingHoursLabel": "Режим работы",
+    "workingHoursFooter": "пн-пт 09:00 - 20:00",
+    "workingHoursFooterLabel": "Время работы:",
+    "orgDataLabel": "Данные организации",
+    "adminHours": "Администратор на связи 24/7",
+    "checkInOutHours": "Заезд с 14:00, выезд до 12:00",
+    "receptionShort": "Администратор 24/7 · Заезд с 14:00",
+    "messengers": {
+      "telegramUrl": "https://t.me/+79286624522",
+      "whatsappUrl": "https://wa.me/79286624522"
+    },
+    "legal": {
+      "owner": "ИП Каурцева А.А.",
+      "inn": "250813525925",
+      "ogrnip": "324237500056818",
+      "copyright": "© TOTEM, 2026",
+      "studioCredit": "Дизайн и разработка - KUPTSOFT ATELIER",
+      "studioUrl": "",
+      "privacyPolicyLabel": "Политика обработки персональных данных",
+      "privacyPolicyUrl": "/documents/privacy-policy.pdf"
+    },
+    "navigation": [
+      { "id": "cabins", "label": "Домики", "href": "/#cabins" },
+      { "id": "territory", "label": "Территория", "href": "/territory/" },
+      { "id": "information", "label": "Информация", "href": "/information/" }
+    ],
+    "footerLinks": [
+      { "label": "домики", "href": "/#cabins" },
+      { "label": "территория", "href": "/territory/" },
+      { "label": "документы", "href": "/information/#documents" },
+      { "label": "контакты", "href": "/information/#contacts" }
+    ],
+    "footerCta": {
+      "title": "Ждём вас на базе отдыха “Тотем”",
+      "buttonLabel": "ВЫБРАТЬ ДОМИК"
+    },
+    "yandex": {
+      "oid": "188167061135",
+      "rating": "5.0",
+      "reviewsCountLabel": "156 отзывов",
+      "mapsPlaceUrl": "https://yandex.ru/maps/org/totem/188167061135/",
+      "mapEmbedUrl": "https://yandex.ru/map-widget/v1/?ll=38.136223%2C44.512307&mode=poi&poi%5Bpoint%5D=38.136223%2C44.512307&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D188167061135&z=17",
+      "mapPlaceholderText": "Здесь будет интерактивная Яндекс.Карта",
+      "reviewsEmbedUrl": "https://yandex.ru/maps-reviews-widget/188167061135?comments",
+      "reviewsPlaceholderText": "Здесь будут отзывы с Яндекс.Карт",
+      "lat": 44.512307,
+      "lng": 38.136223
+    },
+    "decorImages": {
+      "pineBranchCabins": {
+        "src": "/assets/photos/decor-pine-cabins.webp",
+        "alt": ""
+      },
+      "pineBranchFooter": {
+        "src": "/assets/photos/decor-pine-footer.webp",
+        "alt": ""
+      }
+    },
+    "seoDefaults": {
+      "enableJsonLd": true,
+      "enableLlmsTxt": true
+    }
   },
-  "geography": {
-    "address": "ул. Ленина, 71Б, с. Дивноморское, Геленджик, Краснодарский край",
-    "lat": 44.512348,
-    "lng": 38.13617,
-    "territoryAreaSotok": 60,
-    "distanceToSeaKm": 1.4,
-    "distanceToSeaMinutes": 15,
-    "distanceMetricDescriptionHome": "15 минут пешком до Центрального галечного пляжа",
-    "distanceMetricDescriptionTerritory": "15 минут пешком по прямой дороге до Центрального пляжа"
+  "booking": {
+    "bnovo": {
+      "enabled": false,
+      "uid": "",
+      "bookingBaseUrl": "https://reservationsteps.ru/rooms/index/",
+      "lang": "ru",
+      "openInNewTab": true
+    },
+    "limits": {
+      "minAdults": 1,
+      "maxAdults": 6,
+      "defaultAdults": 2,
+      "maxChildren": 4,
+      "maxTotalGuests": 6,
+      "maxChildAge": 17
+    },
+    "labels": {
+      "datesLabel": "Заезд — выезд",
+      "datesPlaceholder": "Выбрать даты",
+      "guestsLabel": "Гости",
+      "submitButton": "Подобрать домик",
+      "cabinBookButton": "ЗАБРОНИРОВАТЬ",
+      "detailsButton": "ПОДРОБНЕЕ"
+    }
   },
-  "bnovo": {
-    "enabled": true,
-    "uid": "",
-    "mode": "iframe_modal",
-    "customBaseUrl": "",
-    "lang": "ru",
-    "scrollToRooms": true,
-    "openInNewTab": false
+  "cultureAndRules": {
+    "headingLines": [
+      "КУЛЬТУРА ОТДЫХА",
+      "И ПРАВИЛА ПРОЖИВАНИЯ"
+    ],
+    "description": "Заезд с 14:00, выезд до 12:00. Для малышей бесплатно выдаём манеж и стульчик; с маленькими собаками можно без доплаты, с крупными — от 1 000 ₽.",
+    "ctaLabel": "ПОКАЗАТЬ НАЛИЧИЕ",
+    "backgroundImage": {
+      "src": "/assets/photos/rules-bg.jpg",
+      "alt": "Ветки пицундской сосны на фоне правил проживания"
+    },
+    "rules": [
+      {
+        "id": "check-in",
+        "icon": "forest_clock",
+        "title": "ЗАЕЗД С 14:00 · ВЫЕЗД ДО 12:00 · АДМИНИСТРАТОР 24/7",
+        "body": "Круглосуточный дежурный администратор на территории по ул. Ленина, 71Б.",
+        "defaultOpen": false
+      },
+      {
+        "id": "quiet-hours",
+        "icon": "forest_clock",
+        "title": "РЕЖИМ ТИШИНЫ 22:00 — 10:00",
+        "body": "Семейный отдых без громкой музыки и вечеринок — на всех 60 сотках соснового бора ценится покой и уважение между гостями.",
+        "defaultOpen": true
+      },
+      {
+        "id": "security",
+        "icon": "closed_territory",
+        "title": "ЗАКРЫТАЯ ТЕРРИТОРИЯ · ВИДЕОНАБЛЮДЕНИЕ И ПАРКОВКА 24/7",
+        "body": "Въезд и вход только для проживающих гостей; две бесплатные парковки под камерами.",
+        "defaultOpen": false
+      },
+      {
+        "id": "no-smoking",
+        "icon": "no_smoking",
+        "title": "КУРЕНИЕ В ДОМАХ ЗАПРЕЩЕНО · СВОЙ МАНГАЛ У ДОМА",
+        "body": "Курение разрешено только на улице в отведённых местах; мангалы у каждого дома, шампуры бесплатно.",
+        "defaultOpen": false
+      },
+      {
+        "id": "pets-kids",
+        "icon": "pets_and_care",
+        "title": "МАЛЕНЬКИЕ СОБАКИ БЕСПЛАТНО · КРУПНЕЕ ОТ 1 000 ₽",
+        "body": "Можно с питомцами по предварительному согласованию при бронировании; манеж и стульчик для малышей бесплатно.",
+        "defaultOpen": false
+      }
+    ]
   },
-  "seo": {
-    "enableJsonLd": true,
-    "enableLlmsTxt": true,
-    "main": {
+  "homePage": {
+    "hero": {
+      "titleLines": [
+        "БАЗА ОТДЫХА В БОРУ ДИВНОМОРСКОГО:",
+        "ДОМИКИ, БАНЯ,",
+        "МАНГАЛЫ, ТЁПЛЫЙ БАССЕЙН"
+      ],
+      "descriptionLines": [
+        "База отдыха «Тотем» : 8 домиков в сосновом лесу",
+        "от 5 000 ₽/сутки.",
+        "15 минут пешком до Чёрного моря."
+      ],
+      "backgroundImage": {
+        "src": "/assets/photos/hero-main.jpg",
+        "alt": "Деревянные домики базы отдыха «Тотем» среди пицундских сосен на закате"
+      }
+    },
+    "cabinsSection": {
+      "headingLines": [
+        "ДОМИКИ В СОСНОВОМ ЛЕСУ.",
+        "ВАШ РИТМ ТИШИНЫ."
+      ],
+      "description": "8 деревянных домиков с террасами и мангальными зонами: от студии на 2–3 гостей (30 м²) до двухэтажного коттеджа для семьи и компании (90 м²).",
+      "counterNumber": "08",
+      "counterLabelLines": [
+        "ДОМИКОВ.",
+        "НИЧЕГО ЛИШНЕГО."
+      ],
+      "counterText": "Закрытая территория 60 соток только для гостей — без шума, посторонних и суеты."
+    },
+    "infrastructureSection": {
+      "headingLines": [
+        "БАССЕЙН, БАНЯ И ВРЕМЯ",
+        "БЕЗ СПЕШКИ."
+      ],
+      "description": "Подогреваемый бассейн 10×4 м до +30 °C, русская баня на дровах, 8 мангальных зон, бесплатная парковка, Wi-Fi и детская площадка.",
+      "cards": [
+        {
+          "id": "pool",
+          "title": "БАССЕЙН С ПОДОГРЕВОМ",
+          "description": "Чаша 10×4 м круглый год (08:00–23:00), бесплатно для гостей.",
+          "image": {
+            "src": "/assets/photos/infra-pool.jpg",
+            "alt": "Подогреваемый открытый бассейн 10×4 м среди сосен"
+          },
+          "badgeValue": "до +30°",
+          "badgeLabel": "КРУГЛЫЙ ГОД",
+          "href": "/territory/#element-heated-pool",
+          "mapObjectIds": ["object-pool"]
+        },
+        {
+          "id": "banya",
+          "title": "РУССКАЯ БАНЯ НА ДРОВАХ",
+          "description": "2 000 ₽/час (от 2 ч): ведро, полотенца, шапочки, тапочки, чай и масла.",
+          "image": {
+            "src": "/assets/photos/infra-banya.jpg",
+            "alt": "Русская баня на дровах с террасой и купелью в лесу"
+          },
+          "href": "/territory/#element-wood-sauna",
+          "mapObjectIds": ["object-banya"]
+        },
+        {
+          "id": "bbq",
+          "title": "СВОЯ МАНГАЛЬНАЯ ЗОНА",
+          "description": "Отдельный мангал и веранда у каждого дома, шампуры бесплатно.",
+          "image": {
+            "src": "/assets/photos/infra-bbq.jpg",
+            "alt": "Индивидуальная мангальная зона и веранда у домика"
+          },
+          "href": "/territory/#element-bbq-areas"
+        },
+        {
+          "id": "forest",
+          "title": "РЕЛИКТОВЫЙ СОСНОВЫЙ БОР",
+          "description": "60 соток закрытой территории: Wi-Fi, парковка и детские качели.",
+          "image": {
+            "src": "/assets/photos/infra-forest.jpg",
+            "alt": "Реликтовый сосновый лес с видом на море"
+          },
+          "href": "/territory/#element-outdoor-leisure",
+          "mapObjectIds": ["object-staff"]
+        }
+      ],
+      "metricCard": {
+        "label": "ДО МОРЯ",
+        "value": "1.4 км",
+        "description": "15 минут пешком до Центрального галечного пляжа",
+        "href": "/territory/#nearby"
+      },
+      "closingTag": "ЛЕС. МОРЕ. ТЁПЛЫЕ ВЕЧЕРА.",
+      "closingText": "Всё нужное для тихого семейного отдыха в Дивноморском."
+    },
+    "seo": {
       "title": "База отдыха «ТОТЕМ» в Дивноморском — домики в сосновом бору, бассейн и баня",
       "description": "База отдыха «Тотем» (ул. Ленина, 71Б, Дивноморское): 8 домиков в сосновом лесу от 5 000 ₽/сутки. Подогреваемый бассейн +30 °C, баня на дровах, 15 минут до Чёрного моря.",
       "ogTitle": "База отдыха «ТОТЕМ» — домики в бору Дивноморского",
       "ogDescription": "8 отдельных домиков на 60 сотках соснового леса, круглогодичный тёплый бассейн +30 °C и баня. 1.4 км до Чёрного моря."
+    }
+  },
+  "cabins": [
+    {
+      "id": "cabin-50",
+      "slug": "domik-50",
+      "bnovoRoomId": "",
+      "badgeNumber": "50",
+      "title": "ДОМИК 50 М²",
+      "cardTitle": "ДОМИК 50 М²",
+      "capacityLabel": "1 этаж · до 4 гостей (2+2)",
+      "areaSqm": 50,
+      "countOnSite": 3,
+      "specsParts": ["50 М²", "до 4 гостей (2+2)", "на базе 3 шт"],
+      "priceFromRub": 6000,
+      "priceLabel": "ОТ 6 000 ₽ / НОЧЬ",
+      "cardImage": {
+        "src": "/assets/photos/cabin-50.jpg",
+        "alt": "Домик 50 м² в сосновом бору с террасой"
+      },
+      "heroImage": {
+        "src": "/assets/photos/rooms/50-hero.jpg",
+        "alt": "Одноэтажный деревянный домик 50 м² среди пицундских сосен"
+      },
+      "mapListTitle": "ДОМИКИ 50 М² (3 ШТ.)",
+      "mapListSubtitle": "До 4 гостей · мангал · от 6 000 ₽",
+      "mapPopupSummary": "1 этаж · до 4 гостей (2+2) · спальня · кухня-гостиная · мангал · Wi-Fi",
+      "mapObjectIds": ["object-cabin_50_1", "object-cabin_50_2", "object-cabin_50_3"],
+      "amenitiesHeading": "ЧТО ЕСТЬ В ДОМИКЕ",
+      "amenities": [
+        { "icon": "bedroom", "label": "Изолированная спальня" },
+        { "icon": "shower", "label": "Санузел с душем" },
+        { "icon": "kitchen", "label": "Кухня-гостиная" },
+        { "icon": "terrace", "label": "Терраса и качели" },
+        { "icon": "grill", "label": "Свой мангал" },
+        { "icon": "air_conditioner", "label": "Кондиционер" },
+        { "icon": "washer", "label": "Стиральная машина" },
+        { "icon": "television", "label": "Телевизор" }
+      ],
+      "roomsSectionHeading": "ПОДРОБНЕЕ О ДОМИКЕ",
+      "roomsSectionDescription": "Одноэтажный деревянный дом с изолированной спальней, просторной кухней-гостиной, тёплым полом и индивидуальной мангальной зоной среди сосен.",
+      "rooms": [
+        {
+          "id": "bedrooms",
+          "title": "Спальня",
+          "photos": [
+            { "src": "/assets/photos/rooms/50-bed-1.jpg", "alt": "Изолированная спальня с двуспальной кроватью в домике 50 м²" },
+            { "src": "/assets/photos/rooms/50-bed-2.jpg", "alt": "Уютная спальня с прикроватными тумбами в домике 50 м²" }
+          ],
+          "emptyPhotoText": "Фото спальни пока недоступно",
+          "features": [
+            { "icon": "bedroom", "text": "Изолированная спальня с двуспальной кроватью" },
+            { "icon": "television", "text": "Телевизор и затемняющие шторы" },
+            { "icon": "bedroom", "text": "Дополнительные спальные места в гостиной (формат 2+2)" }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "title": "Кухня-гостиная",
+          "photos": [
+            { "src": "/assets/photos/rooms/50-kitchen-1.jpg", "alt": "Просторная кухня-гостиная с обеденным столом и кондиционером в домике 50 м²" },
+            { "src": "/assets/photos/rooms/50-kitchen-2.jpg", "alt": "Гостиная с панорамными окнами и диваном в домике 50 м²" },
+            { "src": "/assets/photos/rooms/50-kitchen-3.jpg", "alt": "Обеденная зона и кухонный гарнитур в домике 50 м²" }
+          ],
+          "emptyPhotoText": "Фото кухни пока недоступно",
+          "features": [
+            { "icon": "kitchen", "text": "Кухонная зона с варочной панелью и вытяжкой" },
+            { "icon": "refrigerator", "text": "Холодильник и тёплый пол" },
+            { "icon": "tableware", "text": "Обеденный стол, посуда и мягкий диван" },
+            { "icon": "air_conditioner", "text": "Кондиционер и телевизор" }
+          ]
+        },
+        {
+          "id": "bathrooms",
+          "title": "Санузел",
+          "photos": [
+            { "src": "/assets/photos/rooms/50-bath-1.jpg", "alt": "Санузел со стиральной машиной и душем в домике 50 м²" }
+          ],
+          "emptyPhotoText": "Фото санузла пока недоступно",
+          "features": [
+            { "icon": "toilet", "text": "Собственный совмещённый санузел" },
+            { "icon": "shower", "text": "Душевая зона и зеркало с подсветкой" },
+            { "icon": "washer", "text": "Стиральная машина и комплект полотенец" }
+          ]
+        },
+        {
+          "id": "terrace",
+          "title": "Терраса и территория",
+          "photos": [
+            { "src": "/assets/photos/rooms/50-terrace-1.jpg", "alt": "Терраса со столом и стульями среди сосен у домика 50 м²" },
+            { "src": "/assets/photos/rooms/50-terrace-2.jpg", "alt": "Индивидуальная мангальная зона у домика 50 м²" },
+            { "src": "/assets/photos/rooms/50-terrace-3.jpg", "alt": "Деревянные садовые качели в сосновом бору у домика 50 м²" }
+          ],
+          "emptyPhotoText": "Фото террасы пока недоступно",
+          "features": [
+            { "icon": "terrace", "text": "Собственная веранда с уличной мебелью и качелями" },
+            { "icon": "grill", "text": "Индивидуальная мангальная зона, шампуры включены" },
+            { "icon": "pool_included", "text": "Подогреваемый бассейн 10×4 м бесплатно для гостей" },
+            { "icon": "parking_included", "text": "Бесплатная парковка под видеонаблюдением и Wi-Fi" }
+          ]
+        }
+      ],
+      "relatedHeading": "ДРУГИЕ ДОМИКИ",
+      "seo": {
+        "title": "Домик 50 м² в сосновом бору — база отдыха «ТОТЕМ», Дивноморское",
+        "description": "Одноэтажный деревянный домик 50 м² для семьи до 4 гостей (2+2) от 6 000 ₽/ночь: изолированная спальня, кухня-гостиная, стиральная машина, терраса и мангал.",
+        "ogTitle": "Домик 50 м² · до 4 гостей — база отдыха «ТОТЕМ»",
+        "ogDescription": "Спальня, кухня-гостиная с тёплым полом, стиральная машина, терраса и свой мангал среди пицундских сосен. От 6 000 ₽/ночь."
+      }
     },
-    "territory": {
+    {
+      "id": "cabin-90",
+      "slug": "domik-90",
+      "bnovoRoomId": "",
+      "badgeNumber": "90",
+      "title": "ДОМИК 90 М²",
+      "cardTitle": "ДОМИК 90 М² · для компаний",
+      "capacityLabel": "2 этажа · до 6 гостей",
+      "areaSqm": 90,
+      "countOnSite": 1,
+      "specsParts": ["90 М²", "2 этажа · до 6 гостей", "на базе 1 шт"],
+      "priceFromRub": 10000,
+      "priceLabel": "ОТ 10 000 ₽ / НОЧЬ",
+      "cardImage": {
+        "src": "/assets/photos/cabin-90.jpg",
+        "alt": "Двухэтажный флагманский домик 90 м² с панорамными окнами"
+      },
+      "heroImage": {
+        "src": "/assets/photos/rooms/90-hero.jpg",
+        "alt": "Двухэтажный коттедж 90 м² базы отдыха «Тотем» среди сосен"
+      },
+      "mapListTitle": "ДОМИК 90 М² · ФЛАГМАН",
+      "mapListSubtitle": "2 этажа · до 6 гостей · от 10 000 ₽",
+      "mapPopupSummary": "2 этажа · 4+2 гостей · 2 спальни · кухня-гостиная · мангальная зона",
+      "mapObjectIds": ["object-cabin_90_flagship"],
+      "amenitiesHeading": "ЧТО ЕСТЬ В ДОМИКЕ",
+      "amenities": [
+        { "icon": "bedroom", "label": "2 спальни" },
+        { "icon": "shower", "label": "2 душа" },
+        { "icon": "kitchen", "label": "Кухня с техникой" },
+        { "icon": "terrace", "label": "2 террасы" },
+        { "icon": "grill", "label": "Мангал" },
+        { "icon": "air_conditioner", "label": "Кондиционер" },
+        { "icon": "washer", "label": "Стиральная машина" },
+        { "icon": "television", "label": "Телевизор" }
+      ],
+      "roomsSectionHeading": "ПОДРОБНЕЕ О ДОМИКЕ",
+      "roomsSectionDescription": "Просыпаться от света, а не от будильника. Двухэтажный коттедж для семьи или компании до 6 гостей с двумя спальнями, двумя санузлами и видовыми террасами.",
+      "rooms": [
+        {
+          "id": "bedrooms",
+          "title": "Спальни",
+          "photos": [
+            { "src": "/assets/photos/rooms/90-bed-1.jpg", "alt": "Просторная спальня с панорамными окнами на втором этаже домика 90 м²" },
+            { "src": "/assets/photos/rooms/90-bed-2.jpg", "alt": "Вторая спальня с двуспальной кроватью и телевизором в домике 90 м²" },
+            { "src": "/assets/photos/rooms/90-bed-3.jpg", "alt": "Вид из спальни на горы и террасу домика 90 м²" }
+          ],
+          "emptyPhotoText": "Фото спален пока недоступно",
+          "features": [
+            { "icon": "bedroom", "text": "Двуспальная кровать в каждой спальне" },
+            { "icon": "stairs", "text": "По одной спальне на 1-м и 2-м этажах" },
+            { "icon": "bedroom", "text": "Дополнительные спальные места" }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "title": "Кухня",
+          "photos": [
+            { "src": "/assets/photos/rooms/90-kitchen-1.jpg", "alt": "Оборудованная кухня с варочной панелью, вытяжкой и микроволновкой в домике 90 м²" },
+            { "src": "/assets/photos/rooms/90-kitchen-2.jpg", "alt": "Кухня-гостиная с панорамными окнами и обеденным столом в домике 90 м²" },
+            { "src": "/assets/photos/rooms/90-kitchen-3.jpg", "alt": "Зона отдыха с диваном и столом в гостиной домика 90 м²" }
+          ],
+          "emptyPhotoText": "Фото кухни пока недоступно",
+          "features": [
+            { "icon": "kitchen", "text": "Варочная панель и микроволновая печь" },
+            { "icon": "refrigerator", "text": "Холодильник" },
+            { "icon": "dishwasher", "text": "Посудомоечная машина" },
+            { "icon": "tableware", "text": "Полный набор посуды и обеденная зона" }
+          ]
+        },
+        {
+          "id": "bathrooms",
+          "title": "Санузлы",
+          "photos": [
+            { "src": "/assets/photos/rooms/90-bath-1.jpg", "alt": "Санузел с отделкой под дерево и душевой в домике 90 м²" },
+            { "src": "/assets/photos/rooms/90-bath-2.jpg", "alt": "Второй санузел со стиральной машиной и душем в домике 90 м²" }
+          ],
+          "emptyPhotoText": "Фото санузлов пока недоступно",
+          "features": [
+            { "icon": "toilet", "text": "Два санузла: на 1-м и 2-м этажах" },
+            { "icon": "shower", "text": "Душевая кабина" },
+            { "icon": "shower", "text": "Фен" },
+            { "icon": "washer", "text": "Комплект полотенец и гигиенические принадлежности" }
+          ]
+        },
+        {
+          "id": "terrace",
+          "title": "Терраса и территория",
+          "photos": [
+            { "src": "/assets/photos/rooms/90-terrace-1.jpg", "alt": "Открытая видовая терраса второго этажа домика 90 м²" },
+            { "src": "/assets/photos/rooms/90-terrace-2.jpg", "alt": "Терраса с уличной мебелью и видом на сосны и горы" },
+            { "src": "/assets/photos/rooms/90-terrace-3.jpg", "alt": "Фасад и нижняя терраса двухэтажного коттеджа 90 м²" }
+          ],
+          "emptyPhotoText": "Фото террасы пока недоступно",
+          "features": [
+            { "icon": "terrace", "text": "Собственная терраса с уличной мебелью" },
+            { "icon": "grill", "text": "Своя мангальная зона, шампуры включены" },
+            { "icon": "pool_included", "text": "Подогреваемый бассейн 10×4 м" },
+            { "icon": "parking_included", "text": "Детская площадка и парковка под видеонаблюдением" }
+          ]
+        }
+      ],
+      "relatedHeading": "ДРУГИЕ ДОМИКИ",
+      "seo": {
+        "title": "Домик 90 м² двухэтажный — база отдыха «ТОТЕМ», Дивноморское",
+        "description": "Флагманский двухэтажный коттедж 90 м² до 6 гостей от 10 000 ₽/ночь: 2 спальни, 2 санузла, 2 видовые террасы, кухня с техникой, мангал и тёплый бассейн.",
+        "ogTitle": "Домик 90 м² · 2 этажа, до 6 гостей — база отдыха «ТОТЕМ»",
+        "ogDescription": "2 спальни, 2 душа, 2 террасы, полностью оборудованная кухня, своя мангальная зона и подогреваемый бассейн +30 °C."
+      }
+    },
+    {
+      "id": "cabin-65",
+      "slug": "domik-65",
+      "bnovoRoomId": "",
+      "badgeNumber": "65",
+      "title": "ДОМИК 65 М²",
+      "cardTitle": "ДОМИК 65 М²",
+      "capacityLabel": "1 этаж · до 6 гостей (4+2)",
+      "areaSqm": 65,
+      "countOnSite": 1,
+      "specsParts": ["65 М²", "до 6 гостей (4+2)", "на базе 1 шт"],
+      "priceFromRub": 7000,
+      "priceLabel": "ОТ 7 000 ₽ / НОЧЬ",
+      "cardImage": {
+        "src": "/assets/photos/cabin-65.jpg",
+        "alt": "Семейный домик 65 м² с верандой в сосновом лесу"
+      },
+      "heroImage": {
+        "src": "/assets/photos/rooms/65-hero.jpg",
+        "alt": "Семейный домик 65 м² с широкой верандой и подвесными креслами"
+      },
+      "mapListTitle": "ДОМИК 65 М²",
+      "mapListSubtitle": "До 6 гостей · веранда · от 7 000 ₽",
+      "mapPopupSummary": "Семейный дом · до 6 гостей (4+2) · спальня · веранда · кухня · мангал · Wi-Fi",
+      "mapObjectIds": ["object-cabin_65"],
+      "amenitiesHeading": "ЧТО ЕСТЬ В ДОМИКЕ",
+      "amenities": [
+        { "icon": "bedroom", "label": "Спальня и гостиная (4+2)" },
+        { "icon": "shower", "label": "Санузел с душем" },
+        { "icon": "kitchen", "label": "Полноценная кухня" },
+        { "icon": "terrace", "label": "Широкая веранда" },
+        { "icon": "grill", "label": "Свой мангал" },
+        { "icon": "television", "label": "Телевизор" }
+      ],
+      "roomsSectionHeading": "ПОДРОБНЕЕ О ДОМИКЕ",
+      "roomsSectionDescription": "Просторный одноэтажный семейный дом с выделенной спальней, панорамной гостиной, полноценной кухней и широкой верандой среди сосен.",
+      "rooms": [
+        {
+          "id": "bedrooms",
+          "title": "Спальня и гостиная",
+          "photos": [
+            { "src": "/assets/photos/rooms/65-bed-1.jpg", "alt": "Светлая спальня с двуспальной кроватью и выходом на веранду в домике 65 м²" },
+            { "src": "/assets/photos/rooms/65-bed-2.jpg", "alt": "Спальня со шкафом и балконом в семейном домике 65 м²" },
+            { "src": "/assets/photos/rooms/65-living-1.jpg", "alt": "Просторная панорамная гостиная с диваном и столом в домике 65 м²" }
+          ],
+          "emptyPhotoText": "Фото спальни пока недоступно",
+          "features": [
+            { "icon": "bedroom", "text": "Выделенная спальня с двуспальной кроватью и выходом на веранду" },
+            { "icon": "bedroom", "text": "Просторная гостиная с большим диваном (до 6 гостей, формат 4+2)" },
+            { "icon": "television", "text": "Телевизор, шкаф и панорамные окна с видом на сосны" }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "title": "Кухня",
+          "photos": [
+            { "src": "/assets/photos/rooms/65-kitchen-1.jpg", "alt": "Кухонная зона с варочной панелью, вытяжкой, раковиной и посудой в домике 65 м²" },
+            { "src": "/assets/photos/rooms/65-kitchen-2.jpg", "alt": "Обеденная зона у панорамных окон в домике 65 м²" }
+          ],
+          "emptyPhotoText": "Фото кухни пока недоступно",
+          "features": [
+            { "icon": "kitchen", "text": "Полноценная кухня с варочной панелью и вытяжкой" },
+            { "icon": "refrigerator", "text": "Холодильник" },
+            { "icon": "tableware", "text": "Набор посуды, столовые приборы и обеденный стол у окон" }
+          ]
+        },
+        {
+          "id": "bathrooms",
+          "title": "Санузел",
+          "photos": [
+            { "src": "/assets/photos/rooms/65-bath-1.jpg", "alt": "Светлый санузел с бойлером, зеркалом и раковиной в домике 65 м²" }
+          ],
+          "emptyPhotoText": "Фото санузла пока недоступно",
+          "features": [
+            { "icon": "toilet", "text": "Собственный санузел с горячей водой" },
+            { "icon": "shower", "text": "Душевая, зеркало и комплект полотенец" }
+          ]
+        },
+        {
+          "id": "terrace",
+          "title": "Веранда и территория",
+          "photos": [
+            { "src": "/assets/photos/rooms/65-terrace-1.jpg", "alt": "Широкая крытая веранда со столом и креслами с видом на лес в домике 65 м²" },
+            { "src": "/assets/photos/rooms/65-terrace-2.jpg", "alt": "Фасад домика 65 м² и подвесные кресла под соснами" }
+          ],
+          "emptyPhotoText": "Фото веранды пока недоступно",
+          "features": [
+            { "icon": "terrace", "text": "Широкая веранда с уличным столом, диваном и креслами" },
+            { "icon": "grill", "text": "Собственная мангальная площадка, шампуры бесплатно" },
+            { "icon": "pool_included", "text": "Подогреваемый бассейн 10×4 м включён в проживание" },
+            { "icon": "parking_included", "text": "Бесплатная парковка и Wi-Fi на всей территории" }
+          ]
+        }
+      ],
+      "relatedHeading": "ДРУГИЕ ДОМИКИ",
+      "seo": {
+        "title": "Семейный домик 65 м² с верандой — база отдыха «ТОТЕМ», Дивноморское",
+        "description": "Просторный семейный домик 65 м² до 6 гостей (4+2) от 7 000 ₽/ночь: отдельная спальня, панорамная гостиная, полноценная кухня, широкая веранда и свой мангал.",
+        "ogTitle": "Домик 65 м² · до 6 гостей — база отдыха «ТОТЕМ»",
+        "ogDescription": "Семейный дом в сосновом бору Дивноморского с широкой верандой, кухней, мангальной площадкой и бассейном +30 °C."
+      }
+    },
+    {
+      "id": "cabin-30",
+      "slug": "domik-30",
+      "bnovoRoomId": "",
+      "badgeNumber": "30",
+      "title": "ДОМИК-СТУДИЯ 30 М²",
+      "cardTitle": "ДОМИК-СТУДИЯ 30 М² · для пар",
+      "capacityLabel": "Студия · до 3 гостей (2+1)",
+      "areaSqm": 30,
+      "countOnSite": 3,
+      "specsParts": ["30 М²", "до 3 гостей (2+1)", "на базе 3 шт"],
+      "priceFromRub": 5000,
+      "priceLabel": "ОТ 5 000 ₽ / НОЧЬ",
+      "cardImage": {
+        "src": "/assets/photos/cabin-30.jpg",
+        "alt": "Уютный домик-студия 30 м² среди пицундских сосен"
+      },
+      "heroImage": {
+        "src": "/assets/photos/rooms/30-hero.jpg",
+        "alt": "Домик-студия 30 м² среди пицундских сосен на базе отдыха «Тотем»"
+      },
+      "mapListTitle": "СТУДИИ 30 М² (3 ШТ.)",
+      "mapListSubtitle": "До 3 гостей · терраса · от 5 000 ₽",
+      "mapPopupSummary": "Студия · до 3 гостей (2+1) · мини-кухня · терраса · мангал · Wi-Fi",
+      "mapObjectIds": ["object-cabin_30_1", "object-cabin_30_2", "object-cabin_30_3"],
+      "amenitiesHeading": "ЧТО ЕСТЬ В ДОМИКЕ",
+      "amenities": [
+        { "icon": "bedroom", "label": "Студия до 3 гостей (2+1)" },
+        { "icon": "shower", "label": "Душ и санузел" },
+        { "icon": "kitchen", "label": "Мини-кухня" },
+        { "icon": "terrace", "label": "Собственная терраса" },
+        { "icon": "grill", "label": "Мангал" },
+        { "icon": "air_conditioner", "label": "Кондиционер" },
+        { "icon": "washer", "label": "Стиральная машина" },
+        { "icon": "television", "label": "Телевизор" }
+      ],
+      "roomsSectionHeading": "ПОДРОБНЕЕ О ДОМИКЕ",
+      "roomsSectionDescription": "Уютная светлая студия для двоих или небольшой семьи: двуспальная кровать и дополнительное спальное место, мини-кухня, собственная терраса и мангал под соснами.",
+      "rooms": [
+        {
+          "id": "studio",
+          "title": "Пространство студии",
+          "photos": [
+            { "src": "/assets/photos/rooms/30-studio-1.jpg", "alt": "Интерьер студии 30 м² с двуспальной кроватью, диваном и столом" },
+            { "src": "/assets/photos/rooms/30-studio-2.jpg", "alt": "Спальная зона с кроватью, шкафом и телевизором в студии 30 м²" },
+            { "src": "/assets/photos/rooms/30-studio-3.jpg", "alt": "Панорамные окна в лес из студии 30 м²" }
+          ],
+          "emptyPhotoText": "Фото студии пока недоступно",
+          "features": [
+            { "icon": "bedroom", "text": "Двуспальная кровать и дополнительное место на диване (2+1)" },
+            { "icon": "air_conditioner", "text": "Кондиционер и панорамное остекление" },
+            { "icon": "television", "text": "Телевизор и вместительный шкаф" }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "title": "Мини-кухня",
+          "photos": [
+            { "src": "/assets/photos/rooms/30-kitchen-1.jpg", "alt": "Мини-кухня с варочной панелью, вытяжкой и холодильником в студии 30 м²" },
+            { "src": "/assets/photos/rooms/30-kitchen-2.jpg", "alt": "Кухонная и обеденная зона в студии 30 м²" }
+          ],
+          "emptyPhotoText": "Фото мини-кухни пока недоступно",
+          "features": [
+            { "icon": "kitchen", "text": "Варочная панель, вытяжка и раковина" },
+            { "icon": "refrigerator", "text": "Полноразмерный холодильник" },
+            { "icon": "tableware", "text": "Посуда и обеденный стол у окна" }
+          ]
+        },
+        {
+          "id": "bathrooms",
+          "title": "Санузел",
+          "photos": [
+            { "src": "/assets/photos/rooms/30-bath-1.jpg", "alt": "Санузел со стиральной машиной, зеркалом и раковиной в студии 30 м²" },
+            { "src": "/assets/photos/rooms/30-bath-2.jpg", "alt": "Душевая зона в санузле студии 30 м²" }
+          ],
+          "emptyPhotoText": "Фото санузла пока недоступно",
+          "features": [
+            { "icon": "toilet", "text": "Совмещённый санузел" },
+            { "icon": "shower", "text": "Душевая зона и комплект полотенец" },
+            { "icon": "washer", "text": "Стиральная машина в домике" }
+          ]
+        },
+        {
+          "id": "terrace",
+          "title": "Терраса и территория",
+          "photos": [
+            { "src": "/assets/photos/rooms/30-terrace-1.jpg", "alt": "Собственная веранда с уличной мебелью у студии 30 м²" },
+            { "src": "/assets/photos/rooms/30-terrace-2.jpg", "alt": "Фасад домика-студии 30 м² среди сосен" }
+          ],
+          "emptyPhotoText": "Фото террасы пока недоступно",
+          "features": [
+            { "icon": "terrace", "text": "Собственная терраса с садовой мебелью под соснами" },
+            { "icon": "grill", "text": "Индивидуальный мангал, шампуры бесплатно" },
+            { "icon": "pool_included", "text": "Подогреваемый бассейн 10×4 м включён в проживание" },
+            { "icon": "parking_included", "text": "Бесплатная охраняемая парковка и Wi-Fi" }
+          ]
+        }
+      ],
+      "relatedHeading": "ДРУГИЕ ДОМИКИ",
+      "seo": {
+        "title": "Домик-студия 30 м² для пар — база отдыха «ТОТЕМ», Дивноморское",
+        "description": "Уютный домик-студия 30 м² до 3 гостей (2+1) от 5 000 ₽/ночь: мини-кухня, кондиционер, стиральная машина, терраса, мангал и тёплый бассейн.",
+        "ogTitle": "Домик-студия 30 м² · до 3 гостей — база отдыха «ТОТЕМ»",
+        "ogDescription": "Светлая студия среди пицундских сосен с собственной террасой, мини-кухней, стиральной машиной и мангалом. От 5 000 ₽/ночь."
+      }
+    }
+  ],
+  "territoryPage": {
+    "hero": {
+      "titleLines": [
+        "ЗАКРЫТАЯ БАЗА В СОСНОВОМ БОРУ:",
+        "СПОКОЙНЫЙ ОТДЫХ В ДИВНОМОРСКОМ"
+      ],
+      "description": "База отдыха «Тотем» (ул. Ленина, 71Б): 8 отдельных домиков на 60 сотках леса. На территории только проживающие гости, подогреваемый бассейн +30 °C, баня и бесплатная парковка.",
+      "ctaLabel": "ВЫБРАТЬ ДОМИК НА ДАТЫ",
+      "illustration": {
+        "src": "/assets/photos/territory-hero-cottage.webp",
+        "alt": "Двухэтажный деревянный домик базы отдыха «Тотем» среди сосен"
+      }
+    },
+    "elementsSection": {
+      "headingLines": [
+        "ИНФРАСТРУКТУРА И СЕРВИС",
+        "БАЗЫ ОТДЫХА"
+      ],
+      "description": "Ключевые цифры, цены и условия пользования: подогреваемый бассейн 10×4 м (до +30 °C), русская баня 2 000 ₽/ч, 8 мангальных зон, Wi-Fi и парковка.",
+      "ctaMidLabel": "ВЫБРАТЬ ДОМИК У БАССЕЙНА И БАНИ",
+      "ctaEndLabel": "ПРОВЕРИТЬ СВОБОДНЫЕ ДАТЫ",
+      "elements": [
+        {
+          "id": "heated-pool",
+          "title": "БАССЕЙН С ПОДОГРЕВОМ",
+          "description": "Открытый бассейн 10×4 м работает круглый год. Температура воды — до +30 °C.",
+          "termsTitle": "ДЛЯ ГОСТЕЙ",
+          "termsIcon": "pool_included",
+          "termsBody": "Бассейн открыт с 8:00 до 23:00. Вечером включается подсветка. Банные полотенца предоставляются.",
+          "photos": [
+            {
+              "src": "/assets/photos/territory-pool.jpg",
+              "alt": "Круглогодичный бассейн с подогревом до +30 °C на базе отдыха «Тотем»"
+            },
+            {
+              "src": "/assets/photos/rooms/pool-2.jpg",
+              "alt": "Бассейн с подогревом и русская баня на фоне гор"
+            },
+            {
+              "src": "/assets/photos/rooms/pool-3.jpg",
+              "alt": "Зона с лежаками у открытого бассейна среди сосен"
+            }
+          ],
+          "metrics": [
+            { "value": "ДО +30 °C", "label": "ТЕМПЕРАТУРА ВОДЫ" },
+            { "value": "8:00–23:00", "label": "ЧАСЫ РАБОТЫ" }
+          ],
+          "mapObjectIds": ["object-pool"]
+        },
+        {
+          "id": "wood-sauna",
+          "title": "БАНЯ НА ДРОВАХ",
+          "description": "Дровяная баня для компании с ведром для обливания.",
+          "termsTitle": "ЧТО ВКЛЮЧЕНО",
+          "termsIcon": "banya_steam",
+          "termsBody": "Полотенца, шапочки, тапочки, чай и аромамасла входят в стоимость.",
+          "photos": [
+            {
+              "src": "/assets/photos/territory-banya.jpg",
+              "alt": "Русская баня на дровах с обливным ведром и купелью"
+            }
+          ],
+          "metrics": [
+            { "value": "2 000 ₽/ЧАС", "label": "СТОИМОСТЬ" },
+            { "value": "ОТ 2 ЧАСОВ", "label": "МИНИМУМ АРЕНДЫ" }
+          ],
+          "mapObjectIds": ["object-banya"]
+        },
+        {
+          "id": "bbq-areas",
+          "title": "МАНГАЛЬНЫЕ ЗОНЫ",
+          "description": "У каждого домика есть индивидуальная мангальная зона.",
+          "termsTitle": "ЧТО ВЗЯТЬ С СОБОЙ",
+          "termsIcon": "fire_safety",
+          "termsBody": "Шампуры предоставляются. Уголь и розжиг гости привозят самостоятельно.",
+          "photos": [
+            {
+              "src": "/assets/photos/territory-bbq.jpg",
+              "alt": "Индивидуальная мангальная зона и веранда у домика"
+            },
+            {
+              "src": "/assets/photos/rooms/bbq-2.jpg",
+              "alt": "Отдельный мангал в сосновом бору на территории базы отдыха «Тотем»"
+            }
+          ],
+          "metrics": [
+            { "value": "У КАЖДОГО", "label": "ДОМИКА" },
+            { "value": "ШАМПУРЫ", "label": "ПРЕДОСТАВЛЯЮТСЯ" }
+          ]
+        },
+        {
+          "id": "parking-safety",
+          "title": "ПАРКОВКА И БЕЗОПАСНОСТЬ",
+          "description": "На территории 60 соток есть закрытая и открытая парковка. Wi-Fi доступен по всей базе.",
+          "termsTitle": "КРУГЛОСУТОЧНО",
+          "termsIcon": "closed_territory",
+          "termsBody": "Работает видеонаблюдение. Администратор на связи 24/7.",
+          "photos": [
+            {
+              "src": "/assets/photos/territory-parking.jpg",
+              "alt": "Охраняемая парковка и закрытая территория базы отдыха «Тотем»"
+            }
+          ],
+          "metrics": [
+            { "value": "60 СОТОК", "label": "ПЛОЩАДЬ БАЗЫ" },
+            { "value": "24/7", "label": "АДМИНИСТРАТОР" }
+          ],
+          "mapObjectIds": ["object-parking_near_cabin_90", "object-parking_main", "object-staff"]
+        },
+        {
+          "id": "outdoor-leisure",
+          "title": "ДОСУГ И ЛЕС",
+          "description": "Детская площадка и качели на базе, прямой выход в лес. Организуем джипинг по горам.",
+          "termsTitle": "ДО ПЛЯЖА",
+          "termsIcon": "forest_clock",
+          "termsBody": "До центрального галечного пляжа — 15–20 минут пешком (1 км) по прямой асфальтированной дороге.",
+          "photos": [
+            {
+              "src": "/assets/photos/territory-60sotok.jpg",
+              "alt": "Закрытая территория 60 соток в реликтовом сосновом бору Дивноморского"
+            }
+          ],
+          "metrics": [
+            { "value": "1 КМ", "label": "ДО ПЛЯЖА" },
+            { "value": "15–20 МИН", "label": "ПЕШКОМ" }
+          ],
+          "mapObjectIds": ["object-staff"]
+        }
+      ]
+    },
+    "nearbySection": {
+      "headingLines": [
+        "ЧТО РЯДОМ С БАЗОЙ:",
+        "МОРЕ, БОР И ГЕЛЕНДЖИК"
+      ],
+      "description": "От ул. Ленина, 71Б до Центрального галечного пляжа Дивноморского — 1.4 км (15 минут пешком). Рядом кафе, рестораны, магазины и сосновые горы.",
+      "cards": [
+        {
+          "id": "beach",
+          "title": "ЦЕНТРАЛЬНЫЙ ГАЛЕЧНЫЙ ПЛЯЖ",
+          "description": "1.4 км по прямой дороге: набережная, кафе, рестораны и магазины.",
+          "image": {
+            "src": "/assets/photos/nearby-beach.jpg",
+            "alt": "Центральный галечный пляж в Дивноморском"
+          },
+          "badgeValue": "Море",
+          "badgeLabel": "15 МИН ПЕШКОМ"
+        },
+        {
+          "id": "trails",
+          "title": "ЛЕСНЫЕ ТРОПЫ И ДЖИПИНГ",
+          "description": "Выход в реликтовый сосновый лес прямо с базы; прогулки и джипинг в горы.",
+          "image": {
+            "src": "/assets/photos/nearby-trails.jpg",
+            "alt": "Лесные тропы в горах у Дивноморского"
+          }
+        },
+        {
+          "id": "dzhankhot",
+          "title": "ДЖАНХОТ И СКАЛА «ПАРУС»",
+          "description": "Сосновые бухты, усадьба Короленко и скала «Парус» — 10–20 мин на авто.",
+          "image": {
+            "src": "/assets/photos/nearby-dzhankhot.jpg",
+            "alt": "Сосновые бухты Джанхота и скала Парус"
+          }
+        },
+        {
+          "id": "gelendzhik",
+          "title": "ЦЕНТР ГЕЛЕНДЖИКА",
+          "description": "Набережная, Сафари-парк и «Золотая бухта» — 15 мин на авто или автобус № 102.",
+          "image": {
+            "src": "/assets/photos/nearby-gelendzhik.jpg",
+            "alt": "Набережная Геленджика и бухта"
+          }
+        }
+      ],
+      "metricCard": {
+        "label": "ДО МОРЯ",
+        "value": "1.4 км",
+        "description": "15 минут пешком по прямой дороге до Центрального пляжа"
+      },
+      "closingTag": "МОРЕ. ЛЕС. ГОРЫ.",
+      "closingText": "Всё рядом с домом.",
+      "ctaLabel": "ПРОВЕРИТЬ СВОБОДНЫЕ ДАТЫ В ДИВНОМОРСКОМ"
+    },
+    "seo": {
       "title": "Территория и инфраструктура базы отдыха «ТОТЕМ» в Дивноморском",
       "description": "60 соток закрытой территории в сосновом бору: круглогодичный бассейн 10×4 м до +30 °C, русская баня 2 000 ₽/ч, 8 мангальных зон, Wi-Fi и парковка.",
       "ogTitle": "Территория и сервис базы отдыха «ТОТЕМ»",
       "ogDescription": "Закрытая территория в сосновом бору Дивноморского: бассейн +30 °C, баня, мангальные зоны, правила проживания и что рядом с базой."
     }
   },
-  "homePage": {
-    "heroTitleLine1": "БАЗА ОТДЫХА В БОРУ ДИВНОМОРСКОГО:",
-    "heroTitleLine2": "ДОМИКИ, БАНЯ,",
-    "heroTitleLine3": "МАНГАЛЫ, ТЁПЛЫЙ БАССЕЙН",
-    "heroSubtitle": "База отдыха «Тотем» (ул. Ленина, 71Б, Дивноморское): 8 домиков в сосновом лесу от 5 000 ₽/сутки. 15 минут пешком до Чёрного моря.",
-    "heroImage": "/assets/photos/hero-main.jpg",
-    "heroImageAlt": "Деревянные домики базы отдыха «Тотем» среди пицундских сосен на закате",
-    "cabinsHeadingLine1": "ДОМИКИ В СОСНОВОМ БОРУ.",
-    "cabinsHeadingLine2": "ВАШ РИТМ ТИШИНЫ.",
-    "cabinsDescription": "8 деревянных домиков с террасами и мангальными зонами: от студии на 2–3 гостей (30 м²) до двухэтажного коттеджа для семьи и компании (90 м²).",
-    "cabinsCountNumber": "08",
-    "cabinsCountLabelLine1": "ДОМИКОВ.",
-    "cabinsCountLabelLine2": "НИЧЕГО ЛИШНЕГО.",
-    "cabinsCountText": "Закрытая территория 60 соток только для гостей — без шума, посторонних и суеты.",
-    "infraHeadingLine1": "БАССЕЙН, БАНЯ И ВРЕМЯ",
-    "infraHeadingLine2": "БЕЗ СПЕШКИ.",
-    "infraDescription": "Подогреваемый бассейн 10×4 м до +30 °C, русская баня на дровах, 8 мангальных зон, бесплатная парковка, Wi-Fi и детская площадка.",
-    "infraClosingTag": "ЛЕС. МОРЕ. ТЁПЛЫЕ ВЕЧЕРА.",
-    "infraClosingText": "Всё нужное для тихого семейного отдыха в Дивноморском.",
-    "infraCards": [
+  "informationPage": {
+    "contactsHeading": "Контакты",
+    "documentsHeading": "Документы",
+    "reviewsHeading": "Отзывы",
+    "contactsCtaLabel": "ЗАБРОНИРОВАТЬ",
+    "documents": [
       {
-        "id": "pool",
-        "title": "БАССЕЙН С ПОДОГРЕВОМ",
-        "description": "Чаша 10×4 м круглый год (08:00–23:00), бесплатно для гостей.",
-        "image": "/assets/photos/infra-pool.jpg",
-        "imageAlt": "Подогреваемый открытый бассейн 10×4 м среди сосен",
-        "badgeValue": "до +30°",
-        "badgeLabel": "КРУГЛЫЙ ГОД",
-        "mapIds": ["object-pool"]
+        "id": "public-offer",
+        "title": "Договор публичной оферты на оказание гостиничных услуг",
+        "meta": "Редакция от 01.12.2026 · PDF",
+        "pagesLabel": "5 ЛИСТОВ",
+        "fileUrl": "/documents/public-offer.pdf",
+        "previewImage": {
+          "src": "/assets/photos/document-preview.jpg",
+          "alt": "Превью договора публичной оферты базы отдыха «Тотем»"
+        }
       },
       {
-        "id": "banya",
-        "title": "РУССКАЯ БАНЯ НА ДРОВАХ",
-        "description": "2 000 ₽/час (от 2 ч): ведро, полотенца, шапочки, тапочки, чай и масла.",
-        "image": "/assets/photos/infra-banya.jpg",
-        "imageAlt": "Русская баня на дровах с террасой и купелью в лесу",
-        "mapIds": ["object-banya"]
+        "id": "privacy-policy",
+        "title": "Политика обработки персональных данных",
+        "meta": "Редакция от 01.12.2026 · PDF",
+        "pagesLabel": "4 ЛИСТА",
+        "fileUrl": "/documents/privacy-policy.pdf",
+        "previewImage": {
+          "src": "/assets/photos/document-preview.jpg",
+          "alt": "Превью политики обработки персональных данных базы отдыха «Тотем»"
+        }
       },
       {
-        "id": "bbq",
-        "title": "СВОЯ МАНГАЛЬНАЯ ЗОНА",
-        "description": "Отдельный мангал и веранда у каждого дома, шампуры бесплатно.",
-        "image": "/assets/photos/infra-bbq.jpg",
-        "imageAlt": "Индивидуальная мангальная зона и веранда у домика"
+        "id": "house-rules",
+        "title": "Правила проживания и пожарной безопасности на базе отдыха «Тотем»",
+        "meta": "Редакция от 01.12.2026 · PDF",
+        "pagesLabel": "3 ЛИСТА",
+        "fileUrl": "/documents/house-rules.pdf",
+        "previewImage": {
+          "src": "/assets/photos/document-preview.jpg",
+          "alt": "Превью правил проживания и пожарной безопасности базы отдыха «Тотем»"
+        }
       },
       {
-        "id": "forest",
-        "title": "РЕЛИКТОВЫЙ СОСНОВЫЙ БОР",
-        "description": "60 соток закрытой территории: Wi-Fi, парковка и детские качели.",
-        "image": "/assets/photos/infra-forest.jpg",
-        "imageAlt": "Реликтовый сосновый лес с видом на море",
-        "mapIds": ["object-staff"]
+        "id": "data-consent",
+        "title": "Согласие на обработку персональных данных",
+        "meta": "Редакция от 01.12.2026 · PDF",
+        "pagesLabel": "2 ЛИСТА",
+        "fileUrl": "/documents/data-consent.pdf",
+        "previewImage": {
+          "src": "/assets/photos/document-preview.jpg",
+          "alt": "Превью согласия на обработку персональных данных базы отдыха «Тотем»"
+        }
       }
     ],
-    "mapHeadingLine1": "КАРТА ТЕРРИТОРИИ",
-    "mapHeadingLine2": "БАЗЫ ОТДЫХА",
-    "mapDescription": "ул. Ленина, 71Б, Дивноморское: 8 домиков (30–90 м²), круглогодичный бассейн 10×4 м до +30 °C, русская баня за 2 000 ₽/ч и 2 парковки.",
-    "mapCtaLabel": "ВЫБРАТЬ ДОМИК НА СХЕМЕ",
-    "footerCtaTitle": "Ждём вас на базе отдыха “Тотем”",
-    "footerCtaButton": "ВЫБРАТЬ ДОМИК"
+    "seo": {
+      "title": "Контакты, документы и отзывы — база отдыха «ТОТЕМ», Дивноморское",
+      "description": "Адрес, телефон +7 (928) 662-45-22, схема проезда на Яндекс.Картах, официальные документы и отзывы гостей базы отдыха «Тотем» в Дивноморском.",
+      "ogTitle": "Информация, контакты и документы — база отдыха «ТОТЕМ»",
+      "ogDescription": "Как добраться до базы отдыха «Тотем» (ул. Ленина, 71Б, Дивноморское), официальные PDF-документы и отзывы гостей."
+    }
   },
-  "territoryPage": {
-    "heroTitleLine1": "ЗАКРЫТАЯ ТЕРРИТОРИЯ В СОСНОВОМ БОРУ:",
-    "heroTitleLine2": "СПОКОЙНЫЙ ОТДЫХ В ДИВНОМОРСКОМ",
-    "heroSubtitle": "База отдыха «Тотем» (ул. Ленина, 71Б): 8 отдельных домиков на 60 сотках леса. На территории только проживающие гости, подогреваемый бассейн +30 °C, баня и бесплатная парковка.",
-    "heroCtaLabel": "ВЫБРАТЬ ДОМИК НА ДАТЫ",
-    "heroIllustration": "/assets/photos/territory-hero-cottage.webp",
-    "heroIllustrationAlt": "Двухэтажный деревянный домик базы отдыха «Тотем» среди сосен",
-    "elementsHeadingLine1": "ИНФРАСТРУКТУРА И СЕРВИС",
-    "elementsHeadingLine2": "БАЗЫ ОТДЫХА",
-    "elementsDescription": "Ключевые цифры, цены и условия пользования: подогреваемый бассейн 10×4 м (до +30 °C), русская баня 2 000 ₽/ч, 8 мангальных зон, Wi-Fi и парковка.",
-    "elementsCtaMidLabel": "ВЫБРАТЬ ДОМИК У БАССЕЙНА И БАНИ",
-    "elementsCtaEndLabel": "ПРОВЕРИТЬ СВОБОДНЫЕ ДАТЫ",
-    "elements": [
+  "territoryMap": {
+    "headingLines": [
+      "КАРТА ТЕРРИТОРИИ",
+      "БАЗЫ ОТДЫХА"
+    ],
+    "description": "ул. Ленина, 71Б, Дивноморское: 8 домиков (30–90 м²), круглогодичный бассейн 10×4 м до +30 °C, русская баня за 2 000 ₽/ч и 2 парковки.",
+    "ctaLabel": "ВЫБРАТЬ ДОМИК НА СХЕМЕ",
+    "entryBadgeLabel": "Въезд",
+    "selectedBadgeLabel": "выбрано",
+    "legendItems": [
+      {
+        "id": "cabin-90",
+        "type": "cabin",
+        "badgeLabel": "90",
+        "title": "ДОМИК 90 М² · ФЛАГМАН",
+        "subtitle": "2 этажа · до 6 гостей · от 10 000 ₽",
+        "popupTitle": "ДОМИК 90 М²",
+        "popupSummary": "2 этажа · 4+2 гостей · 2 спальни · кухня-гостиная · мангальная зона",
+        "popupPrice": "ОТ 10 000 ₽ / НОЧЬ",
+        "ctaLabel": "ПОДРОБНЕЕ",
+        "ctaHref": "/domiki/domik-90/",
+        "mapObjectIds": ["object-cabin_90_flagship"]
+      },
+      {
+        "id": "cabin-50",
+        "type": "cabin",
+        "badgeLabel": "50",
+        "title": "ДОМИКИ 50 М² (3 ШТ.)",
+        "subtitle": "До 4 гостей · мангал · от 6 000 ₽",
+        "popupTitle": "ДОМИК 50 М²",
+        "popupSummary": "1 этаж · до 4 гостей (2+2) · спальня · кухня-гостиная · мангал · Wi-Fi",
+        "popupPrice": "ОТ 6 000 ₽ / НОЧЬ",
+        "ctaLabel": "ПОДРОБНЕЕ",
+        "ctaHref": "/domiki/domik-50/",
+        "mapObjectIds": ["object-cabin_50_1", "object-cabin_50_2", "object-cabin_50_3"]
+      },
+      {
+        "id": "cabin-65",
+        "type": "cabin",
+        "badgeLabel": "65",
+        "title": "ДОМИК 65 М²",
+        "subtitle": "До 6 гостей · веранда · от 7 000 ₽",
+        "popupTitle": "ДОМИК 65 М²",
+        "popupSummary": "Семейный дом · до 6 гостей (4+2) · веранда · кухня · мангал · Wi-Fi",
+        "popupPrice": "ОТ 7 000 ₽ / НОЧЬ",
+        "ctaLabel": "ПОДРОБНЕЕ",
+        "ctaHref": "/domiki/domik-65/",
+        "mapObjectIds": ["object-cabin_65"]
+      },
+      {
+        "id": "cabin-30",
+        "type": "cabin",
+        "badgeLabel": "30",
+        "title": "СТУДИИ 30 М² (3 ШТ.)",
+        "subtitle": "До 3 гостей · терраса · от 5 000 ₽",
+        "popupTitle": "ДОМИК-СТУДИЯ 30 М²",
+        "popupSummary": "Студия · до 3 гостей (2+1) · мини-кухня · терраса · мангал · Wi-Fi",
+        "popupPrice": "ОТ 5 000 ₽ / НОЧЬ",
+        "ctaLabel": "ПОДРОБНЕЕ",
+        "ctaHref": "/domiki/domik-30/",
+        "mapObjectIds": ["object-cabin_30_1", "object-cabin_30_2", "object-cabin_30_3"]
+      },
       {
         "id": "pool",
-        "title": "БАССЕЙН С ПОДОГРЕВОМ ДО +30 °C",
-        "description": "Подогреваемый открытый бассейн 10×4 м работает круглый год среди сосен (температура воды до +30 °C).",
-        "terms": "Включён в стоимость проживания. Вечерняя подсветка, зона с лежаками и банные полотенца выдаются бесплатно.",
-        "icon": "/assets/icons/pool-included-dark.svg",
-        "image": "/assets/photos/territory-pool.jpg",
-        "imageAlt": "Круглогодичный бассейн с подогревом до +30 °C на базе отдыха «Тотем»",
-        "metrics": [
-          { "value": "ДО +30 °C", "label": "ПОДОГРЕВ ВОДЫ" },
-          { "value": "10 × 4 М", "label": "КРУГЛЫЙ ГОД" },
-          { "value": "08:00–23:00", "label": "РЕЖИМ РАБОТЫ" }
-        ],
-        "mapIds": ["object-pool"]
+        "type": "infra",
+        "badgeIcon": "pool_included",
+        "title": "БАССЕЙН ДО +30°C",
+        "subtitle": "10×4 м · круглогодичный · бесплатно",
+        "popupTitle": "БАССЕЙН ДО +30°C",
+        "popupSummary": "Открытый подогреваемый бассейн 10×4 м с лежаками и подсветкой (08:00–23:00).",
+        "popupPrice": "ВКЛЮЧЁН В ПРОЖИВАНИЕ",
+        "ctaLabel": "ПОДРОБНЕЕ",
+        "ctaHref": "/territory/#element-heated-pool",
+        "mapObjectIds": ["object-pool"]
       },
       {
         "id": "banya",
+        "type": "infra",
+        "badgeIcon": "banya_steam",
         "title": "РУССКАЯ БАНЯ НА ДРОВАХ",
-        "description": "Дровяная парная с обливным ведром для омоложения, комнатой отдыха и выходом на террасу к бассейну.",
-        "terms": "Стоимость 2 000 ₽/час, минимальная аренда — 2 часа (растопка занимает 1 час). Включены полотенца, шапочки, тапочки, чай и аромамасла.",
-        "icon": "/assets/icons/banya-steam-dark.svg",
-        "image": "/assets/photos/territory-banya.jpg",
-        "imageAlt": "Русская баня на дровах с обливным ведром и купелью",
-        "metrics": [
-          { "value": "2 000 ₽/Ч", "label": "МИН. 2 ЧАСА" },
-          { "value": "ДО 6 ЧЕЛ.", "label": "ВМЕСТИМОСТЬ" },
-          { "value": "1 ЧАС", "label": "РАСТОПКА" }
-        ],
-        "mapIds": ["object-banya"]
-      },
-      {
-        "id": "bbq",
-        "title": "МАНГАЛЬНЫЕ ЗОНЫ И ПИТАНИЕ",
-        "description": "У каждого из 8 домиков — своя веранда, мангал и кухня для готовки; у пляжа в 15 минутах работают кафе и магазины.",
-        "terms": "Шампуры предоставляются бесплатно. Уголь и розжиг приобретаются самостоятельно; костры вне мангалов запрещены.",
-        "icon": "/assets/icons/fire-safety-dark.svg",
-        "image": "/assets/photos/territory-bbq.jpg",
-        "imageAlt": "Мангальная зона и веранда у домика",
-        "metrics": [
-          { "value": "8 ЗОН", "label": "У КАЖДОГО ДОМА" },
-          { "value": "ШАМПУРЫ", "label": "БЕСПЛАТНО" },
-          { "value": "ВКЛЮЧЕНО", "label": "В ПРОЖИВАНИЕ" }
-        ]
-      },
-      {
-        "id": "territory-kids",
-        "title": "ТЕРРИТОРИЯ 60 СОТОК И ДЛЯ ДЕТЕЙ",
-        "description": "Закрытый сосновый массив под видеонаблюдением 24/7 по адресу ул. Ленина, 71Б. Для детей есть площадка и качели.",
-        "terms": "Посторонних нет; манеж и стульчик для кормления выдаём бесплатно. Прямо от базы начинаются прогулки по бору и джипинг.",
-        "icon": "/assets/icons/closed-territory-dark.svg",
-        "image": "/assets/photos/territory-60sotok.jpg",
-        "imageAlt": "Закрытая территория 60 соток в сосновом бору Дивноморского",
-        "metrics": [
-          { "value": "60 СОТОК", "label": "ПЛОЩАДЬ БАЗЫ" },
-          { "value": "8 ДОМОВ", "label": "1×90 · 1×65 · 3×50 · 3×30" },
-          { "value": "24/7", "label": "АДМИНИСТРАТОР" }
-        ],
-        "mapIds": ["object-staff"]
+        "subtitle": "2 000 ₽/ч · от 2 ч · всё включено",
+        "popupTitle": "РУССКАЯ БАНЯ НА ДРОВАХ",
+        "popupSummary": "Дровяная парная с обливным ведром, полотенцами, шапочками, тапочками и чаем.",
+        "popupPrice": "2 000 ₽ / ЧАС (ОТ 2 Ч)",
+        "ctaLabel": "ПОДРОБНЕЕ",
+        "ctaHref": "/territory/#element-wood-sauna",
+        "mapObjectIds": ["object-banya"]
       },
       {
         "id": "parking",
-        "title": "БЕСПЛАТНАЯ ПАРКОВКА НА ТЕРРИТОРИИ",
-        "description": "Две охраняемые открытые парковочные площадки прямо на территории базы рядом с домиками 30 м² и 90 м².",
-        "terms": "Парковочное место предоставляется бесплатно на весь срок проживания; въезд только для гостей базы.",
-        "icon": "/assets/icons/parking-included-dark.svg",
-        "image": "/assets/photos/territory-parking.jpg",
-        "imageAlt": "Территория базы и парковка на закрытой площадке",
-        "metrics": [
-          { "value": "2 ЗОНЫ", "label": "У 30 И У 90 М²" },
-          { "value": "КАМЕРЫ", "label": "ВИДЕОНАБЛЮДЕНИЕ" },
-          { "value": "БЕСПЛАТНО", "label": "ДЛЯ ВСЕХ ГОСТЕЙ" }
-        ],
-        "mapIds": ["object-parking_near_cabin_90", "object-parking_main"]
+        "type": "infra",
+        "badgeIcon": "parking_included",
+        "title": "ПАРКОВКА (2 ЗОНЫ)",
+        "subtitle": "Бесплатно · камеры 24/7 у 30 и 90 м²",
+        "popupTitle": "ПАРКОВКА (2 ЗОНЫ)",
+        "popupSummary": "Две охраняемые парковки под видеонаблюдением 24/7 рядом с домиками 30 и 90 м².",
+        "ctaLabel": "ПОДРОБНЕЕ",
+        "ctaHref": "/territory/#element-parking-safety",
+        "mapObjectIds": ["object-parking_near_cabin_90", "object-parking_main"]
       },
       {
-        "id": "wifi",
-        "title": "БЕСПЛАТНЫЙ WI-FI И СВЯЗЬ",
-        "description": "Стабильный беспроводной интернет работает на всей территории базы — внутри всех 8 домиков, на верандах и у бассейна.",
-        "terms": "Бесплатный доступ для всех проживающих гостей без ограничений; пароль администратор выдаёт при заселении.",
-        "icon": "/assets/icons/guests-dark.svg",
-        "image": "/assets/photos/territory-wifi.jpg",
-        "imageAlt": "Интерьер и зона отдыха в домике с Wi-Fi покрытием",
-        "metrics": [
-          { "value": "WI-FI", "label": "ПО ВСЕЙ БАЗЕ" },
-          { "value": "В ДОМАХ", "label": "И У БАССЕЙНА" },
-          { "value": "БЕСПЛАТНО", "label": "БЕЗ ЛИМИТОВ" }
-        ]
+        "id": "staff",
+        "type": "infra",
+        "badgeIcon": "map_gear",
+        "title": "ПЕРСОНАЛ · ВЪЕЗД 24/7",
+        "subtitle": "Администратор · ул. Ленина, 71Б",
+        "popupTitle": "ПЕРСОНАЛ · ВЪЕЗД 24/7",
+        "popupSummary": "Закрытая территория 60 соток под видеонаблюдением. Дежурный администратор 24/7.",
+        "ctaLabel": "ПОДРОБНЕЕ",
+        "ctaHref": "/territory/#element-parking-safety",
+        "mapObjectIds": ["object-staff"]
       }
     ],
-    "rulesHeadingLine1": "КУЛЬТУРА ОТДЫХА",
-    "rulesHeadingLine2": "И ПРАВИЛА ПРОЖИВАНИЯ",
-    "rulesDescription": "Заезд с 14:00, выезд до 12:00. Для малышей бесплатно выдаём манеж и стульчик; с маленькими собаками можно без доплаты, с крупными — от 1 000 ₽.",
-    "rulesCtaLabel": "ПОКАЗАТЬ НАЛИЧИЕ",
-    "rulesBgImage": "/assets/photos/rules-bg.jpg",
-    "rulesBgImageAlt": "Ветки пицундской сосны на фоне правил проживания",
-    "rules": [
+    "pins": [
       {
-        "id": "check-in",
-        "title": "ЗАЕЗД С 14:00 · ВЫЕЗД ДО 12:00 · АДМИНИСТРАТОР 24/7",
-        "body": "Круглосуточный дежурный администратор на территории по ул. Ленина, 71Б.",
-        "defaultOpen": false,
-        "icon": "/assets/icons/forest-clock-light.svg"
+        "mapObjectId": "object-cabin_50_1",
+        "label": "50",
+        "coords": {
+          "desktop": { "cxPct": 18.35, "cyPct": 7.72 },
+          "tablet": { "cxPct": 20.73, "cyPct": 6.97 },
+          "mobile": { "cxPct": 21.54, "cyPct": 6.88 }
+        }
       },
       {
-        "id": "quiet-hours",
-        "title": "РЕЖИМ ТИШИНЫ 22:00 — 10:00",
-        "body": "Семейный отдых без громкой музыки и вечеринок — на всех 60 сотках соснового бора ценится покой и уважение между гостями.",
-        "defaultOpen": true,
-        "icon": "/assets/icons/forest-clock-light.svg"
+        "mapObjectId": "object-cabin_90_flagship",
+        "label": "90",
+        "coords": {
+          "desktop": { "cxPct": 29.94, "cyPct": 7.72 },
+          "tablet": { "cxPct": 32.26, "cyPct": 6.97 },
+          "mobile": { "cxPct": 32.77, "cyPct": 6.88 }
+        }
       },
       {
-        "id": "security",
-        "title": "ЗАКРЫТАЯ ТЕРРИТОРИЯ · ВИДЕОНАБЛЮДЕНИЕ И ПАРКОВКА 24/7",
-        "body": "Въезд и вход только для проживающих гостей; две бесплатные парковки под камерами.",
-        "defaultOpen": false,
-        "icon": "/assets/icons/closed-territory-light.svg"
+        "mapObjectId": "object-parking_near_cabin_90",
+        "icon": "parking_included",
+        "coords": {
+          "desktop": { "cxPct": 44.55, "cyPct": 24.19 },
+          "tablet": { "cxPct": 47.17, "cyPct": 19.08 },
+          "mobile": { "cxPct": 46.39, "cyPct": 18.71 }
+        }
       },
       {
-        "id": "no-smoking",
-        "title": "КУРЕНИЕ В ДОМАХ ЗАПРЕЩЕНО · СВОЙ МАНГАЛ У ДОМА",
-        "body": "Курение разрешено только на улице в отведённых местах; мангалы у каждого дома, шампуры бесплатно.",
-        "defaultOpen": false,
-        "icon": "/assets/icons/no-smoking-light.svg"
+        "mapObjectId": "object-cabin_50_2",
+        "label": "50",
+        "coords": {
+          "desktop": { "cxPct": 15.17, "cyPct": 24.19 },
+          "tablet": { "cxPct": 17.55, "cyPct": 23.44 },
+          "mobile": { "cxPct": 18.36, "cyPct": 23.35 }
+        }
       },
       {
-        "id": "pets-kids",
-        "title": "МАЛЕНЬКИЕ СОБАКИ БЕСПЛАТНО · КРУПНЕЕ ОТ 1 000 ₽",
-        "body": "Можно с питомцами по предварительному согласованию при бронировании; манеж и стульчик для малышей бесплатно.",
-        "defaultOpen": false,
-        "icon": "/assets/icons/pets-and-care-light.svg"
-      }
-    ],
-    "nearbyHeadingLine1": "ЧТО РЯДОМ С БАЗОЙ:",
-    "nearbyHeadingLine2": "МОРЕ, БОР И ГЕЛЕНДЖИК",
-    "nearbyDescription": "От ул. Ленина, 71Б до Центрального галечного пляжа Дивноморского — 1.4 км (15 минут пешком). Рядом кафе, рестораны, магазины и сосновые горы.",
-    "nearbyClosingTag": "МОРЕ. ЛЕС. ГОРЫ.",
-    "nearbyClosingText": "Всё рядом с домом.",
-    "nearbyCtaLabel": "ПРОВЕРИТЬ СВОБОДНЫЕ ДАТЫ В ДИВНОМОРСКОМ",
-    "nearbyLocations": [
-      {
-        "id": "beach",
-        "title": "ЦЕНТРАЛЬНЫЙ ГАЛЕЧНЫЙ ПЛЯЖ",
-        "badgeTop": "Море",
-        "badgeBottom": "15 МИН ПЕШКОМ",
-        "description": "1.4 км по прямой дороге: набережная, кафе, рестораны и магазины.",
-        "image": "/assets/photos/nearby-beach.jpg",
-        "imageAlt": "Центральный галечный пляж в Дивноморском"
+        "mapObjectId": "object-cabin_65",
+        "label": "65",
+        "coords": {
+          "desktop": { "cxPct": 60.85, "cyPct": 26.25 },
+          "tablet": { "cxPct": 63.09, "cyPct": 25.5 },
+          "mobile": { "cxPct": 63.74, "cyPct": 25.41 }
+        }
       },
       {
-        "id": "dzhankhot",
-        "title": "ДЖАНХОТ И СКАЛА «ПАРУС»",
-        "description": "Сосновые бухты, усадьба Короленко и скала «Парус» — 10–20 мин на авто.",
-        "image": "/assets/photos/nearby-dzhankhot.jpg",
-        "imageAlt": "Сосновые бухты Джанхота и скала Парус"
+        "mapObjectId": "object-cabin_30_1",
+        "label": "30",
+        "coords": {
+          "desktop": { "cxPct": 75.86, "cyPct": 35.37 },
+          "tablet": { "cxPct": 78.22, "cyPct": 34.61 },
+          "mobile": { "cxPct": 79.09, "cyPct": 34.53 }
+        }
       },
       {
-        "id": "gelendzhik",
-        "title": "ЦЕНТР ГЕЛЕНДЖИКА",
-        "description": "Набережная, Сафари-парк и «Золотая бухта» — 15 мин на авто или автобус № 102.",
-        "image": "/assets/photos/nearby-gelendzhik.jpg",
-        "imageAlt": "Набережная Геленджика и бухта"
+        "mapObjectId": "object-cabin_50_3",
+        "label": "50",
+        "coords": {
+          "desktop": { "cxPct": 25.17, "cyPct": 36.84 },
+          "tablet": { "cxPct": 27.55, "cyPct": 36.08 },
+          "mobile": { "cxPct": 28.36, "cyPct": 36.0 }
+        }
       },
       {
-        "id": "trails",
-        "title": "ЛЕСНЫЕ ТРОПЫ И ДЖИПИНГ",
-        "description": "Выход в реликтовый сосновый лес прямо с базы; прогулки и джипинг в горы.",
-        "image": "/assets/photos/nearby-trails.jpg",
-        "imageAlt": "Лесные тропы в горах у Дивноморского"
+        "mapObjectId": "object-staff",
+        "icon": "map_gear",
+        "coords": {
+          "desktop": { "cxPct": 8.86, "cyPct": 44.49 },
+          "tablet": { "cxPct": 11.43, "cyPct": 44.34 },
+          "mobile": { "cxPct": 12.61, "cyPct": 44.72 }
+        }
+      },
+      {
+        "mapObjectId": "object-banya",
+        "icon": "banya_steam",
+        "coords": {
+          "desktop": { "cxPct": 56.59, "cyPct": 45.88 },
+          "tablet": { "cxPct": 59.19, "cyPct": 45.52 },
+          "mobile": { "cxPct": 60.26, "cyPct": 45.9 }
+        }
+      },
+      {
+        "mapObjectId": "object-pool",
+        "icon": "pool_included",
+        "coords": {
+          "desktop": { "cxPct": 45.68, "cyPct": 50.59 },
+          "tablet": { "cxPct": 46.46, "cyPct": 47.16 },
+          "mobile": { "cxPct": 44.44, "cyPct": 46.4 }
+        }
+      },
+      {
+        "mapObjectId": "object-cabin_30_2",
+        "label": "30",
+        "coords": {
+          "desktop": { "cxPct": 67.45, "cyPct": 50.96 },
+          "tablet": { "cxPct": 69.81, "cyPct": 50.2 },
+          "mobile": { "cxPct": 70.68, "cyPct": 50.12 }
+        }
+      },
+      {
+        "mapObjectId": "object-parking_main",
+        "icon": "parking_included",
+        "coords": {
+          "desktop": { "cxPct": 82.5, "cyPct": 60.81 },
+          "tablet": { "cxPct": 85.85, "cyPct": 56.01 },
+          "mobile": { "cxPct": 86.67, "cyPct": 56.12 }
+        }
+      },
+      {
+        "mapObjectId": "object-cabin_30_3",
+        "label": "30",
+        "coords": {
+          "desktop": { "cxPct": 71.77, "cyPct": 69.49 },
+          "tablet": { "cxPct": 74.13, "cyPct": 68.73 },
+          "mobile": { "cxPct": 75.0, "cyPct": 68.64 }
+        }
+      },
+      {
+        "mapObjectId": "marker-entry",
+        "icon": "map_entry",
+        "coords": {
+          "desktop": { "cxPct": 77.19, "cyPct": 93.27 },
+          "tablet": { "cxPct": 77.18, "cyPct": 93.17 },
+          "mobile": { "cxPct": 71.33, "cyPct": 85.43 }
+        }
       }
     ]
-  },
-  "cabins": [
-    {
-      "id": "cabin-50",
-      "badge": "50",
-      "title": "ДОМИК 50 М²",
-      "listTitle": "ДОМИКИ 50 М² (3 ШТ.)",
-      "areaSqm": 50,
-      "floors": 1,
-      "guestsSummary": "до 4 гостей (2+2)",
-      "listSubtitle": "До 4 гостей · мангал · от 6 000 ₽",
-      "specsLine": "50 М²  /  до 4 гостей (2+2)  /  на базе 3 шт",
-      "countOnSite": 3,
-      "priceFromRub": 6000,
-      "priceLabel": "ОТ 6 000 ₽ / НОЧЬ",
-      "popupSummary": "1 этаж · до 4 гостей (2+2) · спальня · кухня-гостиная · мангал · Wi-Fi",
-      "description": "Одноэтажный деревянный дом с изолированной спальней, просторной кухней-гостиной, террасой, тёплым полом и индивидуальной мангальной зоной среди сосен.",
-      "bnovoRoomId": "",
-      "mainImage": "/assets/photos/cabin-50.jpg",
-      "mainImageAlt": "Домик 50 м² Комфорт в сосновом бору с террасой",
-      "gallery": [
-        { "src": "/assets/photos/cabin-50.jpg", "alt": "Фасад и терраса домика 50 м²" },
-        { "src": "/assets/photos/gallery/50-1.jpg", "alt": "Домик 50 м² среди пицундских сосен" },
-        { "src": "/assets/photos/gallery/50-2.jpg", "alt": "Кухня-гостиная в домике 50 м²" },
-        { "src": "/assets/photos/gallery/50-3.jpg", "alt": "Санузел со стиральной машиной в домике 50 м²" }
-      ],
-      "mapIds": ["object-cabin_50_1", "object-cabin_50_2", "object-cabin_50_3"]
-    },
-    {
-      "id": "cabin-90",
-      "badge": "90",
-      "title": "ДОМИК 90 М²",
-      "listTitle": "ДОМИК 90 М²",
-      "areaSqm": 90,
-      "floors": 2,
-      "guestsSummary": "2 этажа · до 6 гостей",
-      "listSubtitle": "2 этажа · до 6 гостей · от 10 000 ₽",
-      "specsLine": "90 М²  /  2 этажа · до 6 гостей  /  на базе 1 шт",
-      "countOnSite": 1,
-      "priceFromRub": 10000,
-      "priceLabel": "ОТ 10 000 ₽ / НОЧЬ",
-      "popupSummary": "2 этажа · 4+2 гостей · 2 спальни · кухня-гостиная · своя мангальная зона · Wi-Fi",
-      "description": "Флагманский двухэтажный коттедж для семьи или компании до 6 гостей: две спальни, два санузла, две видовые террасы, кухня-гостиная, своя мангальная зона и Wi-Fi.",
-      "bnovoRoomId": "",
-      "mainImage": "/assets/photos/cabin-90.jpg",
-      "mainImageAlt": "Двухэтажный флагманский домик 90 м² с панорамными окнами",
-      "gallery": [
-        { "src": "/assets/photos/cabin-90.jpg", "alt": "Двухэтажный домик 90 м² Флагман" },
-        { "src": "/assets/photos/gallery/90-1.jpg", "alt": "Терраса и фасад домика 90 м²" },
-        { "src": "/assets/photos/gallery/90-2.jpg", "alt": "Светлая гостиная с панорамными окнами в домике 90 м²" },
-        { "src": "/assets/photos/gallery/90-3.jpg", "alt": "Обеденная зона и кухня в домике 90 м²" },
-        { "src": "/assets/photos/gallery/90-4.jpg", "alt": "Санузел с отделкой под дерево в домике 90 м²" }
-      ],
-      "mapIds": ["object-cabin_90_flagship"]
-    },
-    {
-      "id": "cabin-65",
-      "badge": "65",
-      "title": "ДОМИК 65 М²",
-      "listTitle": "ДОМИК 65 М²",
-      "areaSqm": 65,
-      "floors": 1,
-      "guestsSummary": "до 6 гостей (4+2)",
-      "listSubtitle": "До 6 гостей · веранда · от 7 000 ₽",
-      "specsLine": "65 М²  /  до 6 гостей (4+2)  /  на базе 1 шт",
-      "countOnSite": 1,
-      "priceFromRub": 7000,
-      "priceLabel": "ОТ 7 000 ₽ / НОЧЬ",
-      "popupSummary": "Семейный дом · до 6 гостей (4+2) · веранда · кухня · своя мангальная зона · Wi-Fi",
-      "description": "Просторный семейный дом с выделенной спальной зоной, полноценной кухней, широкой верандой среди сосен и собственной мангальной площадкой.",
-      "bnovoRoomId": "",
-      "mainImage": "/assets/photos/cabin-65.jpg",
-      "mainImageAlt": "Семейный домик 65 м² с верандой в сосновом лесу",
-      "gallery": [
-        { "src": "/assets/photos/cabin-65.jpg", "alt": "Веранда семейного домика 65 м²" },
-        { "src": "/assets/photos/gallery/65-1.jpg", "alt": "Терраса с видом на сосновый лес" },
-        { "src": "/assets/photos/gallery/65-2.jpg", "alt": "Гостиная с панорамными окнами в домике 65 м²" },
-        { "src": "/assets/photos/gallery/65-3.jpg", "alt": "Кухонная зона домика 65 м²" }
-      ],
-      "mapIds": ["object-cabin_65"]
-    },
-    {
-      "id": "cabin-30",
-      "badge": "30",
-      "title": "ДОМИК-СТУДИЯ 30 М²",
-      "listTitle": "СТУДИИ 30 М² (3 ШТ.)",
-      "areaSqm": 30,
-      "floors": 1,
-      "guestsSummary": "до 3 гостей (2+1)",
-      "listSubtitle": "До 3 гостей · терраса · от 5 000 ₽",
-      "specsLine": "30 М²  /  до 3 гостей (2+1)  /  на базе 3 шт",
-      "countOnSite": 3,
-      "priceFromRub": 5000,
-      "priceLabel": "ОТ 5 000 ₽ / НОЧЬ",
-      "popupSummary": "Студия · до 3 гостей (2+1) · мини-кухня · терраса · мангал · Wi-Fi",
-      "description": "Уютная светлая студия для двоих или небольшой семьи: двуспальная кровать и доп. место, мини-кухня, собственная терраса и мангал под соснами.",
-      "bnovoRoomId": "",
-      "mainImage": "/assets/photos/cabin-30.jpg",
-      "mainImageAlt": "Уютный домик-студия 30 м² среди пицундских сосен",
-      "gallery": [
-        { "src": "/assets/photos/cabin-30.jpg", "alt": "Фасад домика-студии 30 м²" },
-        { "src": "/assets/photos/gallery/30-1.jpg", "alt": "Веранда домика-студии 30 м²" },
-        { "src": "/assets/photos/gallery/30-2.jpg", "alt": "Интерьер студии 30 м² с двуспальной кроватью и кухней" },
-        { "src": "/assets/photos/gallery/30-3.jpg", "alt": "Спальная зона студии 30 м²" },
-        { "src": "/assets/photos/gallery/30-4.jpg", "alt": "Санузел со стиральной машиной в студии 30 м²" }
-      ],
-      "mapIds": ["object-cabin_30_1", "object-cabin_30_2", "object-cabin_30_3"]
-    }
-  ],
-  "mapLegend": {
-    "poolTitle": "БАССЕЙН ДО +30°C",
-    "poolSubtitle": "10×4 м · круглогодичный · бесплатно",
-    "banyaTitle": "РУССКАЯ БАНЯ НА ДРОВАХ",
-    "banyaSubtitle": "2 000 ₽/ч · от 2 ч · всё включено",
-    "parkingTitle": "ПАРКОВКА (2 ЗОНЫ)",
-    "parkingSubtitle": "Бесплатно · камеры 24/7 у 30 и 90 м²",
-    "staffTitle": "ПЕРСОНАЛ · ВЪЕЗД 24/7",
-    "staffSubtitle": "Администратор · ул. Ленина, 71Б"
   }
 }

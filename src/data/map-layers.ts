@@ -1,4 +1,4 @@
-// Auto-extracted from Figma node 198:5672 (880x680 responsive canvas) — do not edit manually.
+// Auto-extracted from Figma node 173:1798 (updated 8-color 880x680 responsive canvas) — do not edit manually.
 export interface MapInsetStyle {
   top?: string;
   right?: string;
@@ -19,13 +19,6 @@ export interface MapObjectLayer {
   id: string;
   boxStyle: MapInsetStyle;
   sprites: MapSprite[];
-  marker: {
-    name: string;
-    boxLeftPct: string;
-    boxTopPct: string;
-    canvasCenterLeftPct: number;
-    canvasCenterTopPct: number;
-  };
 }
 
 export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = {
@@ -37,8 +30,8 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
   },
   "sprites": [
     {
-      "name": "path_01",
-      "src": "/assets/map/path01-f9aff7a489.svg",
+      "name": "contour-road_outline_01",
+      "src": "/assets/map/contour-road_outline_01-c5535a74c8.svg",
       "boxStyle": {
         "top": "0",
         "right": "4.06%",
@@ -46,15 +39,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "37.5%"
       },
       "innerStyle": {
-        "top": "-1.65%",
-        "right": "-3%",
-        "bottom": "-1.65%",
-        "left": "-3%"
+        "top": "-1.76%",
+        "right": "-3.21%",
+        "bottom": "-1.77%",
+        "left": "-3.21%"
       }
     },
     {
-      "name": "path_02",
-      "src": "/assets/map/path02-442c9a283c.svg",
+      "name": "contour-road_outline_02",
+      "src": "/assets/map/contour-road_outline_02-0d68e340ed.svg",
       "boxStyle": {
         "top": "61.76%",
         "right": "0",
@@ -62,15 +55,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "90.94%"
       },
       "innerStyle": {
-        "top": "-5.2%",
-        "right": "-17.76%",
-        "bottom": "-5.2%",
-        "left": "-17.76%"
+        "top": "-5.56%",
+        "right": "-18.97%",
+        "bottom": "-5.56%",
+        "left": "-18.97%"
       }
     },
     {
-      "name": "path_03",
-      "src": "/assets/map/path03-ddda350338.svg",
+      "name": "contour-road_outline_03",
+      "src": "/assets/map/contour-road_outline_03-e01ad90531.svg",
       "boxStyle": {
         "top": "61.47%",
         "right": "6.25%",
@@ -78,31 +71,31 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "53.75%"
       },
       "innerStyle": {
-        "top": "-120.37%",
-        "right": "-3.29%",
-        "bottom": "-120.36%",
-        "left": "-3.29%"
+        "top": "-128.57%",
+        "right": "-3.52%",
+        "bottom": "-128.57%",
+        "left": "-3.52%"
       }
     },
     {
-      "name": "path_04",
-      "src": "/assets/map/path04-2c7597fb5c.svg",
+      "name": "contour-road_outline_04",
+      "src": "/assets/map/contour-road_outline_04-adcd6da032.svg",
       "boxStyle": {
         "top": "55%",
-        "right": "54.37%",
+        "right": "54.38%",
         "bottom": "40.49%",
         "left": "1.88%"
       },
       "innerStyle": {
-        "top": "-27.46%",
-        "right": "-3.01%",
-        "bottom": "-27.45%",
-        "left": "-3.01%"
+        "top": "-29.33%",
+        "right": "-3.21%",
+        "bottom": "-29.33%",
+        "left": "-3.22%"
       }
     },
     {
-      "name": "path_05",
-      "src": "/assets/map/path05-82d65bd1ce.svg",
+      "name": "contour-road_outline_05",
+      "src": "/assets/map/contour-road_outline_05-aa04af8446.svg",
       "boxStyle": {
         "top": "41.18%",
         "right": "29.69%",
@@ -110,15 +103,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "41.88%"
       },
       "innerStyle": {
-        "top": "-19.71%",
-        "right": "-4.12%",
-        "bottom": "-19.71%",
-        "left": "-4.12%"
+        "top": "-21.06%",
+        "right": "-4.4%",
+        "bottom": "-21.06%",
+        "left": "-4.4%"
       }
     },
     {
-      "name": "path_06",
-      "src": "/assets/map/path06-5ac9e7f82c.svg",
+      "name": "contour-road_outline_06",
+      "src": "/assets/map/contour-road_outline_06-6cdc163d22.svg",
       "boxStyle": {
         "top": "25.29%",
         "right": "54.69%",
@@ -126,15 +119,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "40.94%"
       },
       "innerStyle": {
-        "top": "-60.2%",
-        "right": "-30.1%",
-        "bottom": "-60.2%",
-        "left": "-30.1%"
+        "top": "-64.3%",
+        "right": "-32.15%",
+        "bottom": "-64.3%",
+        "left": "-32.15%"
       }
     },
     {
-      "name": "path_07",
-      "src": "/assets/map/path07-75a4109bc5.svg",
+      "name": "contour-road_outline_07",
+      "src": "/assets/map/contour-road_outline_07-b10ab39525.svg",
       "boxStyle": {
         "top": "0",
         "right": "4.06%",
@@ -142,15 +135,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "37.5%"
       },
       "innerStyle": {
-        "top": "-1.24%",
-        "right": "-2.25%",
-        "bottom": "-1.24%",
-        "left": "-2.25%"
+        "top": "-1.32%",
+        "right": "-2.41%",
+        "bottom": "-1.32%",
+        "left": "-2.41%"
       }
     },
     {
-      "name": "path_08",
-      "src": "/assets/map/path08-593ccfc002.svg",
+      "name": "contour-road_outline_08",
+      "src": "/assets/map/contour-road_outline_08-63b0b81fd6.svg",
       "boxStyle": {
         "top": "61.76%",
         "right": "0",
@@ -158,15 +151,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "90.94%"
       },
       "innerStyle": {
-        "top": "-3.78%",
-        "right": "-12.91%",
-        "bottom": "-3.78%",
-        "left": "-12.92%"
+        "top": "-4.04%",
+        "right": "-13.79%",
+        "bottom": "-4.04%",
+        "left": "-13.8%"
       }
     },
     {
-      "name": "path_09",
-      "src": "/assets/map/path09-5e36cad5f6.svg",
+      "name": "contour-road_outline_09",
+      "src": "/assets/map/contour-road_outline_09-0f9539804b.svg",
       "boxStyle": {
         "top": "61.47%",
         "right": "6.25%",
@@ -174,31 +167,31 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "54.22%"
       },
       "innerStyle": {
-        "top": "-86.93%",
-        "right": "-2.41%",
-        "bottom": "-86.93%",
-        "left": "-2.41%"
+        "top": "-92.86%",
+        "right": "-2.57%",
+        "bottom": "-92.86%",
+        "left": "-2.57%"
       }
     },
     {
-      "name": "path_10",
-      "src": "/assets/map/path10-5c6116e6d2.svg",
+      "name": "contour-road_outline_10",
+      "src": "/assets/map/contour-road_outline_10-007f978f9a.svg",
       "boxStyle": {
         "top": "55%",
-        "right": "54.37%",
+        "right": "54.38%",
         "bottom": "40.49%",
         "left": "1.88%"
       },
       "innerStyle": {
-        "top": "-19.83%",
-        "right": "-2.17%",
-        "bottom": "-19.83%",
-        "left": "-2.17%"
+        "top": "-21.19%",
+        "right": "-2.32%",
+        "bottom": "-21.18%",
+        "left": "-2.32%"
       }
     },
     {
-      "name": "path_11",
-      "src": "/assets/map/path11-86b4e76954.svg",
+      "name": "contour-road_outline_11",
+      "src": "/assets/map/contour-road_outline_11-7518b57f1f.svg",
       "boxStyle": {
         "top": "41.18%",
         "right": "29.69%",
@@ -206,15 +199,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "41.88%"
       },
       "innerStyle": {
-        "top": "-13.55%",
-        "right": "-2.83%",
-        "bottom": "-13.55%",
-        "left": "-2.83%"
+        "top": "-14.48%",
+        "right": "-3.02%",
+        "bottom": "-14.48%",
+        "left": "-3.02%"
       }
     },
     {
-      "name": "path_12",
-      "src": "/assets/map/path12-1a72e61d09.svg",
+      "name": "contour-road_outline_12",
+      "src": "/assets/map/contour-road_outline_12-da081b73bb.svg",
       "boxStyle": {
         "top": "25.29%",
         "right": "54.69%",
@@ -222,15 +215,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "40.94%"
       },
       "innerStyle": {
-        "top": "-43.47%",
-        "right": "-21.74%",
-        "bottom": "-43.47%",
-        "left": "-21.74%"
+        "top": "-46.44%",
+        "right": "-23.22%",
+        "bottom": "-46.44%",
+        "left": "-23.22%"
       }
     },
     {
-      "name": "path_13",
-      "src": "/assets/map/path13-f733870846.svg",
+      "name": "contour-road_outline_13",
+      "src": "/assets/map/contour-road_outline_13-c72259b4ea.svg",
       "boxStyle": {
         "top": "0",
         "right": "4.06%",
@@ -238,15 +231,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "37.5%"
       },
       "innerStyle": {
-        "top": "-0.1%",
-        "right": "-0.19%",
-        "bottom": "-0.1%",
-        "left": "-0.19%"
+        "top": "-0.11%",
+        "right": "-0.2%",
+        "bottom": "-0.11%",
+        "left": "-0.2%"
       }
     },
     {
-      "name": "path_14",
-      "src": "/assets/map/path14-8b5865fd2f.svg",
+      "name": "contour-road_outline_14",
+      "src": "/assets/map/contour-road_outline_14-545b922dba.svg",
       "boxStyle": {
         "top": "16.47%",
         "right": "59.06%",
@@ -254,15 +247,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "11.56%"
       },
       "innerStyle": {
-        "top": "-2.08%",
-        "right": "-0.8%",
-        "bottom": "-2.08%",
-        "left": "-0.8%"
+        "top": "-2.22%",
+        "right": "-0.85%",
+        "bottom": "-2.22%",
+        "left": "-0.85%"
       }
     },
     {
-      "name": "path_15",
-      "src": "/assets/map/path15-c7d2ca47bd.svg",
+      "name": "contour-road_outline_15",
+      "src": "/assets/map/contour-road_outline_15-82683eecf1.svg",
       "boxStyle": {
         "top": "21.76%",
         "right": "70.31%",
@@ -270,15 +263,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "27.81%"
       },
       "innerStyle": {
-        "top": "-7.49%",
-        "right": "-12.48%",
-        "bottom": "-7.49%",
-        "left": "-12.48%"
+        "top": "-8%",
+        "right": "-13.34%",
+        "bottom": "-8%",
+        "left": "-13.34%"
       }
     },
     {
-      "name": "path_16",
-      "src": "/assets/map/path16-bfa837ae63.svg",
+      "name": "contour-road_outline_16",
+      "src": "/assets/map/contour-road_outline_16-7813d222ff.svg",
       "boxStyle": {
         "top": "22.94%",
         "right": "76.25%",
@@ -286,15 +279,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "8.75%"
       },
       "innerStyle": {
-        "top": "-2.2%",
-        "right": "-1.56%",
-        "bottom": "-2.2%",
-        "left": "-1.56%"
+        "top": "-2.35%",
+        "right": "-1.67%",
+        "bottom": "-2.35%",
+        "left": "-1.67%"
       }
     },
     {
-      "name": "path_17",
-      "src": "/assets/map/path17-3fa01abe93.svg",
+      "name": "contour-road_outline_17",
+      "src": "/assets/map/contour-road_outline_17-8d63c898d3.svg",
       "boxStyle": {
         "top": "41.47%",
         "right": "58.44%",
@@ -302,63 +295,63 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "22.5%"
       },
       "innerStyle": {
-        "top": "-4.99%",
-        "right": "-1.23%",
-        "bottom": "-4.99%",
-        "left": "-1.23%"
+        "top": "-5.33%",
+        "right": "-1.31%",
+        "bottom": "-5.33%",
+        "left": "-1.31%"
       }
     },
     {
-      "name": "path_18",
-      "src": "/assets/map/path18-3d0c6efe35.svg",
+      "name": "contour-road_outline_18",
+      "src": "/assets/map/contour-road_outline_18-fbebb6e42b.svg",
       "boxStyle": {
         "top": "53.24%",
-        "right": "98.12%",
+        "right": "98.13%",
         "bottom": "45%",
         "left": "0"
       },
       "innerStyle": {
-        "top": "-12.48%",
-        "right": "-12.48%",
-        "bottom": "-12.48%",
-        "left": "-12.48%"
+        "top": "-13.33%",
+        "right": "-13.33%",
+        "bottom": "-13.33%",
+        "left": "-13.33%"
       }
     },
     {
-      "name": "path_19",
-      "src": "/assets/map/path19-8a9a3f3855.svg",
+      "name": "contour-road_outline_19",
+      "src": "/assets/map/contour-road_outline_19-3a7757947d.svg",
       "boxStyle": {
         "top": "35.88%",
-        "right": "29.37%",
+        "right": "29.38%",
         "bottom": "58.24%",
         "left": "67.19%"
       },
       "innerStyle": {
-        "top": "-3.75%",
-        "right": "-6.81%",
-        "bottom": "-3.75%",
-        "left": "-6.81%"
+        "top": "-4%",
+        "right": "-7.27%",
+        "bottom": "-4%",
+        "left": "-7.27%"
       }
     },
     {
-      "name": "path_20",
-      "src": "/assets/map/path20-75f18e2f61.svg",
+      "name": "contour-road_outline_20",
+      "src": "/assets/map/contour-road_outline_20-d556984326.svg",
       "boxStyle": {
         "top": "56.18%",
-        "right": "33.12%",
+        "right": "33.13%",
         "bottom": "37.06%",
         "left": "64.38%"
       },
       "innerStyle": {
-        "top": "-3.26%",
-        "right": "-9.36%",
-        "bottom": "-3.26%",
-        "left": "-9.36%"
+        "top": "-3.48%",
+        "right": "-10%",
+        "bottom": "-3.48%",
+        "left": "-10%"
       }
     },
     {
-      "name": "path_21",
-      "src": "/assets/map/path21-b503ef5582.svg",
+      "name": "contour-road_outline_21",
+      "src": "/assets/map/contour-road_outline_21-aab96c9bfe.svg",
       "boxStyle": {
         "top": "44.12%",
         "right": "2.19%",
@@ -366,15 +359,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "91.25%"
       },
       "innerStyle": {
-        "top": "-1.74%",
-        "right": "-3.57%",
-        "bottom": "-1.74%",
-        "left": "-3.57%"
+        "top": "-1.86%",
+        "right": "-3.81%",
+        "bottom": "-1.86%",
+        "left": "-3.81%"
       }
     },
     {
-      "name": "path_22",
-      "src": "/assets/map/path22-37e83952a3.svg",
+      "name": "contour-road_outline_22",
+      "src": "/assets/map/contour-road_outline_22-ae08065064.svg",
       "boxStyle": {
         "top": "59.71%",
         "right": "18.91%",
@@ -382,15 +375,15 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "79.69%"
       },
       "innerStyle": {
-        "top": "-18.72%",
-        "right": "-16.64%",
-        "bottom": "-18.72%",
-        "left": "-16.64%"
+        "top": "-20%",
+        "right": "-17.78%",
+        "bottom": "-20%",
+        "left": "-17.78%"
       }
     },
     {
-      "name": "path_23",
-      "src": "/assets/map/path23-51ae76e9f8.svg",
+      "name": "contour-road_outline_23",
+      "src": "/assets/map/contour-road_outline_23-1a81163861.svg",
       "boxStyle": {
         "top": "65.59%",
         "right": "4.06%",
@@ -398,10 +391,10 @@ export const mapRoadsLayer: { boxStyle: MapInsetStyle; sprites: MapSprite[] } = 
         "left": "85.63%"
       },
       "innerStyle": {
-        "top": "-1.78%",
-        "right": "-2.27%",
-        "bottom": "-1.78%",
-        "left": "-2.27%"
+        "top": "-1.9%",
+        "right": "-2.42%",
+        "bottom": "-1.91%",
+        "left": "-2.42%"
       }
     }
   ]
@@ -419,10 +412,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow-f70bc81eba.svg",
+        "src": "/assets/map/shadow-fc1c07851a.svg",
         "boxStyle": {
-          "left": "3.2253%",
           "top": "50.2718%",
+          "left": "3.2253%",
           "width": "96.7575%",
           "height": "49.7194%"
         },
@@ -435,10 +428,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left-a66efe00f3.svg",
+        "src": "/assets/map/terrace-left-bac18b8c69.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "63.5303%",
+          "left": "0",
           "width": "45.1535%",
           "height": "27.6219%"
         },
@@ -451,10 +444,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right-be8b952f19.svg",
+        "src": "/assets/map/terrace-right-c8921b9f5c.svg",
         "boxStyle": {
-          "left": "45.1535%",
           "top": "63.5303%",
+          "left": "45.1535%",
           "width": "45.1535%",
           "height": "27.6219%"
         },
@@ -467,10 +460,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top-d1968a87e0.svg",
+        "src": "/assets/map/terrace-top-f7b775fd3b.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "40.3279%",
+          "left": "0",
           "width": "90.3070%",
           "height": "46.4047%"
         },
@@ -483,10 +476,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_canopy_shadow",
-        "src": "/assets/map/terrace-canopy-shadow-29fd3f1691.svg",
+        "src": "/assets/map/terrace_canopy_shadow-1f001c89bc.svg",
         "boxStyle": {
-          "left": "4.3003%",
           "top": "58.3374%",
+          "left": "4.3003%",
           "width": "50.5289%",
           "height": "25.9646%"
         },
@@ -499,10 +492,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left-20a8ee5bbb.svg",
+        "src": "/assets/map/body_floor_1-left-982a7e0203.svg",
         "boxStyle": {
-          "left": "10.7508%",
           "top": "35.9084%",
+          "left": "10.7508%",
           "width": "45.1535%",
           "height": "45.2999%"
         },
@@ -515,10 +508,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right-7fc63258eb.svg",
+        "src": "/assets/map/body_floor_1-right-0707a29609.svg",
         "boxStyle": {
-          "left": "55.9044%",
           "top": "41.4328%",
+          "left": "55.9044%",
           "width": "34.4027%",
           "height": "39.7755%"
         },
@@ -531,10 +524,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam-a913e0a771.svg",
+        "src": "/assets/map/timber_seam-4a2a9f9dfb.svg",
         "boxStyle": {
-          "left": "56.9794%",
           "top": "55.6857%",
+          "left": "56.9794%",
           "width": "32.2525%",
           "height": "16.5731%"
         },
@@ -547,10 +540,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam-a913e0a771.svg",
+        "src": "/assets/map/timber_seam-4a2a9f9dfb.svg",
         "boxStyle": {
-          "left": "56.9794%",
           "top": "48.1725%",
+          "left": "56.9794%",
           "width": "32.2525%",
           "height": "16.5731%"
         },
@@ -563,10 +556,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade-527fecf83c.svg",
+        "src": "/assets/map/panoramic_window-facade-80d3ef083a.svg",
         "boxStyle": {
-          "left": "16.9648%",
           "top": "41.9742%",
+          "left": "16.9648%",
           "width": "32.5105%",
           "height": "34.3837%"
         },
@@ -579,11 +572,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion-5d917294ec.svg",
+        "src": "/assets/map/window_mullion-fce5d54a7c.svg",
         "boxStyle": {
-          "left": "33.1663%",
           "top": "50.3491%",
-          "width": "0.0000%",
+          "left": "33.1663%",
+          "width": "0",
           "height": "17.6780%"
         },
         "innerStyle": {
@@ -595,10 +588,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_warm_reflection",
-        "src": "/assets/map/window-warm-reflection-1fc79307c1.svg",
+        "src": "/assets/map/window_warm_reflection-baaa8288f9.svg",
         "boxStyle": {
-          "left": "17.9862%",
           "top": "55.2548%",
+          "left": "17.9862%",
           "width": "30.3604%",
           "height": "20.0203%"
         },
@@ -611,10 +604,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "side_panoramic_window",
-        "src": "/assets/map/side-panoramic-window-87781eae60.svg",
+        "src": "/assets/map/side_panoramic_window-ef849f512d.svg",
         "boxStyle": {
-          "left": "60.8282%",
           "top": "47.7858%",
+          "left": "60.8282%",
           "width": "22.7058%",
           "height": "27.1357%"
         },
@@ -627,10 +620,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-left",
-        "src": "/assets/map/flat-roof-left-7fa56d4fe2.svg",
+        "src": "/assets/map/flat_roof-left-1cc03a23a5.svg",
         "boxStyle": {
-          "left": "0.3225%",
           "top": "34.9693%",
+          "left": "0.3225%",
           "width": "50.5289%",
           "height": "29.5002%"
         },
@@ -643,10 +636,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-right",
-        "src": "/assets/map/flat-roof-right-aabd2c63eb.svg",
+        "src": "/assets/map/flat_roof-right-de3c28b357.svg",
         "boxStyle": {
-          "left": "50.8515%",
           "top": "37.8972%",
+          "left": "50.8515%",
           "width": "44.8310%",
           "height": "26.5722%"
         },
@@ -659,10 +652,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-top",
-        "src": "/assets/map/flat-roof-top-c25b66071b.svg",
+        "src": "/assets/map/flat_roof-top-b661a9869d.svg",
         "boxStyle": {
-          "left": "0.3225%",
           "top": "11.9326%",
+          "left": "0.3225%",
           "width": "95.3599%",
           "height": "49.0012%"
         },
@@ -673,14 +666,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.51%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-cabin_50_1",
-      "boxLeftPct": "32.2525%",
-      "boxTopPct": "-1.1049%",
-      "canvasCenterLeftPct": 18.41,
-      "canvasCenterTopPct": 7.79
-    }
+    ]
   },
   {
     "id": "object-cabin_90_flagship",
@@ -693,10 +679,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow1-446c7364b6.svg",
+        "src": "/assets/map/shadow-45bd6ff702.svg",
         "boxStyle": {
-          "left": "2.5866%",
           "top": "54.8070%",
+          "left": "2.5866%",
           "width": "97.4272%",
           "height": "45.2058%"
         },
@@ -709,10 +695,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left1-45f3533b6c.svg",
+        "src": "/assets/map/terrace-left-97b57c4511.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "68.8088%",
+          "left": "0",
           "width": "46.5581%",
           "height": "24.8032%"
         },
@@ -725,10 +711,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right1-a74c4535ac.svg",
+        "src": "/assets/map/terrace-right-d8a25eb621.svg",
         "boxStyle": {
-          "left": "46.5581%",
           "top": "69.2089%",
+          "left": "46.5581%",
           "width": "45.6960%",
           "height": "24.4031%"
         },
@@ -741,10 +727,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top1-f03bab2818.svg",
+        "src": "/assets/map/terrace-top-3955743a59.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "47.6061%",
+          "left": "0",
           "width": "92.2541%",
           "height": "42.8055%"
         },
@@ -757,10 +743,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_canopy_shadow",
-        "src": "/assets/map/terrace-canopy-shadow1-430e01de4a.svg",
+        "src": "/assets/map/terrace_canopy_shadow-766492efc9.svg",
         "boxStyle": {
-          "left": "6.0353%",
           "top": "63.8482%",
+          "left": "6.0353%",
           "width": "50.8691%",
           "height": "23.6030%"
         },
@@ -773,10 +759,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left1-23f7f92f64.svg",
+        "src": "/assets/map/body_floor_1-left-2dc7117059.svg",
         "boxStyle": {
-          "left": "11.2084%",
           "top": "47.6061%",
+          "left": "11.2084%",
           "width": "46.5581%",
           "height": "37.6048%"
         },
@@ -789,12 +775,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right1-3fe2ccea41.svg",
+        "src": "/assets/map/body_floor_1-right-472f8bc31c.svg",
         "boxStyle": {
-          "left": "57.7666%",
           "top": "53.2068%",
-          "width": "34.4875%",
-          "height": "32.0041%"
+          "left": "57.7666%"
         },
         "innerStyle": {
           "top": "0",
@@ -805,10 +789,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam1-8af752fe68.svg",
+        "src": "/assets/map/timber_seam-ba5de45d04.svg",
         "boxStyle": {
-          "left": "58.6288%",
           "top": "63.5281%",
+          "left": "58.6288%",
           "width": "32.7631%",
           "height": "15.2019%"
         },
@@ -821,10 +805,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam1-8af752fe68.svg",
+        "src": "/assets/map/timber_seam-ba5de45d04.svg",
         "boxStyle": {
-          "left": "58.6288%",
           "top": "58.0874%",
+          "left": "58.6288%",
           "width": "32.7631%",
           "height": "15.2019%"
         },
@@ -837,10 +821,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade1-b911ffbc31.svg",
+        "src": "/assets/map/panoramic_window-facade-ff603e8016.svg",
         "boxStyle": {
-          "left": "17.6404%",
           "top": "52.6707%",
+          "left": "17.6404%",
           "width": "33.5219%",
           "height": "28.3556%"
         },
@@ -853,11 +837,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion-5d917294ec.svg",
+        "src": "/assets/map/window_mullion-fce5d54a7c.svg",
         "boxStyle": {
-          "left": "34.3582%",
           "top": "60.4637%",
-          "width": "0.0000%",
+          "left": "34.3582%",
+          "width": "0",
           "height": "12.8016%"
         },
         "innerStyle": {
@@ -869,10 +853,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_warm_reflection",
-        "src": "/assets/map/window-warm-reflection1-62a333933a.svg",
+        "src": "/assets/map/window_warm_reflection-b030685dea.svg",
         "boxStyle": {
-          "left": "18.4594%",
           "top": "62.2880%",
+          "left": "18.4594%",
           "width": "31.7975%",
           "height": "17.9543%"
         },
@@ -885,10 +869,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "side_panoramic_window",
-        "src": "/assets/map/side-panoramic-window1-690813af51.svg",
+        "src": "/assets/map/side_panoramic_window-8bfe0e2573.svg",
         "boxStyle": {
-          "left": "62.6811%",
           "top": "58.4475%",
+          "left": "62.6811%",
           "width": "22.7618%",
           "height": "21.7628%"
         },
@@ -901,10 +885,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "floor_2_slab_and_terrace-left",
-        "src": "/assets/map/floor2-slab-and-terrace-left-d779e4c390.svg",
+        "src": "/assets/map/floor_2_slab_and_terrace-left-06b2b38620.svg",
         "boxStyle": {
-          "left": "3.8798%",
           "top": "46.8460%",
+          "left": "3.8798%",
           "width": "50.0069%",
           "height": "25.7633%"
         },
@@ -917,10 +901,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "floor_2_slab_and_terrace-right",
-        "src": "/assets/map/floor2-slab-and-terrace-right-fe640a736c.svg",
+        "src": "/assets/map/floor_2_slab_and_terrace-right-65cf26a7a4.svg",
         "boxStyle": {
-          "left": "53.8867%",
           "top": "50.6465%",
+          "left": "53.8867%",
           "width": "41.8161%",
           "height": "21.9628%"
         },
@@ -933,10 +917,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "floor_2_slab_and_terrace-top",
-        "src": "/assets/map/floor2-slab-and-terrace-top-6c89feb4ab.svg",
+        "src": "/assets/map/floor_2_slab_and_terrace-top-8980a2a5d2.svg",
         "boxStyle": {
-          "left": "3.8798%",
           "top": "27.4435%",
+          "left": "3.8798%",
           "width": "91.8230%",
           "height": "42.6055%"
         },
@@ -949,10 +933,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_2-left",
-        "src": "/assets/map/body-floor2-left-af6db3d6fe.svg",
+        "src": "/assets/map/body_floor_2-left-08291c71a0.svg",
         "boxStyle": {
-          "left": "20.4683%",
           "top": "31.9001%",
+          "left": "20.4683%",
           "width": "36.3154%",
           "height": "30.4519%"
         },
@@ -965,10 +949,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_2-right",
-        "src": "/assets/map/body-floor2-right-aca6e80fff.svg",
+        "src": "/assets/map/body_floor_2-right-9381ea0da1.svg",
         "boxStyle": {
-          "left": "56.7837%",
           "top": "36.5887%",
+          "left": "56.7837%",
           "width": "26.2105%",
           "height": "25.7633%"
         },
@@ -981,10 +965,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "glazing_floor_2-facade",
-        "src": "/assets/map/glazing-floor2-facade-378b48c8de.svg",
+        "src": "/assets/map/glazing_floor_2-facade-261a3f4555.svg",
         "boxStyle": {
-          "left": "22.9687%",
           "top": "34.7404%",
+          "left": "22.9687%",
           "width": "31.5733%",
           "height": "25.4513%"
         },
@@ -997,10 +981,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "glazing_floor_2-side",
-        "src": "/assets/map/glazing-floor2-side-347a0ae8fc.svg",
+        "src": "/assets/map/glazing_floor_2-side-e847793957.svg",
         "boxStyle": {
-          "left": "58.5943%",
           "top": "39.8291%",
+          "left": "58.5943%",
           "width": "21.0374%",
           "height": "20.1626%"
         },
@@ -1013,10 +997,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof_floor_2-left",
-        "src": "/assets/map/flat-roof-floor2-left-49b9f774be.svg",
+        "src": "/assets/map/flat_roof_floor_2-left-b717b3d6ca.svg",
         "boxStyle": {
-          "left": "12.7086%",
           "top": "30.5399%",
+          "left": "12.7086%",
           "width": "41.4885%",
           "height": "21.8108%"
         },
@@ -1029,10 +1013,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof_floor_2-right",
-        "src": "/assets/map/flat-roof-floor2-right-a01f11a498.svg",
+        "src": "/assets/map/flat_roof_floor_2-right-e84d69ceaa.svg",
         "boxStyle": {
-          "left": "54.1971%",
           "top": "34.0284%",
+          "left": "54.1971%",
           "width": "33.9702%",
           "height": "18.3223%"
         },
@@ -1045,10 +1029,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof_floor_2-top",
-        "src": "/assets/map/flat-roof-floor2-top-16c65d9bd4.svg",
+        "src": "/assets/map/flat_roof_floor_2-top-4246b9ac4a.svg",
         "boxStyle": {
-          "left": "12.7086%",
           "top": "14.7779%",
+          "left": "12.7086%",
           "width": "75.4587%",
           "height": "35.0125%"
         },
@@ -1059,14 +1043,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.51%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-cabin_90_flagship",
-      "boxLeftPct": "37.0741%",
-      "boxTopPct": "-0.8001%",
-      "canvasCenterLeftPct": 30.0,
-      "canvasCenterTopPct": 7.79
-    }
+    ]
   },
   {
     "id": "object-parking_near_cabin_90",
@@ -1079,10 +1056,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "parking_surface",
-        "src": "/assets/map/parking-surface-1bd9ffcdf7.svg",
+        "src": "/assets/map/parking_surface-30a0013b55.svg",
         "boxStyle": {
-          "left": "0.0000%",
-          "top": "0.0000%",
+          "top": "0",
+          "left": "0",
           "width": "100.0000%",
           "height": "100.0091%"
         },
@@ -1095,10 +1072,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "marking_01",
-        "src": "/assets/map/marking01-cf1328c6aa.svg",
+        "src": "/assets/map/marking_01-4aa64b0c2d.svg",
         "boxStyle": {
-          "left": "35.0341%",
           "top": "24.2522%",
+          "left": "35.0341%",
           "width": "21.0227%",
           "height": "21.0246%"
         },
@@ -1111,10 +1088,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "marking_02",
-        "src": "/assets/map/marking01-cf1328c6aa.svg",
+        "src": "/assets/map/marking_01-4aa64b0c2d.svg",
         "boxStyle": {
-          "left": "54.7386%",
           "top": "43.9358%",
+          "left": "54.7386%",
           "width": "21.0227%",
           "height": "21.0246%"
         },
@@ -1125,14 +1102,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-1.33%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-parking_near_cabin_90",
-      "boxLeftPct": "30.6818%",
-      "boxTopPct": "7.9553%",
-      "canvasCenterLeftPct": 44.55,
-      "canvasCenterTopPct": 24.19
-    }
+    ]
   },
   {
     "id": "object-cabin_50_2",
@@ -1145,10 +1115,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow-f70bc81eba.svg",
+        "src": "/assets/map/shadow-fc1c07851a.svg",
         "boxStyle": {
-          "left": "3.2283%",
           "top": "50.2718%",
+          "left": "3.2283%",
           "width": "96.8492%",
           "height": "49.7194%"
         },
@@ -1161,10 +1131,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left-a66efe00f3.svg",
+        "src": "/assets/map/terrace-left-bac18b8c69.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "63.5303%",
+          "left": "0",
           "width": "45.1963%",
           "height": "27.6219%"
         },
@@ -1177,10 +1147,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right-be8b952f19.svg",
+        "src": "/assets/map/terrace-right-c8921b9f5c.svg",
         "boxStyle": {
-          "left": "45.1963%",
           "top": "63.5303%",
+          "left": "45.1963%",
           "width": "45.1963%",
           "height": "27.6219%"
         },
@@ -1193,10 +1163,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top-d1968a87e0.svg",
+        "src": "/assets/map/terrace-top-f7b775fd3b.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "40.3279%",
+          "left": "0",
           "width": "90.3926%",
           "height": "46.4047%"
         },
@@ -1209,10 +1179,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_canopy_shadow",
-        "src": "/assets/map/terrace-canopy-shadow-29fd3f1691.svg",
+        "src": "/assets/map/terrace_canopy_shadow-1f001c89bc.svg",
         "boxStyle": {
-          "left": "4.3044%",
           "top": "58.3374%",
+          "left": "4.3044%",
           "width": "50.5768%",
           "height": "25.9646%"
         },
@@ -1225,10 +1195,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left-20a8ee5bbb.svg",
+        "src": "/assets/map/body_floor_1-left-982a7e0203.svg",
         "boxStyle": {
-          "left": "10.7610%",
           "top": "35.9084%",
+          "left": "10.7610%",
           "width": "45.1963%",
           "height": "45.2999%"
         },
@@ -1241,10 +1211,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right-7fc63258eb.svg",
+        "src": "/assets/map/body_floor_1-right-0707a29609.svg",
         "boxStyle": {
-          "left": "55.9573%",
           "top": "41.4328%",
+          "left": "55.9573%",
           "width": "34.4353%",
           "height": "39.7755%"
         },
@@ -1257,10 +1227,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam-a913e0a771.svg",
+        "src": "/assets/map/timber_seam-4a2a9f9dfb.svg",
         "boxStyle": {
-          "left": "57.0334%",
           "top": "55.6857%",
+          "left": "57.0334%",
           "width": "32.2831%",
           "height": "16.5731%"
         },
@@ -1273,10 +1243,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam-a913e0a771.svg",
+        "src": "/assets/map/timber_seam-4a2a9f9dfb.svg",
         "boxStyle": {
-          "left": "57.0334%",
           "top": "48.1725%",
+          "left": "57.0334%",
           "width": "32.2831%",
           "height": "16.5731%"
         },
@@ -1289,10 +1259,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade-527fecf83c.svg",
+        "src": "/assets/map/panoramic_window-facade-80d3ef083a.svg",
         "boxStyle": {
-          "left": "16.9809%",
           "top": "41.9742%",
+          "left": "16.9809%",
           "width": "32.5413%",
           "height": "34.3837%"
         },
@@ -1305,11 +1275,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion-5d917294ec.svg",
+        "src": "/assets/map/window_mullion-fce5d54a7c.svg",
         "boxStyle": {
-          "left": "33.1977%",
           "top": "50.3491%",
-          "width": "0.0000%",
+          "left": "33.1977%",
+          "width": "0",
           "height": "17.6780%"
         },
         "innerStyle": {
@@ -1321,10 +1291,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_warm_reflection",
-        "src": "/assets/map/window-warm-reflection-1fc79307c1.svg",
+        "src": "/assets/map/window_warm_reflection-baaa8288f9.svg",
         "boxStyle": {
-          "left": "18.0032%",
           "top": "55.2548%",
+          "left": "18.0032%",
           "width": "30.3891%",
           "height": "20.0203%"
         },
@@ -1337,10 +1307,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "side_panoramic_window",
-        "src": "/assets/map/side-panoramic-window-87781eae60.svg",
+        "src": "/assets/map/side_panoramic_window-ef849f512d.svg",
         "boxStyle": {
-          "left": "60.8858%",
           "top": "47.7858%",
+          "left": "60.8858%",
           "width": "22.7273%",
           "height": "27.1357%"
         },
@@ -1353,10 +1323,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-left",
-        "src": "/assets/map/flat-roof-left-7fa56d4fe2.svg",
+        "src": "/assets/map/flat_roof-left-1cc03a23a5.svg",
         "boxStyle": {
-          "left": "0.3228%",
           "top": "34.9693%",
+          "left": "0.3228%",
           "width": "50.5768%",
           "height": "29.5002%"
         },
@@ -1369,10 +1339,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-right",
-        "src": "/assets/map/flat-roof-right-aabd2c63eb.svg",
+        "src": "/assets/map/flat_roof-right-de3c28b357.svg",
         "boxStyle": {
-          "left": "50.8996%",
           "top": "37.8972%",
+          "left": "50.8996%",
           "width": "44.8735%",
           "height": "26.5722%"
         },
@@ -1385,10 +1355,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-top",
-        "src": "/assets/map/flat-roof-top-c25b66071b.svg",
+        "src": "/assets/map/flat_roof-top-b661a9869d.svg",
         "boxStyle": {
-          "left": "0.3228%",
           "top": "11.9326%",
+          "left": "0.3228%",
           "width": "95.4502%",
           "height": "49.0012%"
         },
@@ -1399,14 +1369,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.51%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-cabin_50_2",
-      "boxLeftPct": "32.2831%",
-      "boxTopPct": "-1.1049%",
-      "canvasCenterLeftPct": 15.23,
-      "canvasCenterTopPct": 24.26
-    }
+    ]
   },
   {
     "id": "object-cabin_65",
@@ -1419,10 +1382,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow2-a0b8576e81.svg",
+        "src": "/assets/map/shadow-6c40fc5f12.svg",
         "boxStyle": {
-          "left": "2.8315%",
           "top": "47.5779%",
+          "left": "2.8315%",
           "width": "97.2138%",
           "height": "52.4120%"
         },
@@ -1435,10 +1398,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left2-54006c8765.svg",
+        "src": "/assets/map/terrace-left-88083a4654.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "62.8435%",
+          "left": "0",
           "width": "46.2474%",
           "height": "29.0047%"
         },
@@ -1451,10 +1414,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right2-0d0346bf3a.svg",
+        "src": "/assets/map/terrace-right-f50e276767.svg",
         "boxStyle": {
-          "left": "46.2474%",
           "top": "63.3523%",
+          "left": "46.2474%",
           "width": "45.3035%",
           "height": "28.4958%"
         },
@@ -1467,10 +1430,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top2-d13c640c21.svg",
+        "src": "/assets/map/terrace-top-348c9a84f9.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "38.4185%",
+          "left": "0",
           "width": "91.5509%",
           "height": "49.3588%"
         },
@@ -1483,10 +1446,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_canopy_shadow",
-        "src": "/assets/map/terrace-canopy-shadow2-640a8d023b.svg",
+        "src": "/assets/map/terrace_canopy_shadow-c4d983fc16.svg",
         "boxStyle": {
-          "left": "5.6629%",
           "top": "57.0425%",
+          "left": "5.6629%",
           "width": "50.9665%",
           "height": "27.4781%"
         },
@@ -1499,10 +1462,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left2-6380c7fa7d.svg",
+        "src": "/assets/map/body_floor_1-left-a6ea81bf2e.svg",
         "boxStyle": {
-          "left": "11.3259%",
           "top": "34.3476%",
+          "left": "11.3259%",
           "width": "46.2474%",
           "height": "47.3234%"
         },
@@ -1515,10 +1478,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right2-dfeda65023.svg",
+        "src": "/assets/map/body_floor_1-right-e9a9949e42.svg",
         "boxStyle": {
-          "left": "57.5732%",
           "top": "40.9628%",
+          "left": "57.5732%",
           "width": "33.9777%",
           "height": "40.7083%"
         },
@@ -1531,10 +1494,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam2-6253cb40be.svg",
+        "src": "/assets/map/timber_seam-9c29d15759.svg",
         "boxStyle": {
-          "left": "58.5171%",
           "top": "55.3531%",
+          "left": "58.5171%",
           "width": "32.0900%",
           "height": "17.3010%"
         },
@@ -1547,10 +1510,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam2-6253cb40be.svg",
+        "src": "/assets/map/timber_seam-9c29d15759.svg",
         "boxStyle": {
-          "left": "58.5171%",
           "top": "47.7407%",
+          "left": "58.5171%",
           "width": "32.0900%",
           "height": "17.3010%"
         },
@@ -1563,10 +1526,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade2-45a0794a4a.svg",
+        "src": "/assets/map/panoramic_window-facade-bd87c3c9ba.svg",
         "boxStyle": {
-          "left": "17.7061%",
           "top": "40.4335%",
+          "left": "17.7061%",
           "width": "33.2981%",
           "height": "36.2711%"
         },
@@ -1579,11 +1542,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion1-2debd9d632.svg",
+        "src": "/assets/map/window_mullion-5987d535a2.svg",
         "boxStyle": {
-          "left": "34.3080%",
           "top": "49.4301%",
-          "width": "0.0000%",
+          "left": "34.3080%",
+          "width": "0",
           "height": "18.3187%"
         },
         "innerStyle": {
@@ -1595,10 +1558,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_warm_reflection",
-        "src": "/assets/map/window-warm-reflection2-404a170194.svg",
+        "src": "/assets/map/window_warm_reflection-324a8acdd8.svg",
         "boxStyle": {
-          "left": "18.6028%",
           "top": "54.7120%",
+          "left": "18.6028%",
           "width": "31.4105%",
           "height": "21.0055%"
         },
@@ -1611,10 +1574,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "side_panoramic_window",
-        "src": "/assets/map/side-panoramic-window2-ea98ee6b7f.svg",
+        "src": "/assets/map/side_panoramic_window-df706cc803.svg",
         "boxStyle": {
-          "left": "62.4245%",
           "top": "47.2217%",
+          "left": "62.4245%",
           "width": "22.4252%",
           "height": "28.3737%"
         },
@@ -1627,10 +1590,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-left",
-        "src": "/assets/map/flat-roof-left1-adee24690f.svg",
+        "src": "/assets/map/flat_roof-left-fcfb4d2fa9.svg",
         "boxStyle": {
-          "left": "0.9438%",
           "top": "34.1441%",
+          "left": "0.9438%",
           "width": "50.9665%",
           "height": "30.7348%"
         },
@@ -1643,10 +1606,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-right",
-        "src": "/assets/map/flat-roof-right1-30020a2474.svg",
+        "src": "/assets/map/flat_roof-right-ef2ab63585.svg",
         "boxStyle": {
-          "left": "51.9103%",
           "top": "37.7061%",
+          "left": "51.9103%",
           "width": "44.3597%",
           "height": "27.1728%"
         },
@@ -1659,10 +1622,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-top",
-        "src": "/assets/map/flat-roof-top1-419eb4863a.svg",
+        "src": "/assets/map/flat_roof-top-31d0cac18a.svg",
         "boxStyle": {
-          "left": "0.9438%",
           "top": "10.2280%",
+          "left": "0.9438%",
           "width": "95.3262%",
           "height": "51.3943%"
         },
@@ -1673,14 +1636,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.45%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-cabin_65",
-      "boxLeftPct": "35.3934%",
-      "boxTopPct": "-1.0177%",
-      "canvasCenterLeftPct": 60.91,
-      "canvasCenterTopPct": 26.32
-    }
+    ]
   },
   {
     "id": "object-cabin_30_1",
@@ -1693,10 +1649,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow3-e6e0b855e4.svg",
+        "src": "/assets/map/shadow-eff57f4cd6.svg",
         "boxStyle": {
-          "left": "4.3893%",
           "top": "57.3698%",
+          "left": "4.3893%",
           "width": "95.5946%",
           "height": "42.6519%"
         },
@@ -1709,10 +1665,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left3-70ddbc4e21.svg",
+        "src": "/assets/map/terrace-left-d5857ecfd0.svg",
         "boxStyle": {
-          "left": "0.3501%",
           "top": "66.3807%",
+          "left": "0.3501%",
           "width": "43.0849%",
           "height": "24.0292%"
         },
@@ -1725,10 +1681,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right3-5faf242b8a.svg",
+        "src": "/assets/map/terrace-right-a549176e95.svg",
         "boxStyle": {
-          "left": "43.4349%",
           "top": "65.7800%",
+          "left": "43.4349%",
           "width": "44.4313%",
           "height": "24.6300%"
         },
@@ -1741,10 +1697,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top3-628c2ecfed.svg",
+        "src": "/assets/map/terrace-top-851456e9c1.svg",
         "boxStyle": {
-          "left": "0.3501%",
           "top": "46.5566%",
+          "left": "0.3501%",
           "width": "87.5162%",
           "height": "39.0475%"
         },
@@ -1757,10 +1713,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_canopy_shadow",
-        "src": "/assets/map/terrace-canopy-shadow3-18fc60ed32.svg",
+        "src": "/assets/map/terrace_canopy_shadow-a99a5a5d81.svg",
         "boxStyle": {
-          "left": "3.0429%",
           "top": "61.9353%",
+          "left": "3.0429%",
           "width": "49.8169%",
           "height": "22.2270%"
         },
@@ -1773,10 +1729,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left3-5f61d02c05.svg",
+        "src": "/assets/map/body_floor_1-left-7df27526d8.svg",
         "boxStyle": {
-          "left": "11.1213%",
           "top": "39.9486%",
+          "left": "11.1213%",
           "width": "43.0849%",
           "height": "40.8497%"
         },
@@ -1789,10 +1745,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right3-fb45d705f2.svg",
+        "src": "/assets/map/body_floor_1-right-84a0692e6c.svg",
         "boxStyle": {
-          "left": "54.2062%",
           "top": "44.1537%",
+          "left": "54.2062%",
           "width": "33.6601%",
           "height": "36.6446%"
         },
@@ -1805,10 +1761,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam3-5f8afe5954.svg",
+        "src": "/assets/map/timber_seam-d3f8964a7e.svg",
         "boxStyle": {
-          "left": "55.5526%",
           "top": "58.1627%",
+          "left": "55.5526%",
           "width": "30.9673%",
           "height": "13.8168%"
         },
@@ -1821,10 +1777,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam3-5f8afe5954.svg",
+        "src": "/assets/map/timber_seam-d3f8964a7e.svg",
         "boxStyle": {
-          "left": "55.5526%",
           "top": "50.8098%",
+          "left": "55.5526%",
           "width": "30.9673%",
           "height": "13.8168%"
         },
@@ -1837,10 +1793,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade3-f01d372be5.svg",
+        "src": "/assets/map/panoramic_window-facade-381e3c329c.svg",
         "boxStyle": {
-          "left": "17.0185%",
           "top": "45.7036%",
+          "left": "17.0185%",
           "width": "31.0211%",
           "height": "30.6613%"
         },
@@ -1853,11 +1809,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion2-123d9043f8.svg",
+        "src": "/assets/map/window_mullion-e05e528520.svg",
         "boxStyle": {
-          "left": "32.4618%",
           "top": "52.6600%",
-          "width": "0.0000%",
+          "left": "32.4618%",
+          "width": "0",
           "height": "16.8205%"
         },
         "innerStyle": {
@@ -1869,10 +1825,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_warm_reflection",
-        "src": "/assets/map/window-warm-reflection3-42528af504.svg",
+        "src": "/assets/map/window_warm_reflection-c1e396c3fb.svg",
         "boxStyle": {
-          "left": "18.2976%",
           "top": "57.7542%",
+          "left": "18.2976%",
           "width": "28.3283%",
           "height": "17.4452%"
         },
@@ -1885,10 +1841,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "side_panoramic_window",
-        "src": "/assets/map/side-panoramic-window3-60f979df58.svg",
+        "src": "/assets/map/side_panoramic_window-51d89bdfeb.svg",
         "boxStyle": {
-          "left": "59.0532%",
           "top": "50.2211%",
+          "left": "59.0532%",
           "width": "22.2156%",
           "height": "24.3296%"
         },
@@ -1901,10 +1857,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-left",
-        "src": "/assets/map/flat-roof-left2-c9c70d2b12.svg",
+        "src": "/assets/map/flat_roof-left-2dac88f775.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "38.0623%",
+          "left": "0",
           "width": "49.8169%",
           "height": "26.0717%"
         },
@@ -1917,10 +1873,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-right",
-        "src": "/assets/map/flat-roof-right2-d8e3efadff.svg",
+        "src": "/assets/map/flat_roof-right-e6b5cf7003.svg",
         "boxStyle": {
-          "left": "49.8169%",
           "top": "40.3090%",
+          "left": "49.8169%",
           "width": "44.7813%",
           "height": "23.8250%"
         },
@@ -1933,10 +1889,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-top",
-        "src": "/assets/map/flat-roof-top2-96b3d06ce1.svg",
+        "src": "/assets/map/flat_roof-top-58bd609c31.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "18.0820%",
+          "left": "0",
           "width": "94.5982%",
           "height": "42.2073%"
         },
@@ -1947,14 +1903,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.64%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-cabin_30_1",
-      "boxLeftPct": "26.6588%",
-      "boxTopPct": "-1.2015%",
-      "canvasCenterLeftPct": 75.91,
-      "canvasCenterTopPct": 35.44
-    }
+    ]
   },
   {
     "id": "object-cabin_50_3",
@@ -1967,10 +1916,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow-f70bc81eba.svg",
+        "src": "/assets/map/shadow-fc1c07851a.svg",
         "boxStyle": {
-          "left": "3.2283%",
           "top": "50.2718%",
+          "left": "3.2283%",
           "width": "96.8492%",
           "height": "49.7194%"
         },
@@ -1983,10 +1932,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left-a66efe00f3.svg",
+        "src": "/assets/map/terrace-left-bac18b8c69.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "63.5303%",
+          "left": "0",
           "width": "45.1963%",
           "height": "27.6219%"
         },
@@ -1999,10 +1948,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right-be8b952f19.svg",
+        "src": "/assets/map/terrace-right-c8921b9f5c.svg",
         "boxStyle": {
-          "left": "45.1963%",
           "top": "63.5303%",
+          "left": "45.1963%",
           "width": "45.1963%",
           "height": "27.6219%"
         },
@@ -2015,10 +1964,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top-d1968a87e0.svg",
+        "src": "/assets/map/terrace-top-f7b775fd3b.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "40.3279%",
+          "left": "0",
           "width": "90.3926%",
           "height": "46.4047%"
         },
@@ -2031,10 +1980,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_canopy_shadow",
-        "src": "/assets/map/terrace-canopy-shadow-29fd3f1691.svg",
+        "src": "/assets/map/terrace_canopy_shadow-1f001c89bc.svg",
         "boxStyle": {
-          "left": "4.3044%",
           "top": "58.3374%",
+          "left": "4.3044%",
           "width": "50.5768%",
           "height": "25.9646%"
         },
@@ -2047,10 +1996,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left-20a8ee5bbb.svg",
+        "src": "/assets/map/body_floor_1-left-982a7e0203.svg",
         "boxStyle": {
-          "left": "10.7610%",
           "top": "35.9084%",
+          "left": "10.7610%",
           "width": "45.1963%",
           "height": "45.2999%"
         },
@@ -2063,10 +2012,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right-7fc63258eb.svg",
+        "src": "/assets/map/body_floor_1-right-0707a29609.svg",
         "boxStyle": {
-          "left": "55.9573%",
           "top": "41.4328%",
+          "left": "55.9573%",
           "width": "34.4353%",
           "height": "39.7755%"
         },
@@ -2079,10 +2028,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam-a913e0a771.svg",
+        "src": "/assets/map/timber_seam-4a2a9f9dfb.svg",
         "boxStyle": {
-          "left": "57.0334%",
           "top": "55.6857%",
+          "left": "57.0334%",
           "width": "32.2831%",
           "height": "16.5731%"
         },
@@ -2095,10 +2044,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam-a913e0a771.svg",
+        "src": "/assets/map/timber_seam-4a2a9f9dfb.svg",
         "boxStyle": {
-          "left": "57.0334%",
           "top": "48.1725%",
+          "left": "57.0334%",
           "width": "32.2831%",
           "height": "16.5731%"
         },
@@ -2111,10 +2060,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade-527fecf83c.svg",
+        "src": "/assets/map/panoramic_window-facade-80d3ef083a.svg",
         "boxStyle": {
-          "left": "16.9809%",
           "top": "41.9742%",
+          "left": "16.9809%",
           "width": "32.5413%",
           "height": "34.3837%"
         },
@@ -2127,11 +2076,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion-5d917294ec.svg",
+        "src": "/assets/map/window_mullion-fce5d54a7c.svg",
         "boxStyle": {
-          "left": "33.1977%",
           "top": "50.3602%",
-          "width": "0.0000%",
+          "left": "33.1977%",
+          "width": "0",
           "height": "17.6780%"
         },
         "innerStyle": {
@@ -2143,10 +2092,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_warm_reflection",
-        "src": "/assets/map/window-warm-reflection-1fc79307c1.svg",
+        "src": "/assets/map/window_warm_reflection-baaa8288f9.svg",
         "boxStyle": {
-          "left": "18.0032%",
           "top": "55.2658%",
+          "left": "18.0032%",
           "width": "30.3891%",
           "height": "20.0203%"
         },
@@ -2159,10 +2108,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "side_panoramic_window",
-        "src": "/assets/map/side-panoramic-window-87781eae60.svg",
+        "src": "/assets/map/side_panoramic_window-ef849f512d.svg",
         "boxStyle": {
-          "left": "60.8858%",
           "top": "47.7858%",
+          "left": "60.8858%",
           "width": "22.7273%",
           "height": "27.1357%"
         },
@@ -2175,10 +2124,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-left",
-        "src": "/assets/map/flat-roof-left-7fa56d4fe2.svg",
+        "src": "/assets/map/flat_roof-left-1cc03a23a5.svg",
         "boxStyle": {
-          "left": "0.3228%",
           "top": "34.9693%",
+          "left": "0.3228%",
           "width": "50.5768%",
           "height": "29.5002%"
         },
@@ -2191,10 +2140,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-right",
-        "src": "/assets/map/flat-roof-right-aabd2c63eb.svg",
+        "src": "/assets/map/flat_roof-right-de3c28b357.svg",
         "boxStyle": {
-          "left": "50.8996%",
           "top": "37.8972%",
+          "left": "50.8996%",
           "width": "44.8735%",
           "height": "26.5722%"
         },
@@ -2207,10 +2156,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-top",
-        "src": "/assets/map/flat-roof-top-c25b66071b.svg",
+        "src": "/assets/map/flat_roof-top-b661a9869d.svg",
         "boxStyle": {
-          "left": "0.3228%",
           "top": "11.9326%",
+          "left": "0.3228%",
           "width": "95.4502%",
           "height": "49.0012%"
         },
@@ -2221,14 +2170,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.51%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-cabin_50_3",
-      "boxLeftPct": "32.2831%",
-      "boxTopPct": "-1.1049%",
-      "canvasCenterLeftPct": 25.23,
-      "canvasCenterTopPct": 36.91
-    }
+    ]
   },
   {
     "id": "object-staff",
@@ -2241,10 +2183,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow4-2eb258a44f.svg",
+        "src": "/assets/map/shadow-aa2d4ce1a0.svg",
         "boxStyle": {
-          "left": "4.0536%",
           "top": "56.0608%",
+          "left": "4.0536%",
           "width": "95.9356%",
           "height": "43.9814%"
         },
@@ -2257,10 +2199,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left4-1c0da2436c.svg",
+        "src": "/assets/map/terrace-left-a8e530caeb.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "64.1137%",
+          "left": "0",
           "width": "45.9410%",
           "height": "26.0171%"
         },
@@ -2273,10 +2215,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right4-643c59b80c.svg",
+        "src": "/assets/map/terrace-right-a0f9562238.svg",
         "boxStyle": {
-          "left": "45.9410%",
           "top": "65.9721%",
+          "left": "45.9410%",
           "width": "41.8874%",
           "height": "24.1588%"
         },
@@ -2289,10 +2231,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top4-ea357278d0.svg",
+        "src": "/assets/map/terrace-top-c243a92dc7.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "44.9106%",
+          "left": "0",
           "width": "87.8283%",
           "height": "40.2646%"
         },
@@ -2305,12 +2247,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left4-417793d515.svg",
+        "src": "/assets/map/body_floor_1-left-d99b8cb35c.svg",
         "boxStyle": {
-          "left": "8.1072%",
           "top": "39.3354%",
-          "width": "45.9410%",
-          "height": "42.1230%"
+          "left": "8.1072%"
         },
         "innerStyle": {
           "top": "0",
@@ -2321,10 +2261,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right4-ad9c74045c.svg",
+        "src": "/assets/map/body_floor_1-right-8c01c51a46.svg",
         "boxStyle": {
-          "left": "54.0482%",
           "top": "44.9106%",
+          "left": "54.0482%",
           "width": "33.7801%",
           "height": "36.5479%"
         },
@@ -2337,10 +2277,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade4-fbc7a8183f.svg",
+        "src": "/assets/map/panoramic_window-facade-318e64523e.svg",
         "boxStyle": {
-          "left": "14.4038%",
           "top": "45.4433%",
+          "left": "14.4038%",
           "width": "33.0775%",
           "height": "31.2701%"
         },
@@ -2353,11 +2293,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion3-ed8a2c77f0.svg",
+        "src": "/assets/map/window_mullion-6ceb203c2a.svg",
         "boxStyle": {
-          "left": "30.8750%",
           "top": "53.0626%",
-          "width": "0.0000%",
+          "left": "30.8750%",
+          "width": "0",
           "height": "16.1059%"
         },
         "innerStyle": {
@@ -2369,10 +2309,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-left",
-        "src": "/assets/map/flat-roof-left3-e7c580fd55.svg",
+        "src": "/assets/map/flat_roof-left-ffbd2d1a29.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "35.9904%",
+          "left": "0",
           "width": "52.6970%",
           "height": "28.1233%"
         },
@@ -2385,10 +2325,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-right",
-        "src": "/assets/map/flat-roof-right3-ca41d91e9d.svg",
+        "src": "/assets/map/flat_roof-right-8e4217302f.svg",
         "boxStyle": {
-          "left": "52.6970%",
           "top": "40.9460%",
+          "left": "52.6970%",
           "width": "41.8874%",
           "height": "23.1676%"
         },
@@ -2401,10 +2341,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-top",
-        "src": "/assets/map/flat-roof-top3-7d28fd308e.svg",
+        "src": "/assets/map/flat_roof-top-5c1d14f005.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "16.7873%",
+          "left": "0",
           "width": "94.5844%",
           "height": "43.3619%"
         },
@@ -2415,14 +2355,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.64%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-staff",
-      "boxLeftPct": "24.9973%",
-      "boxTopPct": "-1.8584%",
-      "canvasCenterLeftPct": 8.86,
-      "canvasCenterTopPct": 44.49
-    }
+    ]
   },
   {
     "id": "object-banya",
@@ -2435,10 +2368,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow5-2161851d00.svg",
+        "src": "/assets/map/shadow-cca3030614.svg",
         "boxStyle": {
-          "left": "3.4505%",
           "top": "53.7013%",
+          "left": "3.4505%",
           "width": "96.6139%",
           "height": "46.2657%"
         },
@@ -2451,10 +2384,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left5-795ce7eccd.svg",
+        "src": "/assets/map/terrace-left-506437440e.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "65.8185%",
+          "left": "0",
           "width": "43.7063%",
           "height": "25.3360%"
         },
@@ -2467,10 +2400,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right5-5b7a56d5f2.svg",
+        "src": "/assets/map/terrace-right-92ff6f61f7.svg",
         "boxStyle": {
-          "left": "43.7063%",
           "top": "64.7169%",
+          "left": "43.7063%",
           "width": "46.0066%",
           "height": "26.4375%"
         },
@@ -2483,10 +2416,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top5-cde3f3e94e.svg",
+        "src": "/assets/map/terrace-top-2d189a4ca1.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "43.7872%",
+          "left": "0",
           "width": "89.7129%",
           "height": "42.9610%"
         },
@@ -2499,10 +2432,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_canopy_shadow",
-        "src": "/assets/map/terrace-canopy-shadow4-4403e81ac1.svg",
+        "src": "/assets/map/terrace_canopy_shadow-2ac5713780.svg",
         "boxStyle": {
-          "left": "3.4505%",
           "top": "61.1919%",
+          "left": "3.4505%",
           "width": "49.4571%",
           "height": "23.6836%"
         },
@@ -2515,10 +2448,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left5-8a1df9f973.svg",
+        "src": "/assets/map/body_floor_1-left-698915320b.svg",
         "boxStyle": {
-          "left": "10.3515%",
           "top": "38.8301%",
+          "left": "10.3515%",
           "width": "43.7063%",
           "height": "42.9610%"
         },
@@ -2531,10 +2464,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right5-69792afa85.svg",
+        "src": "/assets/map/body_floor_1-right-45a61021d2.svg",
         "boxStyle": {
-          "left": "54.0578%",
           "top": "42.6856%",
+          "left": "54.0578%",
           "width": "35.6551%",
           "height": "39.1055%"
         },
@@ -2547,10 +2480,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam4-3923ab06b3.svg",
+        "src": "/assets/map/timber_seam-2432397b42.svg",
         "boxStyle": {
-          "left": "55.2079%",
           "top": "56.8958%",
+          "left": "55.2079%",
           "width": "33.3548%",
           "height": "15.9727%"
         },
@@ -2563,10 +2496,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam4-3923ab06b3.svg",
+        "src": "/assets/map/timber_seam-2432397b42.svg",
         "boxStyle": {
-          "left": "55.2079%",
           "top": "49.4052%",
+          "left": "55.2079%",
           "width": "33.3548%",
           "height": "15.9727%"
         },
@@ -2579,10 +2512,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade5-0243037c54.svg",
+        "src": "/assets/map/panoramic_window-facade-7e617e2be8.svg",
         "boxStyle": {
-          "left": "16.3554%",
           "top": "44.5693%",
+          "left": "16.3554%",
           "width": "31.4685%",
           "height": "32.6944%"
         },
@@ -2595,11 +2528,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion-5d917294ec.svg",
+        "src": "/assets/map/window_mullion-fce5d54a7c.svg",
         "boxStyle": {
-          "left": "32.0321%",
           "top": "52.1370%",
-          "width": "0.0000%",
+          "left": "32.0321%",
+          "width": "0",
           "height": "17.6250%"
         },
         "innerStyle": {
@@ -2611,10 +2544,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_warm_reflection",
-        "src": "/assets/map/window-warm-reflection4-0716d1fec7.svg",
+        "src": "/assets/map/window_warm_reflection-b824512b80.svg",
         "boxStyle": {
-          "left": "17.4480%",
           "top": "57.8101%",
+          "left": "17.4480%",
           "width": "29.1682%",
           "height": "18.3741%"
         },
@@ -2627,10 +2560,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "side_panoramic_window",
-        "src": "/assets/map/side-panoramic-window4-2f95565503.svg",
+        "src": "/assets/map/side_panoramic_window-94156625f1.svg",
         "boxStyle": {
-          "left": "59.1645%",
           "top": "48.9095%",
+          "left": "59.1645%",
           "width": "23.5324%",
           "height": "26.6909%"
         },
@@ -2643,10 +2576,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-left",
-        "src": "/assets/map/flat-roof-left4-2cb9de784e.svg",
+        "src": "/assets/map/flat_roof-left-1774b01b32.svg",
         "boxStyle": {
-          "left": "0.0230%",
           "top": "37.4972%",
+          "left": "0.0230%",
           "width": "49.4571%",
           "height": "27.2086%"
         },
@@ -2659,10 +2592,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-right",
-        "src": "/assets/map/flat-roof-right4-2052c02ee5.svg",
+        "src": "/assets/map/flat_roof-right-c4488e855f.svg",
         "boxStyle": {
-          "left": "49.4801%",
           "top": "39.1606%",
+          "left": "49.4801%",
           "width": "45.9836%",
           "height": "25.5453%"
         },
@@ -2675,10 +2608,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-top",
-        "src": "/assets/map/flat-roof-top4-49a8f1122f.svg",
+        "src": "/assets/map/flat_roof-top-d6ddfe2e68.svg",
         "boxStyle": {
-          "left": "0.0230%",
           "top": "15.4770%",
+          "left": "0.0230%",
           "width": "95.4407%",
           "height": "45.7039%"
         },
@@ -2691,10 +2624,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "banya_chimney-left",
-        "src": "/assets/map/banya-chimney-left-517a8b1649.svg",
+        "src": "/assets/map/banya_chimney-left-86ba8fe8c7.svg",
         "boxStyle": {
-          "left": "40.2558%",
           "top": "17.6801%",
+          "left": "40.2558%",
           "width": "5.7508%",
           "height": "12.6680%"
         },
@@ -2707,10 +2640,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "banya_chimney-right",
-        "src": "/assets/map/banya-chimney-right-59cf67c28d.svg",
+        "src": "/assets/map/banya_chimney-right-1f29a63ce4.svg",
         "boxStyle": {
-          "left": "46.0066%",
           "top": "17.6801%",
+          "left": "46.0066%",
           "width": "5.7508%",
           "height": "12.6680%"
         },
@@ -2723,10 +2656,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "banya_chimney-top",
-        "src": "/assets/map/banya-chimney-top-27f878f78c.svg",
+        "src": "/assets/map/banya_chimney-top-3fd690d240.svg",
         "boxStyle": {
-          "left": "40.2558%",
           "top": "14.9262%",
+          "left": "40.2558%",
           "width": "11.5017%",
           "height": "5.5078%"
         },
@@ -2737,14 +2670,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-4.5%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-banya",
-      "boxLeftPct": "30.4794%",
-      "boxTopPct": "0.0000%",
-      "canvasCenterLeftPct": 56.59,
-      "canvasCenterTopPct": 45.88
-    }
+    ]
   },
   {
     "id": "object-pool",
@@ -2757,10 +2683,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "terrace_shadow",
-        "src": "/assets/map/terrace-shadow-cdd4e6b3dc.svg",
+        "src": "/assets/map/terrace_shadow-708926e874.svg",
         "boxStyle": {
-          "left": "3.2260%",
           "top": "26.8267%",
+          "left": "3.2260%",
           "width": "96.7804%",
           "height": "73.1636%"
         },
@@ -2773,10 +2699,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_decking-left",
-        "src": "/assets/map/terrace-decking-left-fa1cee8751.svg",
+        "src": "/assets/map/terrace_decking-left-dafd48f757.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "45.1175%",
+          "left": "0",
           "width": "58.0683%",
           "height": "48.7757%"
         },
@@ -2789,10 +2715,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_decking-right",
-        "src": "/assets/map/terrace-decking-right-cf18b85159.svg",
+        "src": "/assets/map/terrace-right-f50e276767.svg",
         "boxStyle": {
-          "left": "58.0683%",
           "top": "59.7503%",
+          "left": "58.0683%",
           "width": "38.7122%",
           "height": "34.1430%"
         },
@@ -2805,10 +2731,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_decking-top",
-        "src": "/assets/map/terrace-decking-top-d9a06bf1a7.svg",
+        "src": "/assets/map/terrace_decking-top-7fd7e08211.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "15.8521%",
+          "left": "0",
           "width": "96.7804%",
           "height": "73.1636%"
         },
@@ -2821,10 +2747,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "pool_rim",
-        "src": "/assets/map/pool-rim-bac220b385.svg",
+        "src": "/assets/map/pool_rim-069f8ba299.svg",
         "boxStyle": {
-          "left": "16.9366%",
           "top": "31.8262%",
+          "left": "16.9366%",
           "width": "61.2943%",
           "height": "46.3369%"
         },
@@ -2837,10 +2763,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "pool_basin-water",
-        "src": "/assets/map/pool-basin-water-83be8194aa.svg",
+        "src": "/assets/map/pool_basin-water-ea0dad2c99.svg",
         "boxStyle": {
-          "left": "20.9691%",
           "top": "34.8746%",
+          "left": "20.9691%",
           "width": "53.2292%",
           "height": "40.2400%"
         },
@@ -2853,10 +2779,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "water-highlight",
-        "src": "/assets/map/water-highlight-b9d0155868.svg",
+        "src": "/assets/map/water-highlight-904480e0ff.svg",
         "boxStyle": {
-          "left": "32.2601%",
           "top": "36.5818%",
+          "left": "32.2601%",
           "width": "39.5187%",
           "height": "29.8751%"
         },
@@ -2869,10 +2795,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "lounger-left",
-        "src": "/assets/map/lounger-left-13a14f5ea7.svg",
+        "src": "/assets/map/lounger-left-ddcd46211c.svg",
         "boxStyle": {
-          "left": "47.5837%",
           "top": "33.2894%",
+          "left": "47.5837%",
           "width": "5.6455%",
           "height": "6.4628%"
         },
@@ -2885,10 +2811,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "lounger-right",
-        "src": "/assets/map/lounger-right-b5e78460d6.svg",
+        "src": "/assets/map/lounger-right-8ddf5d20ba.svg",
         "boxStyle": {
-          "left": "53.2292%",
           "top": "32.6797%",
+          "left": "53.2292%",
           "width": "6.4520%",
           "height": "7.0725%"
         },
@@ -2901,10 +2827,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "lounger-top",
-        "src": "/assets/map/lounger-top-a848f05d29.svg",
+        "src": "/assets/map/lounger-top-4c2d241cff.svg",
         "boxStyle": {
-          "left": "47.5837%",
           "top": "28.4119%",
+          "left": "47.5837%",
           "width": "12.0976%",
           "height": "9.1454%"
         },
@@ -2917,10 +2843,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "lounger-left",
-        "src": "/assets/map/lounger-left-13a14f5ea7.svg",
+        "src": "/assets/map/lounger-left-ddcd46211c.svg",
         "boxStyle": {
-          "left": "57.2618%",
           "top": "40.6058%",
+          "left": "57.2618%",
           "width": "5.6455%",
           "height": "6.4628%"
         },
@@ -2933,10 +2859,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "lounger-right",
-        "src": "/assets/map/lounger-right-b5e78460d6.svg",
+        "src": "/assets/map/lounger-right-8ddf5d20ba.svg",
         "boxStyle": {
-          "left": "62.9073%",
           "top": "39.9961%",
+          "left": "62.9073%",
           "width": "6.4520%",
           "height": "7.0725%"
         },
@@ -2949,10 +2875,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "lounger-top",
-        "src": "/assets/map/lounger-top-a848f05d29.svg",
+        "src": "/assets/map/lounger-top-4c2d241cff.svg",
         "boxStyle": {
-          "left": "57.2618%",
           "top": "35.7282%",
+          "left": "57.2618%",
           "width": "12.0976%",
           "height": "9.1454%"
         },
@@ -2963,14 +2889,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "0"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-pool",
-      "boxLeftPct": "34.6797%",
-      "boxTopPct": "0.0000%",
-      "canvasCenterLeftPct": 45.68,
-      "canvasCenterTopPct": 50.59
-    }
+    ]
   },
   {
     "id": "object-cabin_30_2",
@@ -2983,10 +2902,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow3-e6e0b855e4.svg",
+        "src": "/assets/map/shadow-eff57f4cd6.svg",
         "boxStyle": {
-          "left": "4.3893%",
           "top": "57.3698%",
+          "left": "4.3893%",
           "width": "95.5946%",
           "height": "42.6519%"
         },
@@ -2999,10 +2918,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left3-70ddbc4e21.svg",
+        "src": "/assets/map/terrace-left-d5857ecfd0.svg",
         "boxStyle": {
-          "left": "0.3501%",
           "top": "66.3807%",
+          "left": "0.3501%",
           "width": "43.0849%",
           "height": "24.0292%"
         },
@@ -3015,10 +2934,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right3-5faf242b8a.svg",
+        "src": "/assets/map/terrace-right-a549176e95.svg",
         "boxStyle": {
-          "left": "43.4349%",
           "top": "65.7800%",
+          "left": "43.4349%",
           "width": "44.4313%",
           "height": "24.6300%"
         },
@@ -3031,10 +2950,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top3-628c2ecfed.svg",
+        "src": "/assets/map/terrace-top-851456e9c1.svg",
         "boxStyle": {
-          "left": "0.3501%",
           "top": "46.5566%",
+          "left": "0.3501%",
           "width": "87.5162%",
           "height": "39.0475%"
         },
@@ -3047,10 +2966,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_canopy_shadow",
-        "src": "/assets/map/terrace-canopy-shadow3-18fc60ed32.svg",
+        "src": "/assets/map/terrace_canopy_shadow-a99a5a5d81.svg",
         "boxStyle": {
-          "left": "3.0429%",
           "top": "61.9353%",
+          "left": "3.0429%",
           "width": "49.8169%",
           "height": "22.2270%"
         },
@@ -3063,10 +2982,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left3-5f61d02c05.svg",
+        "src": "/assets/map/body_floor_1-left-7df27526d8.svg",
         "boxStyle": {
-          "left": "11.1213%",
           "top": "39.9486%",
+          "left": "11.1213%",
           "width": "43.0849%",
           "height": "40.8497%"
         },
@@ -3079,10 +2998,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right3-fb45d705f2.svg",
+        "src": "/assets/map/body_floor_1-right-84a0692e6c.svg",
         "boxStyle": {
-          "left": "54.2062%",
           "top": "44.1537%",
+          "left": "54.2062%",
           "width": "33.6601%",
           "height": "36.6446%"
         },
@@ -3095,10 +3014,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam3-5f8afe5954.svg",
+        "src": "/assets/map/timber_seam-d3f8964a7e.svg",
         "boxStyle": {
-          "left": "55.5526%",
           "top": "58.1627%",
+          "left": "55.5526%",
           "width": "30.9673%",
           "height": "13.8168%"
         },
@@ -3111,10 +3030,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam3-5f8afe5954.svg",
+        "src": "/assets/map/timber_seam-d3f8964a7e.svg",
         "boxStyle": {
-          "left": "55.5526%",
           "top": "50.8098%",
+          "left": "55.5526%",
           "width": "30.9673%",
           "height": "13.8168%"
         },
@@ -3127,10 +3046,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade3-f01d372be5.svg",
+        "src": "/assets/map/panoramic_window-facade-381e3c329c.svg",
         "boxStyle": {
-          "left": "17.0185%",
           "top": "45.7036%",
+          "left": "17.0185%",
           "width": "31.0211%",
           "height": "30.6613%"
         },
@@ -3143,11 +3062,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion2-123d9043f8.svg",
+        "src": "/assets/map/window_mullion-e05e528520.svg",
         "boxStyle": {
-          "left": "32.4618%",
           "top": "52.6600%",
-          "width": "0.0000%",
+          "left": "32.4618%",
+          "width": "0",
           "height": "16.8205%"
         },
         "innerStyle": {
@@ -3159,10 +3078,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_warm_reflection",
-        "src": "/assets/map/window-warm-reflection3-42528af504.svg",
+        "src": "/assets/map/window_warm_reflection-c1e396c3fb.svg",
         "boxStyle": {
-          "left": "18.2976%",
           "top": "57.7542%",
+          "left": "18.2976%",
           "width": "28.3283%",
           "height": "17.4452%"
         },
@@ -3175,10 +3094,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "side_panoramic_window",
-        "src": "/assets/map/side-panoramic-window3-60f979df58.svg",
+        "src": "/assets/map/side_panoramic_window-51d89bdfeb.svg",
         "boxStyle": {
-          "left": "59.0532%",
           "top": "50.2211%",
+          "left": "59.0532%",
           "width": "22.2156%",
           "height": "24.3296%"
         },
@@ -3191,10 +3110,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-left",
-        "src": "/assets/map/flat-roof-left2-c9c70d2b12.svg",
+        "src": "/assets/map/flat_roof-left-2dac88f775.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "38.0623%",
+          "left": "0",
           "width": "49.8169%",
           "height": "26.0717%"
         },
@@ -3207,10 +3126,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-right",
-        "src": "/assets/map/flat-roof-right2-d8e3efadff.svg",
+        "src": "/assets/map/flat_roof-right-e6b5cf7003.svg",
         "boxStyle": {
-          "left": "49.8169%",
           "top": "40.3090%",
+          "left": "49.8169%",
           "width": "44.7813%",
           "height": "23.8250%"
         },
@@ -3223,10 +3142,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-top",
-        "src": "/assets/map/flat-roof-top2-96b3d06ce1.svg",
+        "src": "/assets/map/flat_roof-top-58bd609c31.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "18.0820%",
+          "left": "0",
           "width": "94.5982%",
           "height": "42.2073%"
         },
@@ -3237,14 +3156,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.64%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-cabin_30_2",
-      "boxLeftPct": "26.6588%",
-      "boxTopPct": "-1.2015%",
-      "canvasCenterLeftPct": 67.5,
-      "canvasCenterTopPct": 51.03
-    }
+    ]
   },
   {
     "id": "object-parking_main",
@@ -3257,10 +3169,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "parking_surface",
-        "src": "/assets/map/parking-surface1-0b039a14bc.svg",
+        "src": "/assets/map/parking_surface-60bc950b28.svg",
         "boxStyle": {
-          "left": "0.0000%",
-          "top": "0.0000%",
+          "top": "0",
+          "left": "0",
           "width": "100.0138%",
           "height": "99.9931%"
         },
@@ -3273,10 +3185,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "marking_01",
-        "src": "/assets/map/marking2-1f4dcbeab0.svg",
+        "src": "/assets/map/marking_01-03d345f566.svg",
         "boxStyle": {
-          "left": "30.1766%",
           "top": "18.1022%",
+          "left": "30.1766%",
           "width": "22.4169%",
           "height": "22.4122%"
         },
@@ -3289,10 +3201,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "marking_02",
-        "src": "/assets/map/marking2-1f4dcbeab0.svg",
+        "src": "/assets/map/marking_01-03d345f566.svg",
         "boxStyle": {
-          "left": "44.8338%",
           "top": "32.7564%",
+          "left": "44.8338%",
           "width": "22.4169%",
           "height": "22.4122%"
         },
@@ -3305,10 +3217,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "marking_03",
-        "src": "/assets/map/marking2-1f4dcbeab0.svg",
+        "src": "/assets/map/marking_01-03d345f566.svg",
         "boxStyle": {
-          "left": "59.4910%",
           "top": "47.4105%",
+          "left": "59.4910%",
           "width": "22.4169%",
           "height": "22.4122%"
         },
@@ -3319,14 +3231,7 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.95%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-parking_main",
-      "boxLeftPct": "35.3497%",
-      "boxTopPct": "18.1022%",
-      "canvasCenterLeftPct": 82.5,
-      "canvasCenterTopPct": 60.8
-    }
+    ]
   },
   {
     "id": "object-cabin_30_3",
@@ -3339,10 +3244,10 @@ export const mapObjects: MapObjectLayer[] = [
     "sprites": [
       {
         "name": "shadow",
-        "src": "/assets/map/shadow3-e6e0b855e4.svg",
+        "src": "/assets/map/shadow-eff57f4cd6.svg",
         "boxStyle": {
-          "left": "4.3893%",
           "top": "57.3698%",
+          "left": "4.3893%",
           "width": "95.5946%",
           "height": "42.6519%"
         },
@@ -3355,10 +3260,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-left",
-        "src": "/assets/map/terrace-left3-70ddbc4e21.svg",
+        "src": "/assets/map/terrace-left-d5857ecfd0.svg",
         "boxStyle": {
-          "left": "0.3501%",
           "top": "66.3807%",
+          "left": "0.3501%",
           "width": "43.0849%",
           "height": "24.0292%"
         },
@@ -3371,10 +3276,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-right",
-        "src": "/assets/map/terrace-right3-5faf242b8a.svg",
+        "src": "/assets/map/terrace-right-a549176e95.svg",
         "boxStyle": {
-          "left": "43.4349%",
           "top": "65.7800%",
+          "left": "43.4349%",
           "width": "44.4313%",
           "height": "24.6300%"
         },
@@ -3387,10 +3292,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace-top",
-        "src": "/assets/map/terrace-top3-628c2ecfed.svg",
+        "src": "/assets/map/terrace-top-851456e9c1.svg",
         "boxStyle": {
-          "left": "0.3501%",
           "top": "46.5566%",
+          "left": "0.3501%",
           "width": "87.5162%",
           "height": "39.0475%"
         },
@@ -3403,10 +3308,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "terrace_canopy_shadow",
-        "src": "/assets/map/terrace-canopy-shadow3-18fc60ed32.svg",
+        "src": "/assets/map/terrace_canopy_shadow-a99a5a5d81.svg",
         "boxStyle": {
-          "left": "3.0429%",
           "top": "61.9353%",
+          "left": "3.0429%",
           "width": "49.8169%",
           "height": "22.2270%"
         },
@@ -3419,10 +3324,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-left",
-        "src": "/assets/map/body-floor1-left3-5f61d02c05.svg",
+        "src": "/assets/map/body_floor_1-left-7df27526d8.svg",
         "boxStyle": {
-          "left": "11.1213%",
           "top": "39.9486%",
+          "left": "11.1213%",
           "width": "43.0849%",
           "height": "40.8497%"
         },
@@ -3435,10 +3340,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "body_floor_1-right",
-        "src": "/assets/map/body-floor1-right3-fb45d705f2.svg",
+        "src": "/assets/map/body_floor_1-right-84a0692e6c.svg",
         "boxStyle": {
-          "left": "54.2062%",
           "top": "44.1537%",
+          "left": "54.2062%",
           "width": "33.6601%",
           "height": "36.6446%"
         },
@@ -3451,10 +3356,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam3-5f8afe5954.svg",
+        "src": "/assets/map/timber_seam-d3f8964a7e.svg",
         "boxStyle": {
-          "left": "55.5526%",
           "top": "58.1627%",
+          "left": "55.5526%",
           "width": "30.9673%",
           "height": "13.8168%"
         },
@@ -3467,10 +3372,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "timber_seam",
-        "src": "/assets/map/timber-seam3-5f8afe5954.svg",
+        "src": "/assets/map/timber_seam-d3f8964a7e.svg",
         "boxStyle": {
-          "left": "55.5526%",
           "top": "50.8098%",
+          "left": "55.5526%",
           "width": "30.9673%",
           "height": "13.8168%"
         },
@@ -3483,10 +3388,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "panoramic_window-facade",
-        "src": "/assets/map/panoramic-window-facade3-f01d372be5.svg",
+        "src": "/assets/map/panoramic_window-facade-381e3c329c.svg",
         "boxStyle": {
-          "left": "17.0185%",
           "top": "45.7036%",
+          "left": "17.0185%",
           "width": "31.0211%",
           "height": "30.6613%"
         },
@@ -3499,11 +3404,11 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_mullion",
-        "src": "/assets/map/window-mullion2-123d9043f8.svg",
+        "src": "/assets/map/window_mullion-e05e528520.svg",
         "boxStyle": {
-          "left": "32.4618%",
           "top": "52.6600%",
-          "width": "0.0000%",
+          "left": "32.4618%",
+          "width": "0",
           "height": "16.8205%"
         },
         "innerStyle": {
@@ -3515,10 +3420,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "window_warm_reflection",
-        "src": "/assets/map/window-warm-reflection3-42528af504.svg",
+        "src": "/assets/map/window_warm_reflection-c1e396c3fb.svg",
         "boxStyle": {
-          "left": "18.2976%",
           "top": "57.7542%",
+          "left": "18.2976%",
           "width": "28.3283%",
           "height": "17.4452%"
         },
@@ -3531,10 +3436,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "side_panoramic_window",
-        "src": "/assets/map/side-panoramic-window3-60f979df58.svg",
+        "src": "/assets/map/side_panoramic_window-51d89bdfeb.svg",
         "boxStyle": {
-          "left": "59.0532%",
           "top": "50.2211%",
+          "left": "59.0532%",
           "width": "22.2156%",
           "height": "24.3296%"
         },
@@ -3547,10 +3452,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-left",
-        "src": "/assets/map/flat-roof-left2-c9c70d2b12.svg",
+        "src": "/assets/map/flat_roof-left-2dac88f775.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "38.0623%",
+          "left": "0",
           "width": "49.8169%",
           "height": "26.0717%"
         },
@@ -3563,10 +3468,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-right",
-        "src": "/assets/map/flat-roof-right2-d8e3efadff.svg",
+        "src": "/assets/map/flat_roof-right-e6b5cf7003.svg",
         "boxStyle": {
-          "left": "49.8169%",
           "top": "40.3090%",
+          "left": "49.8169%",
           "width": "44.7813%",
           "height": "23.8250%"
         },
@@ -3579,10 +3484,10 @@ export const mapObjects: MapObjectLayer[] = [
       },
       {
         "name": "flat_roof-top",
-        "src": "/assets/map/flat-roof-top2-96b3d06ce1.svg",
+        "src": "/assets/map/flat_roof-top-58bd609c31.svg",
         "boxStyle": {
-          "left": "0.0000%",
           "top": "18.0820%",
+          "left": "0",
           "width": "94.5982%",
           "height": "42.2073%"
         },
@@ -3593,13 +3498,6 @@ export const mapObjects: MapObjectLayer[] = [
           "left": "-0.64%"
         }
       }
-    ],
-    "marker": {
-      "name": "marker-cabin_30_3",
-      "boxLeftPct": "26.6588%",
-      "boxTopPct": "-1.2015%",
-      "canvasCenterLeftPct": 71.82,
-      "canvasCenterTopPct": 69.56
-    }
+    ]
   }
 ];

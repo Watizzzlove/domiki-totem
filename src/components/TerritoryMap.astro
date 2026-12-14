@@ -1,12 +1,14 @@
 ---
 import Button from './Button.astro';
 import Heading from './Heading.astro';
+import Icon from './Icon.astro';
 import { defaultContent } from '../lib/content';
 import { phpBind } from '../lib/php-bridge';
 import { mapObjects, mapRoadsLayer, type MapInsetStyle } from '../data/map-layers';
 import { withBase } from '../lib/base';
 
-const { homePage, cabins, mapLegend } = defaultContent;
+const { territoryMap } = defaultContent;
+const { legendItems, pins } = territoryMap;
 
 function toCssStyle(obj: MapInsetStyle): string {
   return Object.entries(obj)
@@ -15,147 +17,58 @@ function toCssStyle(obj: MapInsetStyle): string {
     .join(';');
 }
 
-function getGroupMeta(mapId: string) {
-  const cabin = cabins.find((c) => c.mapIds.includes(mapId));
-  if (cabin) {
-    return {
-      groupKey: cabin.id,
-      groupIds: cabin.mapIds.join(','),
-      badgeLabel: cabin.badge,
-      iconSrc: '',
-      ariaLabel: `${cabin.title} на карте территории`,
-    };
-  }
-  if (mapId === 'object-pool') {
-    return {
-      groupKey: 'pool',
-      groupIds: 'object-pool',
-      badgeLabel: '',
-      iconSrc: withBase('/assets/icons/pool-included-light.svg'),
-      ariaLabel: 'Бассейн с подогревом на карте',
-    };
-  }
-  if (mapId === 'object-banya') {
-    return {
-      groupKey: 'banya',
-      groupIds: 'object-banya',
-      badgeLabel: '',
-      iconSrc: withBase('/assets/icons/banya-steam-light.svg'),
-      ariaLabel: 'Русская баня на дровах на карте',
-    };
-  }
-  if (mapId === 'object-parking_near_cabin_90' || mapId === 'object-parking_main') {
-    return {
-      groupKey: 'parking',
-      groupIds: 'object-parking_near_cabin_90,object-parking_main',
-      badgeLabel: '',
-      iconSrc: withBase('/assets/icons/parking-included-light.svg'),
-      ariaLabel: 'Бесплатная парковка на карте',
-    };
-  }
-  return {
-    groupKey: 'staff',
-    groupIds: 'object-staff',
-    badgeLabel: '',
-    iconSrc: withBase('/assets/icons/map-gear-light.svg'),
-    ariaLabel: 'Персонал и администрация 24/7 на карте',
-  };
+const entryPin = pins.find((p) => p.mapObjectId === 'marker-entry');
+const objectPins = pins.filter((p) => p.mapObjectId !== 'marker-entry');
+
+function findLegendForMapId(mapObjectId: string) {
+  return legendItems.find((item) => item.mapObjectIds.includes(mapObjectId));
 }
 
-const orderedLegendCabins = ['cabin-90', 'cabin-50', 'cabin-65', 'cabin-30']
-  .map((id) => cabins.find((c) => c.id === id))
-  .filter((c): c is NonNullable<typeof c> => Boolean(c));
-
-const infraLegendRows = [
-  {
-    key: 'pool',
-    mapIds: 'object-pool',
-    icon: withBase('/assets/icons/pool-included-light.svg'),
-    title: phpBind('mapLegend.poolTitle', mapLegend.poolTitle),
-    subtitle: phpBind('mapLegend.poolSubtitle', mapLegend.poolSubtitle),
-  },
-  {
-    key: 'banya',
-    mapIds: 'object-banya',
-    icon: withBase('/assets/icons/banya-steam-light.svg'),
-    title: phpBind('mapLegend.banyaTitle', mapLegend.banyaTitle),
-    subtitle: phpBind('mapLegend.banyaSubtitle', mapLegend.banyaSubtitle),
-  },
-  {
-    key: 'parking',
-    mapIds: 'object-parking_near_cabin_90,object-parking_main',
-    icon: withBase('/assets/icons/parking-included-light.svg'),
-    title: phpBind('mapLegend.parkingTitle', mapLegend.parkingTitle),
-    subtitle: phpBind('mapLegend.parkingSubtitle', mapLegend.parkingSubtitle),
-  },
-  {
-    key: 'staff',
-    mapIds: 'object-staff',
-    icon: withBase('/assets/icons/map-gear-light.svg'),
-    title: phpBind('mapLegend.staffTitle', mapLegend.staffTitle),
-    subtitle: phpBind('mapLegend.staffSubtitle', mapLegend.staffSubtitle),
-  },
-];
+function pinVars(pin: (typeof pins)[number]): string {
+  const { desktop, tablet, mobile } = pin.coords;
+  return `--cx-d:${desktop.cxPct}%;--cy-d:${desktop.cyPct}%;--cx-t:${tablet.cxPct}%;--cy-t:${tablet.cyPct}%;--cx-m:${mobile.cxPct}%;--cy-m:${mobile.cyPct}%;`;
+}
 ---
 
 <section id="territory-map" class="map-section">
-  <Heading
-    titleLine1={homePage.mapHeadingLine1}
-    titleLine2={homePage.mapHeadingLine2}
-    description={homePage.mapDescription}
-    titleLine1Bind="homePage.mapHeadingLine1"
-    titleLine2Bind="homePage.mapHeadingLine2"
-    descriptionBind="homePage.mapDescription"
-    layout="split"
-    theme="light"
-  />
+  <div class="heading-wrapper">
+    <Heading
+      titleLine1={territoryMap.headingLines[0]}
+      titleLine2={territoryMap.headingLines[1]}
+      description={territoryMap.description}
+      titleLine1Bind="territoryMap.headingLines.0"
+      titleLine2Bind="territoryMap.headingLines.1"
+      descriptionBind="territoryMap.description"
+      layout="split"
+      theme="light"
+    />
+  </div>
 
   <div class="map-section__body">
     <div class="map-section__legend-col">
       <div class="map-legend" role="list" aria-label="Объекты территории">
-        {orderedLegendCabins.map((cabin) => {
-          const origIdx = cabins.findIndex((c) => c.id === cabin.id);
-          return (
-            <button
-              type="button"
-              class="map-legend__item"
-              data-map-legend={cabin.id}
-              data-map-ids={cabin.mapIds.join(',')}
-              aria-pressed="false"
-            >
-              <span class="map-marker-badge">
-                <span>{cabin.badge}</span>
-              </span>
-              <span class="map-legend__content">
-                <span class="map-legend__title" set:html={phpBind(`cabins.${origIdx}.listTitle`, cabin.listTitle)} />
-                <span class="map-legend__subtitle" set:html={phpBind(`cabins.${origIdx}.listSubtitle`, cabin.listSubtitle)} />
-              </span>
-              <span class="map-legend__status" aria-hidden="true">
-                <span class="map-legend__arrow">→</span>
-                <span class="map-legend__selected">выбрано</span>
-              </span>
-            </button>
-          );
-        })}
-
-        {infraLegendRows.map((row) => (
+        {legendItems.map((item, idx) => (
           <button
             type="button"
             class="map-legend__item"
-            data-map-legend={row.key}
-            data-map-ids={row.mapIds}
+            data-map-legend={item.id}
+            data-map-ids={item.mapObjectIds.join(',')}
             aria-pressed="false"
           >
-            <span class="map-marker-badge map-marker-badge--icon">
-              <img src={row.icon} alt="" width="18" height="18" />
+            <span class:list={['map-marker-badge', { 'map-marker-badge--icon': Boolean(item.badgeIcon) }]}>
+              {item.badgeIcon ? (
+                <Icon name={item.badgeIcon} theme="light" size={20} class="map-marker-badge__img" />
+              ) : (
+                <span>{item.badgeLabel}</span>
+              )}
             </span>
             <span class="map-legend__content">
-              <span class="map-legend__title" set:html={row.title} />
-              <span class="map-legend__subtitle" set:html={row.subtitle} />
+              <span class="map-legend__title" set:html={phpBind(`territoryMap.legendItems.${idx}.title`, item.title)} />
+              <span class="map-legend__subtitle" set:html={phpBind(`territoryMap.legendItems.${idx}.subtitle`, item.subtitle)} />
             </span>
             <span class="map-legend__status" aria-hidden="true">
               <span class="map-legend__arrow">→</span>
-              <span class="map-legend__selected">выбрано</span>
+              <span class="map-legend__selected" set:html={phpBind('territoryMap.selectedBadgeLabel', territoryMap.selectedBadgeLabel)} />
             </span>
           </button>
         ))}
@@ -163,90 +76,103 @@ const infraLegendRows = [
 
       <Button
         variant="light"
-        label={homePage.mapCtaLabel}
-        bindPath="homePage.mapCtaLabel"
-        action="open-booking"
+        label={territoryMap.ctaLabel}
+        bindPath="territoryMap.ctaLabel"
+        bookingAction="booking-open"
         class="map-section__cta"
       />
     </div>
 
     <div class="map-canvas-wrap">
       <div class="map-canvas" data-map-canvas>
-        <!-- Roads layer -->
+        <!-- Updated 8-color roads layer -->
         <div class="map-roads" style={toCssStyle(mapRoadsLayer.boxStyle)} aria-hidden="true">
           {mapRoadsLayer.sprites.map((sp) => (
             <div class="map-sprite-box" style={toCssStyle(sp.boxStyle)}>
               <div class="map-sprite-inner" style={toCssStyle(sp.innerStyle)}>
-                <img src={withBase(sp.src)} alt="" loading="lazy" decoding="async" />
+                <img src={withBase(sp.src)} alt="" decoding="async" />
               </div>
             </div>
           ))}
         </div>
 
-        <!-- Entry Badge -->
-        <div class="map-entry-badge" aria-hidden="true">
-          <img src={withBase('/assets/icons/map-entry-light.svg')} alt="" width="20" height="20" />
-          <span>Въезд</span>
-        </div>
-
-        <!-- 13 Interactive Map Objects -->
+        <!-- 13 Interactive Building/Zone Visual Layers -->
         {mapObjects.map((obj) => {
-          const meta = getGroupMeta(obj.id);
+          const legend = findLegendForMapId(obj.id);
           return (
             <button
               type="button"
               class="map-object"
               style={toCssStyle(obj.boxStyle)}
               data-map-object={obj.id}
-              data-map-group={meta.groupKey}
-              data-map-group-ids={meta.groupIds}
-              aria-label={meta.ariaLabel}
+              data-map-group={legend?.id || ''}
+              data-map-group-ids={legend?.mapObjectIds.join(',') || obj.id}
+              aria-label={legend ? `${legend.title} на карте территории` : obj.id}
               aria-pressed="false"
             >
               <span class="map-object__sprites" aria-hidden="true">
                 {obj.sprites.map((sp) => (
                   <span class="map-sprite-box" style={toCssStyle(sp.boxStyle)}>
                     <span class="map-sprite-inner" style={toCssStyle(sp.innerStyle)}>
-                      <img src={withBase(sp.src)} alt="" loading="lazy" decoding="async" />
+                      <img src={withBase(sp.src)} alt="" decoding="async" />
                     </span>
                   </span>
                 ))}
-              </span>
-
-              <span
-                class:list={[
-                  'map-canvas__marker',
-                  meta.iconSrc ? 'map-marker-badge map-marker-badge--icon' : 'map-marker-badge',
-                ]}
-                style={`left:${obj.marker.boxLeftPct};top:${obj.marker.boxTopPct}`}
-                aria-hidden="true"
-              >
-                {meta.iconSrc ? (
-                  <img src={meta.iconSrc} alt="" width="18" height="18" />
-                ) : (
-                  <span>{meta.badgeLabel}</span>
-                )}
               </span>
             </button>
           );
         })}
 
-        <!-- Interactive Map Popup Card (Figma node 263:3886 / 263:3910 / 263:3934) -->
+        <!-- 13 Interactive Object Pins (Exact % coordinates from Block 5.2) -->
+        {objectPins.map((pin) => {
+          const legend = findLegendForMapId(pin.mapObjectId);
+          return (
+            <button
+              type="button"
+              class:list={['map-pin', { 'map-pin--icon': Boolean(pin.icon) }]}
+              style={pinVars(pin)}
+              data-map-pin={pin.mapObjectId}
+              data-map-group={legend?.id || ''}
+              data-map-group-ids={legend?.mapObjectIds.join(',') || pin.mapObjectId}
+              aria-label={legend ? `Выбрать: ${legend.title}` : pin.mapObjectId}
+              aria-pressed="false"
+            >
+              {pin.icon ? (
+                <>
+                  <Icon name={pin.icon} theme="light" size={20} class="map-pin__icon map-pin__icon--light" />
+                  <Icon name={pin.icon} theme="dark" size={20} class="map-pin__icon map-pin__icon--dark" />
+                </>
+              ) : (
+                <span class="map-pin__label">{pin.label}</span>
+              )}
+            </button>
+          );
+        })}
+
+        <!-- 14th Pin: Entry Badge («Въезд») -->
+        {entryPin && (
+          <div class="map-entry-badge" style={pinVars(entryPin)} aria-hidden="true">
+            <Icon name="map_entry" theme="light" size={20} class="map-entry-badge__icon" />
+            <span set:html={phpBind('territoryMap.entryBadgeLabel', territoryMap.entryBadgeLabel)} />
+          </div>
+        )}
+
+        <!-- Interactive Map Popup Card -->
         <div class="map-popup" data-map-popup hidden role="dialog" aria-label="Карточка объекта на карте">
           <div class="map-popup__top">
             <div class="map-popup__header">
               <p class="map-popup__title" data-map-popup-title></p>
               <button type="button" class="map-popup__close" data-map-popup-close aria-label="Закрыть подсказку">
-                <img src={withBase('/assets/icons/close-dark.svg')} alt="" width="16" height="16" />
+                <Icon name="close" theme="dark" size={16} />
               </button>
             </div>
             <p class="map-popup__summary" data-map-popup-summary></p>
           </div>
-          <p class="map-popup__price" data-map-popup-price></p>
-          <button type="button" class="map-popup__action" data-map-popup-action>
-            <span>ПОДРОБНЕЕ</span>
+          <p class="map-popup__price" data-map-popup-price hidden></p>
+          <a href={withBase('/')} class="map-popup__action" data-map-popup-action hidden>
+            <span data-map-popup-action-label>ПОДРОБНЕЕ</span>
             <span class="map-popup__arrow" aria-hidden="true">→</span>
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -257,11 +183,17 @@ const infraLegendRows = [
   .map-section {
     background-color: var(--totem-spruce);
     padding-block: 4.8rem;
+    padding-inline: 0;
     display: flex;
     flex-direction: column;
     gap: 2.4rem;
     width: 100%;
     overflow-x: clip;
+  }
+
+  .heading-wrapper {
+    width: 100%;
+    padding-inline: var(--container-px);
   }
 
   .map-section__body {
@@ -275,7 +207,7 @@ const infraLegendRows = [
     display: flex;
     flex-direction: column;
     gap: 2.4rem;
-    padding-inline: 1.6rem;
+    padding-inline: var(--container-px);
     width: 100%;
   }
 
@@ -290,6 +222,7 @@ const infraLegendRows = [
     display: flex;
     align-items: center;
     gap: 1.2rem;
+    min-height: 4.1rem;
     padding: 0.4rem 1.2rem;
     border-radius: var(--radius-panel);
     background-color: var(--totem-blur-coniferous);
@@ -299,7 +232,7 @@ const infraLegendRows = [
   }
 
   .map-legend__item.is-hovered {
-    background-color: rgba(114, 132, 121, 0.42);
+    background-color: var(--totem-coniferous);
   }
 
   .map-legend__item.is-active {
@@ -323,21 +256,22 @@ const infraLegendRows = [
     transition: background-color 220ms ease, border-color 220ms ease;
   }
 
-  .map-marker-badge--icon img {
-    width: 2rem;
-    height: 2rem;
+  .map-marker-badge__img {
+    width: 1.8rem;
+    height: 1.8rem;
     object-fit: contain;
     flex-shrink: 0;
+  }
+
+  .map-legend__item.is-hovered .map-marker-badge {
+    background-color: var(--totem-soft-coniferous);
+    border-color: var(--totem-white);
   }
 
   .map-legend__item.is-active .map-marker-badge {
     background-color: var(--totem-beige-brand);
     border-color: var(--totem-beige-brand);
-    color: var(--totem-spruce);
-  }
-
-  .map-legend__item.is-active .map-marker-badge--icon img {
-    filter: brightness(0) saturate(100%) invert(14%) sepia(14%) saturate(900%) hue-rotate(89deg);
+    color: var(--totem-white);
   }
 
   .map-legend__content {
@@ -349,9 +283,9 @@ const infraLegendRows = [
   }
 
   .map-legend__title {
-    font-size: 1.4rem;
-    letter-spacing: 0.05rem;
-    line-height: 1.2;
+    font-size: var(--fs-label-lg);
+    line-height: var(--lh-label-lg);
+    letter-spacing: var(--ls-label-lg);
     color: var(--totem-white);
     text-transform: uppercase;
   }
@@ -405,7 +339,7 @@ const infraLegendRows = [
     position: relative;
     width: 100%;
     aspect-ratio: 880 / 680;
-    background-color: transparent;
+    background-color: var(--totem-spruce);
     overflow: visible;
   }
 
@@ -421,36 +355,6 @@ const infraLegendRows = [
     width: 100%;
     height: 100%;
     max-width: none;
-  }
-
-  .map-entry-badge {
-    position: absolute;
-    left: 71.82%;
-    top: 89.8%;
-    transform: translate(-15%, 0);
-    background-color: var(--totem-coniferous);
-    border: max(1.25px, 0.12rem) solid var(--totem-beige-brand);
-    border-radius: var(--radius-pill);
-    padding: 0.2rem 0.7rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    box-shadow: 0 0.4rem 0.5rem rgba(8, 15, 10, 0.55);
-    z-index: 6;
-    pointer-events: none;
-  }
-
-  .map-entry-badge img {
-    width: 1.1rem;
-    height: 1.1rem;
-  }
-
-  .map-entry-badge span {
-    font-size: 0.85rem;
-    letter-spacing: 0.06rem;
-    line-height: 1.2;
-    color: var(--totem-beige-light);
-    text-transform: uppercase;
   }
 
   .map-object {
@@ -477,32 +381,101 @@ const infraLegendRows = [
     filter: var(--totem-lighting-active);
   }
 
-  .map-canvas__marker {
+  /* 13 Pin Markers (positioned by exact Block 5.2 % coordinates) */
+  .map-pin {
     position: absolute;
-    width: 2.2rem;
-    height: 2.2rem;
-    padding: 0.35rem;
-    font-size: 0.9rem;
+    left: var(--cx-m);
+    top: var(--cy-m);
+    transform: translate(-50%, -50%);
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--totem-moss);
+    border: max(1.5px, 0.15rem) solid var(--totem-soft-coniferous);
+    color: var(--totem-white);
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     z-index: 9;
+    cursor: pointer;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease,
+      box-shadow 220ms ease,
+      filter 220ms ease;
+  }
+
+  .map-pin__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+  }
+
+  .map-pin__icon--dark {
+    display: none;
+  }
+
+  .map-pin.is-hovered {
+    background-color: var(--totem-soft-coniferous);
+    border-color: var(--totem-white);
+    box-shadow: 0 0 0 0.2rem var(--totem-soft-coniferous);
+    filter: var(--totem-lighting-hover);
+    z-index: 11;
+  }
+
+  .map-pin.is-active {
+    background-color: var(--totem-white);
+    border-color: var(--totem-white);
+    color: var(--totem-spruce);
+    box-shadow: 0 0 0 0.4rem var(--totem-white);
+    filter: var(--totem-lighting-active);
+    z-index: 12;
+  }
+
+  .map-pin.is-active .map-pin__icon--light {
+    display: none;
+  }
+
+  .map-pin.is-active .map-pin__icon--dark {
+    display: block;
+  }
+
+  /* 14th Pin: Entry Badge */
+  .map-entry-badge {
+    position: absolute;
+    left: var(--cx-m);
+    top: var(--cy-m);
+    transform: translate(-50%, -50%);
+    background: linear-gradient(var(--totem-blur-img-darker), var(--totem-blur-img-darker)), var(--totem-coniferous);
+    border: 1.25px solid var(--totem-beige-brand);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    z-index: 10;
     pointer-events: none;
   }
 
-  .map-canvas__marker.map-marker-badge--icon img {
-    width: 1.5rem;
-    height: 1.5rem;
+  .map-entry-badge__icon {
+    width: 1.4rem;
+    height: 1.4rem;
   }
 
-  .map-object.is-active .map-canvas__marker {
-    background-color: var(--totem-beige-brand);
-    border-color: var(--totem-beige-brand);
-    color: var(--totem-spruce);
+  .map-entry-badge span {
+    font-size: var(--fs-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    line-height: 1.2;
+    color: var(--totem-beige-light);
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
-  .map-object.is-active .map-canvas__marker.map-marker-badge--icon img {
-    filter: brightness(0) saturate(100%) invert(14%) sepia(14%) saturate(900%) hue-rotate(89deg);
-  }
-
-  /* Map Popup (Figma MapPopup) */
+  /* Map Popup */
   .map-popup {
     position: absolute;
     left: 50%;
@@ -516,7 +489,7 @@ const infraLegendRows = [
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
-    box-shadow: var(--totem-shadow-drawer);
+    box-shadow: var(--totem-shadow-popup);
     z-index: 15;
   }
 
@@ -524,16 +497,15 @@ const infraLegendRows = [
     display: none;
   }
 
-  .map-popup[data-placement='mobile-left'] {
+  .map-popup[data-placement='mobile-top'] {
+    top: 1.2rem;
     bottom: auto;
-    transform: none;
-    width: 20.4rem;
   }
 
   .map-popup__top {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.4rem;
   }
 
   .map-popup__header {
@@ -545,15 +517,19 @@ const infraLegendRows = [
 
   .map-popup__title {
     font-size: var(--fs-label-lg);
+    line-height: var(--lh-label-lg);
     letter-spacing: var(--ls-label-lg);
-    line-height: 1.2;
     color: var(--totem-wood);
+    text-transform: uppercase;
   }
 
   .map-popup__close {
     width: 1.6rem;
     height: 1.6rem;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .map-popup__summary {
@@ -564,17 +540,22 @@ const infraLegendRows = [
 
   .map-popup__price {
     font-size: var(--fs-label-sm);
+    line-height: var(--lh-label-sm);
     letter-spacing: var(--ls-label-sm);
-    line-height: 1.2;
     color: var(--totem-moss);
     text-transform: uppercase;
+  }
+
+  .map-popup__price[hidden],
+  .map-popup__action[hidden] {
+    display: none;
   }
 
   .map-popup__action {
     width: 100%;
     border: max(1px, 0.1rem) solid var(--totem-spruce);
     border-radius: var(--radius-pill);
-    padding: 0.4rem 1.2rem;
+    padding: 0.5rem 1.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -583,11 +564,12 @@ const infraLegendRows = [
     font-size: var(--fs-label-sm);
     letter-spacing: var(--ls-label-sm);
     text-transform: uppercase;
-    transition: background-color 200ms ease, color 200ms ease;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
   }
 
   .map-popup__arrow {
     font-size: var(--fs-label-lg);
+    line-height: 1;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -610,7 +592,7 @@ const infraLegendRows = [
       align-items: center;
       justify-content: space-between;
       gap: 0.8rem;
-      padding-left: 1.6rem;
+      padding-left: var(--container-px);
     }
 
     .map-section__legend-col {
@@ -624,44 +606,32 @@ const infraLegendRows = [
       gap: 0.4rem;
     }
 
-    .map-legend__title {
-      font-size: 1.4rem;
-      letter-spacing: 0.05rem;
-    }
-
     .map-canvas-wrap {
       flex: 1 1 0;
       min-width: 0;
-      padding-inline: 0;
     }
 
-    .map-canvas {
-      border-radius: 0;
+    .map-pin {
+      left: var(--cx-t);
+      top: var(--cy-t);
+      width: 2.8rem;
+      height: 2.8rem;
     }
 
-    .map-canvas__marker {
-      width: 2.6rem;
-      height: 2.6rem;
-      padding: 0.4rem;
-      font-size: 1.1rem;
-    }
-
-    .map-canvas__marker.map-marker-badge--icon img {
-      width: 1.75rem;
-      height: 1.75rem;
+    .map-pin__icon {
+      width: 1.7rem;
+      height: 1.7rem;
     }
 
     .map-entry-badge {
-      padding: 0.3rem 0.9rem;
+      left: var(--cx-t);
+      top: var(--cy-t);
+      padding: 0.4rem 1.1rem;
     }
 
-    .map-entry-badge img {
-      width: 1.5rem;
-      height: 1.5rem;
-    }
-
-    .map-entry-badge span {
-      font-size: 1rem;
+    .map-entry-badge__icon {
+      width: 1.8rem;
+      height: 1.8rem;
     }
 
     .map-popup {
@@ -672,16 +642,16 @@ const infraLegendRows = [
     }
 
     .map-popup[data-placement='bottom-right'] {
-      transform: translate(0, 1.4rem);
+      transform: translate(0, 1.8rem);
     }
     .map-popup[data-placement='bottom-left'] {
-      transform: translate(-100%, 1.4rem);
+      transform: translate(-100%, 1.8rem);
     }
     .map-popup[data-placement='top-right'] {
-      transform: translate(0, calc(-100% - 1.4rem));
+      transform: translate(0, calc(-100% - 1.8rem));
     }
     .map-popup[data-placement='top-left'] {
-      transform: translate(-100%, calc(-100% - 1.4rem));
+      transform: translate(-100%, calc(-100% - 1.8rem));
     }
 
     .map-popup__action {
@@ -698,7 +668,7 @@ const infraLegendRows = [
     }
 
     .map-section__body {
-      padding-left: 3.2rem;
+      padding-left: var(--container-px);
       gap: 3.2rem;
     }
 
@@ -712,58 +682,56 @@ const infraLegendRows = [
     }
 
     .map-legend__item {
+      min-height: 5.9rem;
       padding: 0.8rem 1.2rem;
     }
 
-    .map-legend__title {
-      font-size: var(--fs-label-lg);
-      letter-spacing: var(--ls-label-lg);
+    .map-legend__item.is-active {
+      background-color: var(--totem-moss);
+    }
+
+    .map-legend__item.is-active .map-legend__selected {
+      color: var(--totem-white);
     }
 
     .map-marker-badge {
       width: 3.3rem;
       height: 3.3rem;
-      padding: 0.55rem;
     }
 
-    .map-marker-badge--icon img {
+    .map-marker-badge__img {
       width: 2.2rem;
       height: 2.2rem;
     }
 
-    .map-canvas {
-      border-radius: var(--radius-card);
+    .map-pin {
+      left: var(--cx-d);
+      top: var(--cy-d);
+      width: 3.4rem;
+      height: 3.4rem;
+      font-size: var(--fs-label-sm);
     }
 
-    .map-canvas__marker {
-      width: 3.3rem;
-      height: 3.3rem;
-      padding: 0.55rem;
-      font-size: 1.4rem;
-    }
-
-    .map-canvas__marker.map-marker-badge--icon img {
-      width: 2.2rem;
-      height: 2.2rem;
+    .map-pin__icon {
+      width: 2.1rem;
+      height: 2.1rem;
     }
 
     .map-entry-badge {
+      left: var(--cx-d);
+      top: var(--cy-d);
       padding: 0.4rem 1.2rem;
-      gap: 0.4rem;
     }
 
-    .map-entry-badge img {
+    .map-entry-badge__icon {
       width: 2rem;
       height: 2rem;
-    }
-
-    .map-entry-badge span {
-      font-size: 1.4rem;
     }
 
     .map-popup {
       width: 28.8rem;
       padding: 1.6rem;
+      gap: 1.2rem;
     }
 
     .map-popup__action {

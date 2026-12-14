@@ -1,29 +1,69 @@
-import {
-  escapeHtml,
-  findCabinById,
-  focusFirstInteractive,
-  formatRub,
-  getRuntimeContent,
-  pluralizeRu,
-  trapFocusInModal,
-  type BookingRequestDetail,
-} from './runtime';
+import { getRuntimeContent, pluralizeRu } from './runtime';
+import { scrollToTarget } from './smooth-scroll';
+import { withBase } from '../lib/base';
 
-interface BookingState {
-  checkIn: string;
-  checkOut: string;
+export interface BookingSearchPayload {
+  checkIn: Date | null;
+  checkOut: Date | null;
   adults: number;
-  children: number;
-  cabinId: string;
+  childrenAges: Array<number | null>;
 }
 
-declare global {
-  interface Window {
-    BookingIframe?: new (config: Record<string, unknown>) => { init: () => void };
-  }
+interface CalendarState {
+  mode: 'checkIn' | 'checkOut';
+  checkIn: Date | null;
+  checkOut: Date | null;
+  hoverDate: Date | null;
+  viewYear: number;
+  viewMonth: number;
 }
 
-let bnovoScriptPromise: Promise<void> | null = null;
+interface GuestsState {
+  adults: number;
+  childrenAges: Array<number | null>;
+  expandedChildIdx: number | null;
+}
+
+const MONTHS_NOM = [
+  'Январь',
+  'Февраль',
+  'Март',
+  'Апрель',
+  'Май',
+  'Июнь',
+  'Июль',
+  'Август',
+  'Сентябрь',
+  'Октябрь',
+  'Ноябрь',
+  'Декабрь',
+];
+
+const MONTHS_GEN = [
+  'января',
+  'февраля',
+  'марта',
+  'апреля',
+  'мая',
+  'июня',
+  'июля',
+  'августа',
+  'сентября',
+  'октября',
+  'ноября',
+  'декабря',
+];
+
+const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+
+function stripTime(d: Date): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+function sameDay(a: Date | null, b: Date | null): boolean {
+  if (!a || !b) return false;
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
 
 function toIsoDate(d: Date): string {
   const y = d.getFullYear();
@@ -32,466 +72,638 @@ function toIsoDate(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
-function addDays(iso: string, days: number): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  const dt = new Date(y, m - 1, d);
-  dt.setDate(dt.getDate() + days);
-  return toIsoDate(dt);
+function formatShortDay(d: Date): string {
+  return `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`;
 }
 
-function formatRuDate(iso: string): string {
-  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
-  const [y, m, d] = iso.split('-').map(Number);
-  const dt = new Date(y, m - 1, d);
-  return dt.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+function formatFullRuDate(d: Date | null): string {
+  if (!d) return '—';
+  return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]} ${d.getFullYear()}`;
 }
 
-function formatShortRuDate(iso: string): string {
-  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 'Не выбрано';
-  const [y, m, d] = iso.split('-').map(Number);
-  const dt = new Date(y, m - 1, d);
-  return dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+function formatChildAge(age: number | null): string {
+  if (age === null) return 'Указать возраст';
+  if (age === 0) return 'До 1 года';
+  return `${age} ${pluralizeRu(age, 'год', 'года', 'лет')}`;
 }
 
-function diffNights(checkIn: string, checkOut: string): number {
-  if (!checkIn || !checkOut) return 0;
-  const t1 = Date.parse(checkIn);
-  const t2 = Date.parse(checkOut);
-  if (Number.isNaN(t1) || Number.isNaN(t2) || t2 <= t1) return 0;
-  return Math.round((t2 - t1) / 86400000);
+function formatGuestsSummary(adults: number, childrenCount: number): string {
+  const adultsPart = `${adults} ${pluralizeRu(adults, 'взрослый', 'взрослых', 'взрослых')}`;
+  if (childrenCount <= 0) return adultsPart;
+  const childrenPart = `${childrenCount} ${pluralizeRu(childrenCount, 'ребёнок', 'ребёнка', 'детей')}`;
+  return `${adultsPart}, ${childrenPart}`;
 }
 
-function loadBnovoIframeScript(): Promise<void> {
-  if (window.BookingIframe) return Promise.resolve();
-  if (bnovoScriptPromise) return bnovoScriptPromise;
+export function buildBnovoUrl(params: {
+  checkIn?: Date | null;
+  checkOut?: Date | null;
+  adults?: number;
+  childrenAges?: Array<number | null>;
+  onlyRooms?: string;
+}): string | null {
+  const data = getRuntimeContent();
+  const bnovo = data?.booking?.bnovo;
+  if (!bnovo?.enabled || !bnovo.uid?.trim()) return null;
 
-  bnovoScriptPromise = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'https://widget.reservationsteps.ru/iframe/library/dist/booking_iframe.js';
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => {
-      bnovoScriptPromise = null;
-      reject(new Error('Не удалось загрузить модуль бронирования Bnovo'));
-    };
-    document.head.appendChild(script);
+  const baseClean = (bnovo.bookingBaseUrl || 'https://reservationsteps.ru/rooms/index/').replace(/\/+$/, '');
+  const url = new URL(`${baseClean}/${encodeURIComponent(bnovo.uid.trim())}`);
+  if (params.checkIn) url.searchParams.set('dfrom', toIsoDate(params.checkIn));
+  if (params.checkOut) url.searchParams.set('dto', toIsoDate(params.checkOut));
+  if (params.adults) url.searchParams.set('adults', String(params.adults));
+  if (params.childrenAges && params.childrenAges.length > 0) {
+    url.searchParams.set('children', String(params.childrenAges.length));
+    const resolvedAges = params.childrenAges.filter((a): a is number => a !== null);
+    if (resolvedAges.length) {
+      url.searchParams.set('children_ages', resolvedAges.join(','));
+    }
+  }
+  if (params.onlyRooms?.trim()) {
+    url.searchParams.set('onlyrooms', params.onlyRooms.trim());
+  }
+  if (bnovo.lang) {
+    url.searchParams.set('lang', bnovo.lang);
+  }
+  return url.toString();
+}
+
+function navigateToBookingUrl(url: string): void {
+  const openInNewTab = getRuntimeContent()?.booking?.bnovo?.openInNewTab ?? true;
+  if (openInNewTab) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  } else {
+    window.location.href = url;
+  }
+}
+
+export function onBookingSearchSubmit(payload: BookingSearchPayload): void {
+  window.dispatchEvent(new CustomEvent<BookingSearchPayload>('totem:booking-submit', { detail: payload }));
+  const bnovoUrl = buildBnovoUrl({
+    checkIn: payload.checkIn,
+    checkOut: payload.checkOut,
+    adults: payload.adults,
+    childrenAges: payload.childrenAges,
   });
+  if (bnovoUrl) {
+    navigateToBookingUrl(bnovoUrl);
+    return;
+  }
 
-  return bnovoScriptPromise;
+  const cabinsSection = document.getElementById('cabins');
+  if (cabinsSection) {
+    scrollToTarget(cabinsSection);
+  } else {
+    window.location.href = withBase('/#cabins');
+  }
+}
+
+export function onCabinBookClick(bnovoRoomId: string, cabinId?: string): void {
+  window.dispatchEvent(
+    new CustomEvent<{ bnovoRoomId: string; cabinId?: string }>('totem:cabin-book', {
+      detail: { bnovoRoomId, cabinId },
+    })
+  );
+  const bnovoUrl = buildBnovoUrl({ onlyRooms: bnovoRoomId });
+  if (bnovoUrl) {
+    navigateToBookingUrl(bnovoUrl);
+    return;
+  }
+
+  const contactsEl = document.getElementById('contacts');
+  if (contactsEl) {
+    scrollToTarget(contactsEl);
+  } else {
+    window.location.href = withBase('/information/#contacts');
+  }
+}
+
+export function openGeneralBooking(): void {
+  const bnovoUrl = buildBnovoUrl({});
+  if (bnovoUrl) {
+    navigateToBookingUrl(bnovoUrl);
+    return;
+  }
+
+  const bookingSearch = document.querySelector<HTMLElement>('[data-booking-search]');
+  if (bookingSearch) {
+    scrollToTarget(bookingSearch);
+    const datesTrigger = bookingSearch.querySelector<HTMLButtonElement>('[data-booking-trigger="dates"]');
+    window.setTimeout(() => datesTrigger?.click(), 380);
+    return;
+  }
+
+  const cabinsSection = document.getElementById('cabins');
+  if (cabinsSection) {
+    scrollToTarget(cabinsSection);
+    return;
+  }
+
+  window.location.href = withBase('/#cabins');
+}
+
+declare global {
+  interface Window {
+    TotemBooking?: {
+      onBookingSearchSubmit: typeof onBookingSearchSubmit;
+      onCabinBookClick: typeof onCabinBookClick;
+      buildBnovoUrl: typeof buildBnovoUrl;
+    };
+  }
 }
 
 export function initBooking(): void {
-  const todayIso = toIsoDate(new Date());
-  const state: BookingState = {
-    checkIn: '',
-    checkOut: '',
-    adults: 2,
-    children: 0,
-    cabinId: '',
+  window.TotemBooking = {
+    onBookingSearchSubmit,
+    onCabinBookClick,
+    buildBnovoUrl,
   };
 
-  const capsules = Array.from(document.querySelectorAll<HTMLElement>('[data-booking-search]'));
+  const forms = Array.from(document.querySelectorAll<HTMLFormElement>('[data-booking-search]'));
+  if (!forms.length) return;
 
-  const syncCapsulesUI = () => {
-    const data = getRuntimeContent();
-    capsules.forEach((capsule) => {
-      const checkInInput = capsule.querySelector<HTMLInputElement>('[data-booking-checkin]');
-      const checkOutInput = capsule.querySelector<HTMLInputElement>('[data-booking-checkout]');
-      const checkInDisplay = capsule.querySelector<HTMLElement>('[data-booking-checkin-label]');
-      const checkOutDisplay = capsule.querySelector<HTMLElement>('[data-booking-checkout-label]');
-      const guestsDisplay = capsule.querySelector<HTMLElement>('[data-booking-guests-label]');
-      const categoryDisplay = capsule.querySelector<HTMLElement>('[data-booking-category-label]');
-      const adultsCountEl = capsule.querySelector<HTMLElement>('[data-adults-value]');
-      const childrenCountEl = capsule.querySelector<HTMLElement>('[data-children-value]');
-
-      if (checkInInput) {
-        checkInInput.min = todayIso;
-        if (checkInInput.value !== state.checkIn) checkInInput.value = state.checkIn;
-      }
-      if (checkOutInput) {
-        checkOutInput.min = state.checkIn ? addDays(state.checkIn, 1) : addDays(todayIso, 1);
-        if (checkOutInput.value !== state.checkOut) checkOutInput.value = state.checkOut;
-      }
-
-      if (checkInDisplay) {
-        checkInDisplay.textContent = state.checkIn ? formatRuDate(state.checkIn) : 'Выберите дату';
-        checkInDisplay.classList.toggle('is-placeholder', !state.checkIn);
-      }
-      if (checkOutDisplay) {
-        checkOutDisplay.textContent = state.checkOut ? formatRuDate(state.checkOut) : 'Выберите дату';
-        checkOutDisplay.classList.toggle('is-placeholder', !state.checkOut);
-      }
-
-      const totalGuests = state.adults + state.children;
-      if (guestsDisplay) {
-        const guestWord = pluralizeRu(totalGuests, 'гость', 'гостя', 'гостей');
-        guestsDisplay.textContent = `${totalGuests} ${guestWord}`;
-      }
-      if (adultsCountEl) adultsCountEl.textContent = String(state.adults);
-      if (childrenCountEl) childrenCountEl.textContent = String(state.children);
-
-      if (categoryDisplay) {
-        if (!state.cabinId) {
-          categoryDisplay.textContent = 'Все домики';
-          categoryDisplay.classList.add('is-placeholder');
-        } else {
-          const cabin = data?.cabins.find((c) => c.id === state.cabinId);
-          categoryDisplay.textContent = cabin ? `${cabin.areaSqm} м² · ${cabin.guestsSummary}` : 'Выбран домик';
-          categoryDisplay.classList.remove('is-placeholder');
-        }
-      }
-
-      capsule.querySelectorAll<HTMLElement>('[data-category-option]').forEach((opt) => {
-        opt.classList.toggle('is-selected', (opt.dataset.categoryOption || '') === state.cabinId);
-        opt.setAttribute('aria-selected', String((opt.dataset.categoryOption || '') === state.cabinId));
-      });
-    });
+  const data = getRuntimeContent();
+  const limits = data?.booking?.limits ?? {
+    minAdults: 1,
+    maxAdults: 6,
+    defaultAdults: 2,
+    maxChildren: 4,
+    maxTotalGuests: 6,
+    maxChildAge: 17,
   };
+  const datesPlaceholder = data?.booking?.labels?.datesPlaceholder || 'Выбрать даты';
 
-  const closeAllDropdowns = (except?: HTMLElement) => {
-    capsules.forEach((capsule) => {
-      capsule.querySelectorAll<HTMLElement>('[data-dropdown-panel]').forEach((panel) => {
-        if (except && panel === except) return;
-        panel.hidden = true;
-        panel.closest('[data-dropdown-host]')?.querySelector('[data-dropdown-trigger]')?.setAttribute('aria-expanded', 'false');
-      });
-    });
-  };
+  const today = stripTime(new Date());
 
-  document.addEventListener('click', (event) => {
-    const target = event.target as HTMLElement | null;
-    if (!target || !target.closest('[data-dropdown-host]')) {
-      closeAllDropdowns();
-    }
-  });
+  forms.forEach((form) => {
+    const calState: CalendarState = {
+      mode: 'checkIn',
+      checkIn: null,
+      checkOut: null,
+      hoverDate: null,
+      viewYear: today.getFullYear(),
+      viewMonth: today.getMonth(),
+    };
 
-  // Modal controller
-  const modal = document.getElementById('totem-booking-modal');
-  const modalDialog = modal?.querySelector<HTMLElement>('[data-modal-dialog]') ?? null;
-  const modalBody = modal?.querySelector<HTMLElement>('[data-bnovo-modal-body]') ?? null;
-  const modalTitle = modal?.querySelector<HTMLElement>('[data-bnovo-modal-title]') ?? null;
-  const modalSubtitle = modal?.querySelector<HTMLElement>('[data-bnovo-modal-subtitle]') ?? null;
+    const guestsState: GuestsState = {
+      adults: limits.defaultAdults || 2,
+      childrenAges: [],
+      expandedChildIdx: null,
+    };
 
-  let modalOpen = false;
-  let lastActiveElement: HTMLElement | null = null;
+    const datesTrigger = form.querySelector<HTMLButtonElement>('[data-booking-trigger="dates"]');
+    const guestsTrigger = form.querySelector<HTMLButtonElement>('[data-booking-trigger="guests"]');
+    const datesPopup = form.querySelector<HTMLElement>('[data-booking-popup="dates"]');
+    const guestsPopup = form.querySelector<HTMLElement>('[data-booking-popup="guests"]');
+    const datesValueEl = form.querySelector<HTMLElement>('[data-booking-dates-value]');
+    const guestsValueEl = form.querySelector<HTMLElement>('[data-booking-guests-value]');
 
-  const closeModal = () => {
-    if (!modal || !modalOpen) return;
-    modalOpen = false;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('is-locked');
-    if (modalBody) modalBody.innerHTML = '';
-    lastActiveElement?.focus();
-  };
+    const tabCheckIn = form.querySelector<HTMLButtonElement>('[data-cal-mode="checkIn"]');
+    const tabCheckOut = form.querySelector<HTMLButtonElement>('[data-cal-mode="checkOut"]');
+    const prevMonthBtn = form.querySelector<HTMLButtonElement>('[data-cal-prev]');
+    const nextMonthBtn = form.querySelector<HTMLButtonElement>('[data-cal-next]');
+    const monthTitleEl = form.querySelector<HTMLElement>('[data-cal-month-title]');
+    const gridEl = form.querySelector<HTMLElement>('[data-cal-grid]');
+    const pillInEl = form.querySelector<HTMLElement>('[data-cal-pill="checkIn"]');
+    const pillOutEl = form.querySelector<HTMLElement>('[data-cal-pill="checkOut"]');
+    const textInEl = form.querySelector<HTMLElement>('[data-cal-text="checkIn"]');
+    const textOutEl = form.querySelector<HTMLElement>('[data-cal-text="checkOut"]');
 
-  modal?.querySelectorAll<HTMLElement>('[data-modal-close]').forEach((el) => {
-    el.addEventListener('click', closeModal);
-  });
+    const adultsDecBtn = form.querySelector<HTMLButtonElement>('[data-adults-dec]');
+    const adultsIncBtn = form.querySelector<HTMLButtonElement>('[data-adults-inc]');
+    const adultsValEl = form.querySelector<HTMLElement>('[data-adults-val]');
+    const childrenDecBtn = form.querySelector<HTMLButtonElement>('[data-children-dec]');
+    const childrenIncBtn = form.querySelector<HTMLButtonElement>('[data-children-inc]');
+    const childrenValEl = form.querySelector<HTMLElement>('[data-children-val]');
+    const childrenAgesEl = form.querySelector<HTMLElement>('[data-children-ages]');
 
-  document.addEventListener('keydown', (e) => {
-    if (!modalOpen || !modalDialog) return;
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeModal();
-      return;
-    }
-    trapFocusInModal(modalDialog, e);
-  });
+    if (!datesTrigger || !guestsTrigger || !datesPopup || !guestsPopup || !gridEl) return;
 
-  const buildBnovoUrl = (): string => {
-    const data = getRuntimeContent();
-    const bnovo = data?.bnovo;
-    const uid = bnovo?.uid?.trim() || '';
-    const base = bnovo?.customBaseUrl?.trim()
-      ? bnovo.customBaseUrl.trim().replace(/\/+$/, '')
-      : `https://reservationsteps.ru/rooms/index/${encodeURIComponent(uid)}`;
+    let openKey: 'dates' | 'guests' | null = null;
 
-    const params = new URLSearchParams();
-    if (state.checkIn) params.set('dfrom', state.checkIn);
-    if (state.checkOut) params.set('dto', state.checkOut);
-    params.set('adults', String(state.adults));
-    if (state.children > 0) params.set('children', String(state.children));
+    const positionPopup = (key: 'dates' | 'guests') => {
+      const trigger = key === 'dates' ? datesTrigger : guestsTrigger;
+      const popup = key === 'dates' ? datesPopup : guestsPopup;
 
-    const selectedCabin = findCabinById(state.cabinId);
-    if (selectedCabin?.bnovoRoomId?.trim()) {
-      params.set('onlyrooms', selectedCabin.bnovoRoomId.trim());
-    }
+      popup.style.setProperty('--popup-shift-x', '0px');
+      const triggerRect = trigger.getBoundingClientRect();
+      const popupRect = popup.getBoundingClientRect();
+      const popupH = popupRect.height || 360;
 
-    const qs = params.toString();
-    return qs ? `${base}${base.includes('?') ? '&' : '?'}${qs}` : base;
-  };
-
-  const renderFallbackBookingSummary = () => {
-    if (!modalBody || !modalTitle || !modalSubtitle) return;
-    const data = getRuntimeContent();
-    const site = data?.site;
-    const geo = data?.geography;
-    const cabins = data?.cabins ?? [];
-    const selectedCabin = findCabinById(state.cabinId);
-    const nights = diffNights(state.checkIn, state.checkOut);
-    const totalGuests = state.adults + state.children;
-
-    modalTitle.textContent = selectedCabin ? selectedCabin.title : 'БРОНИРОВАНИЕ В ТОТЕМ';
-    modalSubtitle.textContent =
-      data?.bnovo?.enabled && data?.bnovo?.uid
-        ? 'Прямое подтверждение или консультация администратора'
-        : 'Подберём свободный домик и подтвердим бронь напрямую без комиссии';
-
-    const guestStr = `${state.adults} ${pluralizeRu(state.adults, 'взрослый', 'взрослых', 'взрослых')}${
-      state.children > 0 ? ` + ${state.children} ${pluralizeRu(state.children, 'ребёнок', 'ребёнка', 'детей')}` : ''
-    } (${totalGuests})`;
-
-    const priceEstimate =
-      selectedCabin && nights > 0
-        ? `Предварительный расчёт: от ${formatRub(selectedCabin.priceFromRub * nights)} за ${nights} ${pluralizeRu(nights, 'ночь', 'ночи', 'ночей')}`
-        : selectedCabin
-          ? `Стоимость: ${selectedCabin.priceLabel}`
-          : 'Домики от 5 000 ₽ / ночь · бассейн +30 °C и парковка включены';
-
-    const cabinChipsHtml = cabins
-      .map((c) => {
-        const active = c.id === state.cabinId ? ' is-active' : '';
-        return `<button type="button" class="booking-modal__chip${active}" data-modal-pick-cabin="${escapeHtml(c.id)}">${escapeHtml(String(c.areaSqm))} м² · ${escapeHtml(formatRub(c.priceFromRub))}</button>`;
-      })
-      .join('');
-
-    const datesLabel =
-      state.checkIn && state.checkOut
-        ? `${formatShortRuDate(state.checkIn)} — ${formatShortRuDate(state.checkOut)}${nights > 0 ? ` (${nights} ноч.)` : ''}`
-        : state.checkIn
-          ? `Заезд ${formatShortRuDate(state.checkIn)} · выезд не выбран`
-          : 'Даты можно уточнить с администратором';
-
-    modalBody.innerHTML = `
-      <div class="booking-modal__summary">
-        <div class="booking-modal__summary-grid">
-          <div class="booking-modal__summary-cell">
-            <span class="booking-modal__k">ДАТЫ ОТДЫХА</span>
-            <strong class="booking-modal__v">${escapeHtml(datesLabel)}</strong>
-          </div>
-          <div class="booking-modal__summary-cell">
-            <span class="booking-modal__k">ГОСТИ</span>
-            <strong class="booking-modal__v">${escapeHtml(guestStr)}</strong>
-          </div>
-        </div>
-
-        <div class="booking-modal__chips-wrap">
-          <span class="booking-modal__k">КАТЕГОРИЯ ДОМИКА</span>
-          <div class="booking-modal__chips">
-            <button type="button" class="booking-modal__chip${!state.cabinId ? ' is-active' : ''}" data-modal-pick-cabin="">Все домики</button>
-            ${cabinChipsHtml}
-          </div>
-        </div>
-
-        <div class="booking-modal__estimate">
-          <p>${escapeHtml(priceEstimate)}</p>
-        </div>
-
-        <div class="booking-modal__contacts">
-          <p class="booking-modal__contacts-note">
-            ${escapeHtml(site?.receptionHours || 'Администратор 24/7')} · ${escapeHtml(geo?.address || 'ул. Ленина, 71Б, Дивноморское')}
-          </p>
-          <div class="booking-modal__cta-row">
-            <a class="booking-modal__primary-btn" href="${escapeHtml(site?.phoneHref || 'tel:+79286624522')}">
-              ПОЗВОНИТЬ · ${escapeHtml(site?.phoneDisplay || '8 (928) 662-45-22')}
-            </a>
-            <a class="booking-modal__secondary-btn" href="mailto:${escapeHtml(site?.email || 'Domikitotem@mail.ru')}?subject=${encodeURIComponent('Бронирование домика в ТОТЕМ')}">
-              НАПИСАТЬ НА ПОЧТУ
-            </a>
-          </div>
-        </div>
-      </div>
-    `;
-
-    modalBody.querySelectorAll<HTMLButtonElement>('[data-modal-pick-cabin]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.cabinId = btn.dataset.modalPickCabin || '';
-        syncCapsulesUI();
-        renderFallbackBookingSummary();
-      });
-    });
-  };
-
-  const executeBookingFlow = async () => {
-    const data = getRuntimeContent();
-    const bnovo = data?.bnovo;
-    const hasUid = Boolean(bnovo?.enabled && bnovo?.uid?.trim());
-
-    if (hasUid && bnovo?.mode === 'redirect') {
-      const targetUrl = buildBnovoUrl();
-      if (bnovo.openInNewTab) {
-        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      const isDesktop = window.innerWidth >= 1024;
+      let placement: 'down' | 'up';
+      if (isDesktop) {
+        placement = window.innerHeight - triggerRect.bottom < popupH + 16 ? 'up' : 'down';
       } else {
-        window.location.href = targetUrl;
+        placement = triggerRect.top < popupH + 16 ? 'down' : 'up';
       }
-      return;
-    }
+      popup.dataset.placement = placement;
 
-    if (!modal || !modalDialog || !modalBody || !modalTitle || !modalSubtitle) return;
-
-    lastActiveElement = document.activeElement as HTMLElement | null;
-    modalOpen = true;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-locked');
-
-    if (!hasUid) {
-      renderFallbackBookingSummary();
-      requestAnimationFrame(() => focusFirstInteractive(modalDialog));
-      return;
-    }
-
-    const uid = bnovo!.uid.trim();
-    const selectedCabin = findCabinById(state.cabinId);
-    modalTitle.textContent = selectedCabin ? `БРОНИРОВАНИЕ · ${selectedCabin.title}` : 'ОНЛАЙН-БРОНИРОВАНИЕ ТОТЕМ';
-    modalSubtitle.textContent = 'Актуальная доступность и мгновенное подтверждение через Bnovo';
-
-    const directUrl = buildBnovoUrl();
-    modalBody.innerHTML = `
-      <div class="bnovo-frame-wrap">
-        <div class="bnovo-frame-loading" data-bnovo-loader>
-          <span class="bnovo-spinner" aria-hidden="true"></span>
-          <span>Загружаем свободные даты Bnovo…</span>
-        </div>
-        <div id="bnovo-widget-container" class="bnovo-widget-container"></div>
-        <div class="bnovo-frame-fallback">
-          <a href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer" class="bnovo-direct-link">
-            Открыть модуль бронирования в отдельной вкладке →
-          </a>
-        </div>
-      </div>
-    `;
-
-    requestAnimationFrame(() => focusFirstInteractive(modalDialog));
-
-    try {
-      await loadBnovoIframeScript();
-      if (!modalOpen || !window.BookingIframe) return;
-
-      const roomsParam = selectedCabin?.bnovoRoomId?.trim() || undefined;
-      const widget = new window.BookingIframe({
-        html_id: 'bnovo-widget-container',
-        uid,
-        lang: bnovo?.lang || 'ru',
-        width: 'auto',
-        height: 'auto',
-        rooms: roomsParam,
-        IsMobile: window.innerWidth < 640 ? '1' : '0',
-        scroll_to_rooms: bnovo?.scrollToRooms ? 'on' : 'off',
-        ...(state.checkIn ? { dfrom: state.checkIn } : {}),
-        ...(state.checkOut ? { dto: state.checkOut } : {}),
-        adults: String(state.adults),
-      });
-      widget.init();
-      const loader = modalBody.querySelector<HTMLElement>('[data-bnovo-loader]');
-      if (loader) loader.hidden = true;
-    } catch {
-      if (modalOpen) {
-        renderFallbackBookingSummary();
+      // Clamp horizontally inside viewport >= 12px from edges
+      const updatedRect = popup.getBoundingClientRect();
+      let shiftX = 0;
+      const pad = 12;
+      if (updatedRect.left < pad) {
+        shiftX = pad - updatedRect.left;
+      } else if (updatedRect.right > window.innerWidth - pad) {
+        shiftX = window.innerWidth - pad - updatedRect.right;
       }
-    }
-  };
+      popup.style.setProperty('--popup-shift-x', `${Math.round(shiftX)}px`);
+    };
 
-  // Wire capsule interactions
-  capsules.forEach((capsule) => {
-    const checkInInput = capsule.querySelector<HTMLInputElement>('[data-booking-checkin]');
-    const checkOutInput = capsule.querySelector<HTMLInputElement>('[data-booking-checkout]');
+    const setPopupOpen = (next: 'dates' | 'guests' | null) => {
+      openKey = next;
+      const datesOpen = next === 'dates';
+      const guestsOpen = next === 'guests';
 
-    capsule.querySelectorAll<HTMLElement>('[data-date-field]').forEach((field) => {
-      field.addEventListener('click', () => {
-        const input = field.querySelector<HTMLInputElement>('input[type="date"]');
-        if (input && typeof (input as HTMLInputElement & { showPicker?: () => void }).showPicker === 'function') {
-          try {
-            (input as HTMLInputElement & { showPicker?: () => void }).showPicker?.();
-          } catch {
-            input.focus();
+      datesPopup.hidden = !datesOpen;
+      guestsPopup.hidden = !guestsOpen;
+      datesTrigger.classList.toggle('is-active', datesOpen);
+      guestsTrigger.classList.toggle('is-active', guestsOpen);
+      datesTrigger.setAttribute('aria-expanded', String(datesOpen));
+      guestsTrigger.setAttribute('aria-expanded', String(guestsOpen));
+
+      if (next) {
+        document.body.setAttribute('data-booking-popup-open', next);
+        if (next === 'dates') {
+          if (!calState.checkIn) {
+            calState.mode = 'checkIn';
           }
+          renderCalendar();
+        } else {
+          renderGuests();
         }
-      });
-    });
-
-    checkInInput?.addEventListener('change', () => {
-      state.checkIn = checkInInput.value;
-      if (state.checkIn && (!state.checkOut || state.checkOut <= state.checkIn)) {
-        state.checkOut = addDays(state.checkIn, 2);
+        requestAnimationFrame(() => positionPopup(next));
+      } else {
+        document.body.removeAttribute('data-booking-popup-open');
+        calState.hoverDate = null;
       }
-      syncCapsulesUI();
-    });
+    };
 
-    checkOutInput?.addEventListener('change', () => {
-      state.checkOut = checkOutInput.value;
-      if (state.checkIn && state.checkOut && state.checkOut <= state.checkIn) {
-        state.checkOut = addDays(state.checkIn, 1);
+    const syncFieldLabels = () => {
+      if (datesValueEl) {
+        if (calState.checkIn && calState.checkOut) {
+          datesValueEl.textContent = `${formatShortDay(calState.checkIn)} — ${formatShortDay(calState.checkOut)}`;
+        } else if (calState.checkIn) {
+          datesValueEl.textContent = `${formatShortDay(calState.checkIn)} — …`;
+        } else if (calState.checkOut) {
+          datesValueEl.textContent = `… — ${formatShortDay(calState.checkOut)}`;
+        } else {
+          datesValueEl.textContent = datesPlaceholder;
+        }
       }
-      syncCapsulesUI();
+
+      if (guestsValueEl) {
+        guestsValueEl.textContent = formatGuestsSummary(guestsState.adults, guestsState.childrenAges.length);
+      }
+    };
+
+    const handleDayClick = (clicked: Date) => {
+      if (clicked < today) return;
+
+      if (calState.mode === 'checkIn') {
+        if (calState.checkOut && clicked >= calState.checkOut) {
+          // Overwrite/reset checkOut if new checkIn >= existing checkOut
+          calState.checkOut = null;
+        }
+        calState.checkIn = clicked;
+        calState.mode = 'checkOut';
+      } else {
+        // mode === 'checkOut'
+        if (calState.checkIn && clicked <= calState.checkIn) {
+          // Clicked date <= checkIn -> becomes new checkIn, stays in checkOut mode
+          calState.checkIn = clicked;
+          calState.checkOut = null;
+          calState.mode = 'checkOut';
+        } else {
+          calState.checkOut = clicked;
+        }
+      }
+
+      calState.hoverDate = null;
+      syncFieldLabels();
+      renderCalendar();
+    };
+
+    const renderCalendar = () => {
+      if (tabCheckIn) {
+        tabCheckIn.classList.toggle('is-active', calState.mode === 'checkIn');
+        tabCheckIn.setAttribute('aria-selected', String(calState.mode === 'checkIn'));
+        tabCheckIn.textContent = calState.checkIn ? `Заезд · ${formatShortDay(calState.checkIn)}` : 'Заезд';
+      }
+      if (tabCheckOut) {
+        tabCheckOut.classList.toggle('is-active', calState.mode === 'checkOut');
+        tabCheckOut.setAttribute('aria-selected', String(calState.mode === 'checkOut'));
+        tabCheckOut.textContent = calState.checkOut ? `Выезд · ${formatShortDay(calState.checkOut)}` : 'Выезд';
+      }
+
+      if (monthTitleEl) {
+        monthTitleEl.textContent = `${MONTHS_NOM[calState.viewMonth]} ${calState.viewYear}`;
+      }
+
+      if (prevMonthBtn) {
+        const isCurrentMonth =
+          calState.viewYear < today.getFullYear() ||
+          (calState.viewYear === today.getFullYear() && calState.viewMonth <= today.getMonth());
+        prevMonthBtn.disabled = isCurrentMonth;
+      }
+
+      if (pillInEl) pillInEl.classList.toggle('is-active', Boolean(calState.checkIn));
+      if (pillOutEl) pillOutEl.classList.toggle('is-active', Boolean(calState.checkOut));
+      if (textInEl) textInEl.textContent = formatFullRuDate(calState.checkIn);
+      if (textOutEl) textOutEl.textContent = formatFullRuDate(calState.checkOut);
+
+      // Compute days grid (Monday = 0 .. Sunday = 6)
+      const firstOfMonth = new Date(calState.viewYear, calState.viewMonth, 1);
+      const daysInMonth = new Date(calState.viewYear, calState.viewMonth + 1, 0).getDate();
+      const startOffset = (firstOfMonth.getDay() + 6) % 7;
+
+      const effectiveEnd =
+        calState.checkOut ||
+        (calState.checkIn && calState.mode === 'checkOut' && calState.hoverDate && calState.hoverDate > calState.checkIn
+          ? calState.hoverDate
+          : null);
+
+      gridEl.innerHTML = '';
+      for (let i = 0; i < startOffset; i++) {
+        const spacer = document.createElement('span');
+        spacer.className = 'cal-day-spacer';
+        spacer.setAttribute('aria-hidden', 'true');
+        gridEl.appendChild(spacer);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(calState.viewYear, calState.viewMonth, d);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day';
+        btn.textContent = String(d);
+        btn.setAttribute('aria-label', formatFullRuDate(cellDate));
+
+        const isPast = cellDate < today;
+        const isToday = sameDay(cellDate, today);
+        const isStart = sameDay(cellDate, calState.checkIn);
+        const isEnd = sameDay(cellDate, calState.checkOut);
+        const isSingle = isStart && !calState.checkOut;
+
+        if (isPast) {
+          btn.classList.add('is-disabled');
+          btn.disabled = true;
+        }
+        if (isToday) btn.classList.add('is-today');
+
+        if (isSingle) {
+          btn.classList.add('is-selected-single');
+        } else if (isStart) {
+          btn.classList.add('is-selected-start');
+        } else if (isEnd) {
+          btn.classList.add('is-selected-end');
+        } else if (calState.checkIn && effectiveEnd && cellDate > calState.checkIn && cellDate < effectiveEnd) {
+          btn.classList.add('is-in-range');
+        }
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleDayClick(cellDate);
+        });
+
+        btn.addEventListener('pointerenter', () => {
+          if (!isPast && calState.checkIn && !calState.checkOut && calState.mode === 'checkOut') {
+            calState.hoverDate = cellDate;
+            updateHoverRangeClasses();
+          }
+        });
+
+        gridEl.appendChild(btn);
+      }
+    };
+
+    const updateHoverRangeClasses = () => {
+      if (!calState.checkIn || calState.checkOut || !calState.hoverDate) return;
+      const buttons = Array.from(gridEl.querySelectorAll<HTMLButtonElement>('.cal-day'));
+      buttons.forEach((btn, idx) => {
+        const cellDate = new Date(calState.viewYear, calState.viewMonth, idx + 1);
+        const inPreview =
+          calState.hoverDate! > calState.checkIn! && cellDate > calState.checkIn! && cellDate < calState.hoverDate!;
+        btn.classList.toggle('is-in-range', inPreview);
+      });
+    };
+
+    const renderGuests = () => {
+      const childrenCount = guestsState.childrenAges.length;
+      const total = guestsState.adults + childrenCount;
+
+      if (adultsValEl) adultsValEl.textContent = String(guestsState.adults);
+      if (childrenValEl) childrenValEl.textContent = String(childrenCount);
+
+      if (adultsDecBtn) adultsDecBtn.disabled = guestsState.adults <= limits.minAdults;
+      if (adultsIncBtn) {
+        adultsIncBtn.disabled = guestsState.adults >= limits.maxAdults || total >= limits.maxTotalGuests;
+      }
+      if (childrenDecBtn) childrenDecBtn.disabled = childrenCount <= 0;
+      if (childrenIncBtn) {
+        childrenIncBtn.disabled = childrenCount >= limits.maxChildren || total >= limits.maxTotalGuests;
+      }
+
+      if (!childrenAgesEl) return;
+      childrenAgesEl.hidden = childrenCount === 0;
+      childrenAgesEl.innerHTML = '';
+
+      const chevronSrc = withBase('/assets/icons/chevron-down-dark.svg');
+
+      guestsState.childrenAges.forEach((age, idx) => {
+        const isExpanded = guestsState.expandedChildIdx === idx;
+        const item = document.createElement('div');
+        item.className = `child-age-item${isExpanded ? ' is-expanded' : ''}`;
+
+        const header = document.createElement('button');
+        header.type = 'button';
+        header.className = 'child-age-header';
+        header.setAttribute('aria-expanded', String(isExpanded));
+        header.innerHTML = `
+          <span class="child-age-label">Возраст ребёнка ${idx + 1}</span>
+          <span class="child-age-right">
+            <span>${formatChildAge(age)}</span>
+            <img src="${chevronSrc}" alt="" width="14" height="14" class="child-age-chevron" aria-hidden="true" />
+          </span>
+        `;
+        header.addEventListener('click', (e) => {
+          e.stopPropagation();
+          guestsState.expandedChildIdx = isExpanded ? null : idx;
+          renderGuests();
+          if (openKey === 'guests') requestAnimationFrame(() => positionPopup('guests'));
+        });
+
+        item.appendChild(header);
+
+        if (isExpanded) {
+          const picker = document.createElement('div');
+          picker.className = 'child-age-picker';
+
+          const hint = document.createElement('span');
+          hint.className = 'child-age-picker__hint';
+          hint.textContent = 'Выберите возраст (лет)';
+          picker.appendChild(hint);
+
+          const grid = document.createElement('div');
+          grid.className = 'child-age-grid';
+
+          for (let a = 0; a <= (limits.maxChildAge || 17); a++) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = `child-age-chip${age === a ? ' is-selected' : ''}`;
+            chip.textContent = a === 0 ? '<1' : String(a);
+            chip.setAttribute('aria-label', formatChildAge(a));
+            chip.addEventListener('click', (e) => {
+              e.stopPropagation();
+              guestsState.childrenAges[idx] = a;
+              guestsState.expandedChildIdx = null;
+              renderGuests();
+              syncFieldLabels();
+              if (openKey === 'guests') requestAnimationFrame(() => positionPopup('guests'));
+            });
+            grid.appendChild(chip);
+          }
+
+          picker.appendChild(grid);
+          item.appendChild(picker);
+        }
+
+        childrenAgesEl.appendChild(item);
+      });
+    };
+
+    // Triggers
+    datesTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPopupOpen(openKey === 'dates' ? null : 'dates');
     });
 
-    // Popover triggers (Guests & Category)
-    capsule.querySelectorAll<HTMLElement>('[data-dropdown-trigger]').forEach((trigger) => {
-      trigger.addEventListener('click', (event) => {
-        event.stopPropagation();
-        const host = trigger.closest<HTMLElement>('[data-dropdown-host]');
-        const panel = host?.querySelector<HTMLElement>('[data-dropdown-panel]');
-        if (!panel) return;
-        const willOpen = panel.hidden;
-        closeAllDropdowns(panel);
-        panel.hidden = !willOpen;
-        trigger.setAttribute('aria-expanded', String(willOpen));
-      });
+    guestsTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPopupOpen(openKey === 'guests' ? null : 'guests');
+    });
+
+    // Calendar mode switch & month nav
+    tabCheckIn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      calState.mode = 'checkIn';
+      renderCalendar();
+    });
+
+    tabCheckOut?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      calState.mode = 'checkOut';
+      renderCalendar();
+    });
+
+    prevMonthBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (calState.viewMonth === 0) {
+        calState.viewMonth = 11;
+        calState.viewYear -= 1;
+      } else {
+        calState.viewMonth -= 1;
+      }
+      renderCalendar();
+    });
+
+    nextMonthBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (calState.viewMonth === 11) {
+        calState.viewMonth = 0;
+        calState.viewYear += 1;
+      } else {
+        calState.viewMonth += 1;
+      }
+      renderCalendar();
     });
 
     // Guests steppers
-    capsule.querySelector<HTMLButtonElement>('[data-adults-dec]')?.addEventListener('click', (e) => {
+    adultsDecBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
-      state.adults = Math.max(1, state.adults - 1);
-      syncCapsulesUI();
-    });
-    capsule.querySelector<HTMLButtonElement>('[data-adults-inc]')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      state.adults = Math.min(8, state.adults + 1);
-      syncCapsulesUI();
-    });
-    capsule.querySelector<HTMLButtonElement>('[data-children-dec]')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      state.children = Math.max(0, state.children - 1);
-      syncCapsulesUI();
-    });
-    capsule.querySelector<HTMLButtonElement>('[data-children-inc]')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      state.children = Math.min(6, state.children + 1);
-      syncCapsulesUI();
+      if (guestsState.adults > limits.minAdults) {
+        guestsState.adults -= 1;
+        renderGuests();
+        syncFieldLabels();
+      }
     });
 
-    // Category options
-    capsule.querySelectorAll<HTMLElement>('[data-category-option]').forEach((option) => {
-      option.addEventListener('click', (e) => {
-        e.stopPropagation();
-        state.cabinId = option.dataset.categoryOption || '';
-        syncCapsulesUI();
-        closeAllDropdowns();
+    adultsIncBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const total = guestsState.adults + guestsState.childrenAges.length;
+      if (guestsState.adults < limits.maxAdults && total < limits.maxTotalGuests) {
+        guestsState.adults += 1;
+        renderGuests();
+        syncFieldLabels();
+      }
+    });
+
+    childrenDecBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (guestsState.childrenAges.length > 0) {
+        guestsState.childrenAges.pop();
+        if (
+          guestsState.expandedChildIdx !== null &&
+          guestsState.expandedChildIdx >= guestsState.childrenAges.length
+        ) {
+          guestsState.expandedChildIdx = null;
+        }
+        renderGuests();
+        syncFieldLabels();
+        if (openKey === 'guests') requestAnimationFrame(() => positionPopup('guests'));
+      }
+    });
+
+    childrenIncBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const total = guestsState.adults + guestsState.childrenAges.length;
+      if (guestsState.childrenAges.length < limits.maxChildren && total < limits.maxTotalGuests) {
+        const nextIdx = guestsState.childrenAges.length;
+        guestsState.childrenAges.push(null);
+        guestsState.expandedChildIdx = nextIdx;
+        renderGuests();
+        syncFieldLabels();
+        if (openKey === 'guests') requestAnimationFrame(() => positionPopup('guests'));
+      }
+    });
+
+    // Outside pointerdown & Escape close popups while preserving state
+    document.addEventListener('pointerdown', (e) => {
+      if (!openKey) return;
+      const target = e.target as HTMLElement | null;
+      if (!target || !form.contains(target)) {
+        setPopupOpen(null);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (openKey && e.key === 'Escape') {
+        e.preventDefault();
+        setPopupOpen(null);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (openKey) positionPopup(openKey);
+    });
+
+    // Submit
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!calState.checkIn) {
+        setPopupOpen('dates');
+        datesTrigger.classList.add('is-attention');
+        window.setTimeout(() => datesTrigger.classList.remove('is-attention'), 900);
+        return;
+      }
+      setPopupOpen(null);
+      onBookingSearchSubmit({
+        checkIn: calState.checkIn,
+        checkOut: calState.checkOut,
+        adults: guestsState.adults,
+        childrenAges: [...guestsState.childrenAges],
       });
     });
 
-    // Submit form
-    capsule.addEventListener('submit', (event) => {
-      event.preventDefault();
-      closeAllDropdowns();
-      void executeBookingFlow();
-    });
+    syncFieldLabels();
   });
-
-  window.addEventListener('totem:open-booking', (event) => {
-    const customEvent = event as CustomEvent<BookingRequestDetail>;
-    const detail = customEvent.detail ?? {};
-    if (detail.cabinId !== undefined) state.cabinId = detail.cabinId;
-    if (detail.checkIn) state.checkIn = detail.checkIn;
-    if (detail.checkOut) state.checkOut = detail.checkOut;
-    if (detail.adults) state.adults = detail.adults;
-    if (detail.children !== undefined) state.children = detail.children;
-    syncCapsulesUI();
-    void executeBookingFlow();
-  });
-
-  syncCapsulesUI();
 }

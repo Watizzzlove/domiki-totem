@@ -1,0 +1,353 @@
+---
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import Icon from '../Icon.astro';
+import { defaultContent } from '../../lib/content';
+import { phpBind } from '../../lib/php-bridge';
+
+const { site, informationPage } = defaultContent;
+
+const addressLabel = phpBind('site.addressLabel', site.addressLabel);
+const addressFull = phpBind('site.addressFull', site.addressFull);
+const workingHoursLabel = phpBind('site.workingHoursLabel', site.workingHoursLabel);
+const adminHours = phpBind('site.adminHours', site.adminHours);
+const checkInOutHours = phpBind('site.checkInOutHours', site.checkInOutHours);
+const responseHint = phpBind('site.responseTimeHint', site.responseTimeHint);
+const phoneDisplay = phpBind('site.phoneDisplay', site.phoneDisplay);
+const phoneHref = phpBind('site.phoneHref', site.phoneHref, 'url');
+const email = phpBind('site.email', site.email);
+const tgUrl = site.messengers.telegramUrl?.trim();
+const waUrl = site.messengers.whatsappUrl?.trim();
+const hasMessengers = Boolean(tgUrl || waUrl);
+const mapEmbedUrl = site.yandex.mapEmbedUrl?.trim();
+const mapPlaceholder = phpBind('site.yandex.mapPlaceholderText', site.yandex.mapPlaceholderText);
+---
+
+<section id="contacts" class="contacts-section">
+  <Heading
+    titleLine1={informationPage.contactsHeading}
+    titleLine1Bind="informationPage.contactsHeading"
+    layout="stack"
+    theme="dark"
+    titleTone="wood"
+  />
+
+  <div class="contacts-columns">
+    <div class="contacts-details">
+      <div class="contacts-info-groups">
+        <div class="contacts-group">
+          <h3 class="contacts-group__label" set:html={addressLabel} />
+          <p class="contacts-group__value" set:html={addressFull} />
+        </div>
+
+        <div class="contacts-group">
+          <h3 class="contacts-group__label" set:html={workingHoursLabel} />
+          <div class="contacts-group__lines">
+            <p class="contacts-group__value" set:html={adminHours} />
+            <p class="contacts-group__value" set:html={checkInOutHours} />
+          </div>
+        </div>
+      </div>
+
+      <div class="contacts-card">
+        <div class="contacts-card__phone-block">
+          <p class="contacts-card__hint" set:html={responseHint} />
+          <a href={phoneHref} class="contacts-card__phone" set:html={phoneDisplay} />
+        </div>
+
+        <a href={`mailto:${site.email}`} class="contacts-card__email" set:html={email} />
+
+        <div class="contacts-card__actions">
+          {hasMessengers && (
+            <div class="contacts-card__messengers">
+              {tgUrl && (
+                <a
+                  href={phpBind('site.messengers.telegramUrl', tgUrl, 'url')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="messenger-link"
+                  aria-label="Написать в Telegram"
+                >
+                  <Icon name="telegram-brand" size={41} class="messenger-link__icon" />
+                </a>
+              )}
+              {waUrl && (
+                <a
+                  href={phpBind('site.messengers.whatsappUrl', waUrl, 'url')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="messenger-link"
+                  aria-label="Написать в WhatsApp"
+                >
+                  <Icon name="whatsapp-brand" size={41} class="messenger-link__icon" />
+                </a>
+              )}
+            </div>
+          )}
+
+          <Button
+            variant="accent"
+            label={informationPage.contactsCtaLabel}
+            bindPath="informationPage.contactsCtaLabel"
+            bookingAction="booking-open"
+            class="contacts-card__cta"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class:list={['contacts-map', { 'contacts-map--placeholder': !mapEmbedUrl }]}>
+      {mapEmbedUrl ? (
+        <iframe
+          src={mapEmbedUrl}
+          title="База отдыха «ТОТЕМ» на Яндекс.Картах"
+          class="contacts-map__iframe"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+        />
+      ) : (
+        <div class="contacts-map__fallback">
+          <Icon name="yandex-map-placeholder" size={72} class="contacts-map__icon" />
+          <p class="contacts-map__placeholder-text" set:html={mapPlaceholder} />
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts-section {
+    background-color: var(--totem-beige-light);
+    padding: 9.4rem var(--container-px) 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    width: 100%;
+  }
+
+  .contacts-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    width: 100%;
+  }
+
+  .contacts-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    width: 100%;
+  }
+
+  .contacts-info-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .contacts-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .contacts-group__label {
+    font-weight: 400;
+    font-size: var(--fs-label-lg);
+    line-height: var(--lh-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    color: var(--totem-spruce);
+  }
+
+  .contacts-group__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .contacts-group__value {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-moss);
+  }
+
+  .contacts-card {
+    background-color: var(--totem-white);
+    border-radius: var(--radius-panel);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  .contacts-card__phone-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .contacts-card__hint {
+    font-size: var(--fs-label-sm);
+    line-height: var(--lh-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    color: var(--totem-moss);
+    text-transform: uppercase;
+  }
+
+  .contacts-card__phone {
+    font-size: var(--fs-contact);
+    line-height: var(--lh-contact);
+    color: var(--totem-spruce);
+    white-space: nowrap;
+  }
+
+  .contacts-card__email {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-coniferous);
+    align-self: flex-start;
+  }
+
+  .contacts-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    width: 100%;
+    padding-top: 0.4rem;
+  }
+
+  .contacts-card__messengers {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  .messenger-link {
+    display: inline-flex;
+    width: 4.1rem;
+    height: 4.1rem;
+    flex-shrink: 0;
+    transition: transform 200ms var(--ease-out-expo), opacity 200ms ease;
+  }
+
+  .messenger-link__icon {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .messenger-link:hover {
+      transform: translateY(-0.2rem);
+      opacity: 0.88;
+    }
+
+    .contacts-card__phone:hover,
+    .contacts-card__email:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3rem;
+    }
+  }
+
+  .contacts-map {
+    width: 100%;
+    min-height: 32rem;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-color: var(--totem-soft-coniferous);
+    position: relative;
+  }
+
+  .contacts-map__iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 32rem;
+    border: 0;
+    display: block;
+  }
+
+  .contacts-map__fallback {
+    width: 100%;
+    height: 100%;
+    min-height: 32rem;
+    padding: 3.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+    text-align: center;
+  }
+
+  .contacts-map__icon {
+    width: 7.2rem;
+    height: 7.2rem;
+  }
+
+  .contacts-map__placeholder-text {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-spruce);
+  }
+
+  @media (min-width: 640px) {
+    .contacts-section {
+      padding: 11.6rem var(--container-px) 4.8rem;
+      gap: 3.2rem;
+    }
+
+    .contacts-columns {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 2.4rem;
+    }
+
+    .contacts-details {
+      width: 34rem;
+      flex-shrink: 0;
+      gap: 2.8rem;
+    }
+
+    .contacts-map {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 38rem;
+    }
+
+    .contacts-map__iframe {
+      min-height: 38rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contacts-section {
+      padding: 15.1rem var(--container-px) 6.4rem;
+      gap: 3.2rem;
+    }
+
+    .contacts-columns {
+      gap: 4.8rem;
+    }
+
+    .contacts-details {
+      width: 41.6rem;
+      gap: 4.8rem;
+    }
+
+    .contacts-info-groups {
+      gap: 3.2rem;
+    }
+
+    .contacts-card {
+      padding: 2.4rem;
+    }
+
+    .contacts-map,
+    .contacts-map__iframe {
+      min-height: 44.8rem;
+    }
+  }
+</style>

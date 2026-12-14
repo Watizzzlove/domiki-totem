@@ -8,20 +8,20 @@ import TerritoryMap from '../components/TerritoryMap.astro';
 import Footer from '../components/Footer.astro';
 import { defaultContent } from '../lib/content';
 
-const { seo } = defaultContent;
+const { seo } = defaultContent.homePage;
 ---
 
 <BaseLayout
   page="main"
-  title={seo.main.title}
-  description={seo.main.description}
-  ogTitle={seo.main.ogTitle}
-  ogDescription={seo.main.ogDescription}
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
   canonicalPath="/"
-  titleBind="seo.main.title"
-  descriptionBind="seo.main.description"
-  ogTitleBind="seo.main.ogTitle"
-  ogDescriptionBind="seo.main.ogDescription"
+  titleBind="homePage.seo.title"
+  descriptionBind="homePage.seo.description"
+  ogTitleBind="homePage.seo.ogTitle"
+  ogDescriptionBind="homePage.seo.ogDescription"
 >
   <Navigation activePage="home" />
   <main>

@@ -5,25 +5,41 @@ import { phpBind } from '../lib/php-bridge';
 import { withBase } from '../lib/base';
 
 export interface Props {
-  activePage: 'home' | 'territory';
+  activePage: 'home' | 'cabins' | 'territory' | 'information';
 }
 
 const { activePage } = Astro.props;
-const { site, homePage } = defaultContent;
+const { site } = defaultContent;
 
-const ctaTitle = phpBind('homePage.footerCtaTitle', homePage.footerCtaTitle);
+const ctaTitle = phpBind('site.footerCta.title', site.footerCta.title);
 const phoneDisplay = phpBind('site.phoneDisplay', site.phoneDisplay);
 const phoneHref = phpBind('site.phoneHref', site.phoneHref, 'url');
 const email = phpBind('site.email', site.email);
-const emailHref = phpBind('site.email', site.email);
-const workingHours = phpBind('site.workingHours', site.workingHours);
-const legalName = phpBind('site.legalName', site.legalName);
-const inn = phpBind('site.inn', site.inn);
-const copyright = phpBind('site.copyright', site.copyright);
-const studioCredit = phpBind('site.studioCredit', site.studioCredit);
+const workingHoursFooterLabel = phpBind('site.workingHoursFooterLabel', site.workingHoursFooterLabel);
+const workingHoursFooter = phpBind('site.workingHoursFooter', site.workingHoursFooter);
+const orgDataLabel = phpBind('site.orgDataLabel', site.orgDataLabel);
+const owner = phpBind('site.legal.owner', site.legal.owner);
+const inn = phpBind('site.legal.inn', site.legal.inn);
+const copyright = phpBind('site.legal.copyright', site.legal.copyright);
+const studioCredit = phpBind('site.legal.studioCredit', site.legal.studioCredit);
+const privacyPolicyLabel = phpBind('site.legal.privacyPolicyLabel', site.legal.privacyPolicyLabel);
+const privacyPolicyUrl = phpBind('site.legal.privacyPolicyUrl', site.legal.privacyPolicyUrl, 'url');
+const brandWordmark = phpBind('site.brand', site.brand);
+const pineSrc = phpBind('site.decorImages.pineBranchFooter.src', site.decorImages.pineBranchFooter.src, 'url');
 
-const cabinsHref = activePage === 'home' ? '#cabins' : withBase('/#cabins');
-const territoryHref = withBase('/territory/');
+const footerLinks = site.footerLinks.map((link, idx) => {
+  const resolved =
+    link.href === '/#cabins' && activePage === 'home'
+      ? '#cabins'
+      : link.href.startsWith('/information/#') && activePage === 'information'
+        ? link.href.replace('/information/', '')
+        : withBase(link.href);
+  return {
+    ...link,
+    idx,
+    href: resolved,
+  };
+});
 ---
 
 <footer id="footer" class="site-footer" data-reveal-footer>
@@ -32,9 +48,9 @@ const territoryHref = withBase('/territory/');
       <p class="site-footer__cta-title" set:html={ctaTitle} />
       <Button
         variant="dark"
-        label={homePage.footerCtaButton}
-        bindPath="homePage.footerCtaButton"
-        action="open-booking"
+        label={site.footerCta.buttonLabel}
+        bindPath="site.footerCta.buttonLabel"
+        href={activePage === 'home' ? '#cabins' : withBase('/#cabins')}
         class="site-footer__cta-btn"
       />
     </div>
@@ -47,17 +63,17 @@ const territoryHref = withBase('/territory/');
 
         <div class="site-footer__contacts">
           <a href={phoneHref} class="site-footer__phone" set:html={phoneDisplay} />
-          <a href={`mailto:${emailHref}`} class="site-footer__email" set:html={email} />
+          <a href={`mailto:${site.email}`} class="site-footer__email" set:html={email} />
         </div>
 
         <div class="site-footer__meta">
           <div class="site-footer__meta-group">
-            <span class="site-footer__meta-label">Время работы:</span>
-            <span class="site-footer__meta-value" set:html={workingHours} />
+            <span class="site-footer__meta-label" set:html={workingHoursFooterLabel} />
+            <span class="site-footer__meta-value" set:html={workingHoursFooter} />
           </div>
           <div class="site-footer__meta-group">
-            <span class="site-footer__meta-label">Данные организации</span>
-            <span class="site-footer__meta-value" set:html={legalName} />
+            <span class="site-footer__meta-label" set:html={orgDataLabel} />
+            <span class="site-footer__meta-value" set:html={owner} />
             <span class="site-footer__meta-value">ИНН: <span set:html={inn} /></span>
           </div>
         </div>
@@ -65,35 +81,41 @@ const territoryHref = withBase('/territory/');
 
       <div class="site-footer__nav-row">
         <nav class="site-footer__nav" aria-label="Навигация в подвале">
-          <a href={cabinsHref} class="site-footer__nav-link">домики</a>
-          <a href={territoryHref} class="site-footer__nav-link">территория</a>
-          <button type="button" class="site-footer__nav-link" data-open-legal="docs">документы</button>
-          <a href="#footer" class="site-footer__nav-link">контакты</a>
+          {footerLinks.map((link) => (
+            <a
+              href={link.href}
+              class="site-footer__nav-link"
+              set:html={phpBind(`site.footerLinks.${link.idx}.label`, link.label)}
+            />
+          ))}
         </nav>
       </div>
 
       <img
-        src={withBase('/assets/photos/decor-pine-footer.webp')}
+        src={pineSrc}
         alt=""
         aria-hidden="true"
         class="site-footer__decor-pine"
         width="225"
         height="150"
-        loading="lazy"
         decoding="async"
       />
     </div>
   </div>
 
   <div class="site-footer__bottom" data-footer-bottom>
-    <p class="site-footer__wordmark" aria-hidden="true">ТОТЕМ</p>
+    <p class="site-footer__wordmark" aria-hidden="true" set:html={brandWordmark} />
 
     <div class="site-footer__legal-bar">
       <div class="site-footer__legal-inner">
         <span class="site-footer__legal-text" set:html={copyright} />
-        <button type="button" class="site-footer__legal-link" data-open-legal="privacy">
-          Политика обработки персональных данных
-        </button>
+        <a
+          href={privacyPolicyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="site-footer__legal-link"
+          set:html={privacyPolicyLabel}
+        />
         <div class="site-footer__credit">
           <span class="site-footer__legal-text" set:html={studioCredit} />
           <img
@@ -101,7 +123,6 @@ const territoryHref = withBase('/territory/');
             alt="KUPTSOFT ATELIER"
             width="33"
             height="31"
-            loading="lazy"
           />
         </div>
       </div>
@@ -120,9 +141,9 @@ const territoryHref = withBase('/territory/');
   }
 
   .site-footer__card {
-    background-color: var(--totem-beige-light);
+    background-color: var(--totem-white);
     border-radius: 0 0 3.2rem 3.2rem;
-    padding: 4.8rem 1.6rem 2.4rem;
+    padding: 4.8rem 1.2rem 2.4rem;
     display: flex;
     flex-direction: column;
     gap: 3.2rem;
@@ -189,14 +210,14 @@ const territoryHref = withBase('/territory/');
 
   .site-footer__phone {
     font-size: var(--fs-contact);
-    line-height: 1.3;
+    line-height: var(--lh-contact);
     color: var(--totem-wood);
   }
 
   .site-footer__email {
     font-size: var(--fs-label-lg);
+    line-height: var(--lh-label-lg);
     letter-spacing: var(--ls-label-lg);
-    line-height: 1.2;
     color: var(--totem-moss);
   }
 
@@ -205,7 +226,6 @@ const territoryHref = withBase('/territory/');
     flex-direction: row;
     align-items: flex-start;
     gap: 4.8rem;
-    filter: drop-shadow(0 1rem 1.5rem rgba(18, 30, 23, 0.13));
   }
 
   .site-footer__meta-group {
@@ -215,14 +235,14 @@ const territoryHref = withBase('/territory/');
     gap: 0.4rem;
     font-size: var(--fs-label-sm);
     letter-spacing: var(--ls-label-sm);
-    line-height: 1.2;
+    line-height: var(--lh-label-sm);
     text-transform: uppercase;
     white-space: nowrap;
   }
 
   .site-footer__meta-label {
     color: var(--totem-moss);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.2rem;
   }
 
   .site-footer__meta-value {
@@ -235,13 +255,12 @@ const territoryHref = withBase('/territory/');
     justify-content: center;
     align-items: center;
     gap: 1.2rem 1.6rem;
-    filter: drop-shadow(0 1rem 1.5rem rgba(18, 30, 23, 0.13));
   }
 
   .site-footer__nav-link {
     font-size: var(--fs-label-sm);
     letter-spacing: var(--ls-label-sm);
-    line-height: 1.2;
+    line-height: var(--lh-label-sm);
     color: var(--totem-spruce);
     text-transform: uppercase;
     text-decoration: underline;
@@ -282,9 +301,8 @@ const territoryHref = withBase('/territory/');
 
   .site-footer__wordmark {
     font-size: var(--fs-wordmark);
-    line-height: 0.73;
+    line-height: var(--lh-wordmark);
     letter-spacing: var(--ls-wordmark);
-    /* Compensate trailing CSS letter-spacing so TOTEM stays optically centered */
     padding-left: var(--ls-wordmark);
     color: var(--totem-blur-coniferous);
     text-transform: uppercase;
@@ -302,14 +320,14 @@ const territoryHref = withBase('/territory/');
     flex-direction: column;
     align-items: flex-start;
     gap: 0.8rem;
-    padding: 1.2rem 1.6rem 1.6rem;
+    padding: 1.2rem 1.2rem 1.6rem;
   }
 
   .site-footer__legal-text,
   .site-footer__legal-link {
     font-size: var(--fs-label-sm);
     letter-spacing: var(--ls-label-sm);
-    line-height: 1.2;
+    line-height: var(--lh-label-sm);
     color: var(--totem-soft-coniferous);
     text-transform: uppercase;
     white-space: nowrap;
@@ -333,7 +351,7 @@ const territoryHref = withBase('/territory/');
 
   @media (min-width: 640px) {
     .site-footer__card {
-      padding: 7.2rem 2.4rem 2.4rem;
+      padding: 7.2rem 1.6rem 2.4rem;
       gap: 4.8rem;
     }
 
@@ -391,7 +409,7 @@ const territoryHref = withBase('/territory/');
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      padding: 1.2rem 2.4rem;
+      padding: 1.2rem 1.6rem;
     }
 
     .site-footer__credit {

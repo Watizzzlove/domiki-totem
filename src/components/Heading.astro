@@ -4,12 +4,13 @@ import { phpBind } from '../lib/php-bridge';
 export interface Props {
   titleLine1: string;
   titleLine2?: string;
-  description: string;
+  description?: string;
   titleLine1Bind?: string;
   titleLine2Bind?: string;
   descriptionBind?: string;
   layout?: 'split' | 'stack';
   theme?: 'dark' | 'light';
+  titleTone?: 'wood' | 'coniferous';
   class?: string;
 }
 
@@ -22,20 +23,30 @@ const {
   descriptionBind,
   layout = 'split',
   theme = 'dark',
+  titleTone = 'wood',
   class: extraClass = '',
 } = Astro.props;
 
 const line1Html = titleLine1Bind ? phpBind(titleLine1Bind, titleLine1) : titleLine1;
 const line2Html = titleLine2 ? (titleLine2Bind ? phpBind(titleLine2Bind, titleLine2) : titleLine2) : '';
-const descHtml = descriptionBind ? phpBind(descriptionBind, description) : description;
+const descHtml = description ? (descriptionBind ? phpBind(descriptionBind, description) : description) : '';
 ---
 
-<div class:list={['totem-heading', `totem-heading--${layout}`, `totem-heading--${theme}`, extraClass]}>
+<div
+  class:list={[
+    'totem-heading',
+    `totem-heading--${layout}`,
+    `totem-heading--${theme}`,
+    theme === 'dark' ? `totem-heading--tone-${titleTone}` : '',
+    { 'totem-heading--title-only': !descHtml },
+    extraClass,
+  ]}
+>
   <h2 class="totem-heading__title">
     <span class="totem-heading__line" set:html={line1Html} />
     {line2Html && <span class="totem-heading__line" set:html={line2Html} />}
   </h2>
-  <p class="totem-heading__desc" set:html={descHtml} />
+  {descHtml && <p class="totem-heading__desc" set:html={descHtml} />}
 </div>
 
 <style>
@@ -44,7 +55,7 @@ const descHtml = descriptionBind ? phpBind(descriptionBind, description) : descr
     flex-direction: column;
     gap: 1.2rem;
     width: 100%;
-    padding-inline: 0.4rem;
+    padding-inline: 0;
   }
 
   .totem-heading__title {
@@ -67,8 +78,12 @@ const descHtml = descriptionBind ? phpBind(descriptionBind, description) : descr
     line-height: var(--lh-p-big);
   }
 
-  .totem-heading--dark .totem-heading__title {
+  .totem-heading--dark.totem-heading--tone-wood .totem-heading__title {
     color: var(--totem-wood);
+  }
+
+  .totem-heading--dark.totem-heading--tone-coniferous .totem-heading__title {
+    color: var(--totem-coniferous);
   }
 
   .totem-heading--dark .totem-heading__desc {
@@ -85,11 +100,10 @@ const descHtml = descriptionBind ? phpBind(descriptionBind, description) : descr
 
   @media (min-width: 640px) {
     .totem-heading {
-      padding-inline: 0.8rem;
       gap: 1.6rem;
     }
 
-    .totem-heading--split {
+    .totem-heading--split:not(.totem-heading--title-only) {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2.4rem;
@@ -98,12 +112,7 @@ const descHtml = descriptionBind ? phpBind(descriptionBind, description) : descr
   }
 
   @media (min-width: 1024px) {
-    .totem-heading--split {
-      padding-inline: 3.2rem;
-    }
-
     .totem-heading--stack {
-      padding-inline: 1.2rem;
       gap: 2.4rem;
     }
   }

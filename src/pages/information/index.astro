@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import ContactsSection from '../../components/information/ContactsSection.astro';
+import DocumentsSection from '../../components/information/DocumentsSection.astro';
+import ReviewsSection from '../../components/information/ReviewsSection.astro';
+import Footer from '../../components/Footer.astro';
+import { defaultContent } from '../../lib/content';
+
+const { seo } = defaultContent.informationPage;
+---
+
+<BaseLayout
+  page="information"
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  canonicalPath="/information/"
+  titleBind="informationPage.seo.title"
+  descriptionBind="informationPage.seo.description"
+  ogTitleBind="informationPage.seo.ogTitle"
+  ogDescriptionBind="informationPage.seo.ogDescription"
+>
+  <Navigation activePage="information" />
+  <main>
+    <ContactsSection />
+    <DocumentsSection />
+    <ReviewsSection />
+  </main>
+  <Footer activePage="information" />
+</BaseLayout>

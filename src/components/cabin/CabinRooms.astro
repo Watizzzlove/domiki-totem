@@ -1,0 +1,123 @@
+---
+import BaseElementCard from '../BaseElementCard.astro';
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import { defaultContent, type CabinItem } from '../../lib/content';
+
+export interface Props {
+  cabin: CabinItem;
+  cabinIdx: number;
+}
+
+const { cabin, cabinIdx } = Astro.props;
+const { booking } = defaultContent;
+const rooms = cabin.rooms ?? [];
+const headingTitle = cabin.roomsSectionHeading || 'ПОДРОБНЕЕ О ДОМИКЕ';
+const headingDesc = cabin.roomsSectionDescription || '';
+---
+
+{rooms.length > 0 && (
+  <section id="room-details" class="room-details-section">
+    <div class="heading-wrapper">
+      <Heading
+        titleLine1={headingTitle}
+        description={headingDesc}
+        titleLine1Bind={`cabins.${cabinIdx}.roomsSectionHeading`}
+        descriptionBind={headingDesc ? `cabins.${cabinIdx}.roomsSectionDescription` : undefined}
+        layout="split"
+        theme="dark"
+        titleTone="coniferous"
+      />
+    </div>
+
+    <div class="room-details-list">
+      {rooms.map((room, rIdx) => (
+        <BaseElementCard
+          id={`room-${room.id}`}
+          theme="light"
+          title={room.title}
+          photos={room.photos}
+          emptyPhotoText={room.emptyPhotoText}
+          features={room.features}
+          bindPrefix={`cabins.${cabinIdx}.rooms.${rIdx}`}
+        />
+      ))}
+    </div>
+
+    <div class="room-details-cta">
+      <Button
+        variant="dark"
+        label={booking.labels.cabinBookButton}
+        bindPath="booking.labels.cabinBookButton"
+        bookingAction="cabin-direct"
+        bnovoRoomId={cabin.bnovoRoomId}
+        cabinId={cabin.id}
+        class="room-details-cta__btn"
+      />
+    </div>
+  </section>
+)}
+
+<style>
+  .room-details-section {
+    background-color: var(--totem-white);
+    padding: 4rem var(--container-px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3.2rem;
+    width: 100%;
+  }
+
+  .heading-wrapper {
+    width: 100%;
+  }
+
+  .room-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    width: 100%;
+  }
+
+  .room-details-cta {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  :global(.room-details-cta__btn) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media (min-width: 640px) {
+    .room-details-section {
+      padding: 4.8rem var(--container-px);
+      gap: 4rem;
+    }
+
+    :global(.room-details-cta__btn) {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .room-details-section {
+      padding: 6.4rem 3.2rem 6.4rem 0;
+      gap: 6.4rem;
+    }
+
+    .heading-wrapper {
+      padding-left: 3.2rem;
+    }
+
+    .room-details-list {
+      gap: 3.2rem;
+    }
+
+    .room-details-cta {
+      padding-left: 3.2rem;
+    }
+  }
+</style>

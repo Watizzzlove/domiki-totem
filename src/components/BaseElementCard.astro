@@ -1,0 +1,568 @@
+---
+import Icon from './Icon.astro';
+import type { IconType, MediaAsset } from '../lib/content';
+import { phpBind } from '../lib/php-bridge';
+
+export interface Props {
+  id?: string;
+  theme: 'dark' | 'light';
+  title: string;
+  description?: string;
+  photos: MediaAsset[];
+  emptyPhotoText?: string;
+  metrics?: Array<{ value: string; label: string }>;
+  termsTitle?: string;
+  termsIcon?: IconType;
+  termsBody?: string;
+  features?: Array<{ icon: IconType; text: string }>;
+  bindPrefix?: string;
+  class?: string;
+}
+
+const {
+  id,
+  theme,
+  title,
+  description,
+  photos,
+  emptyPhotoText = 'Фото пока недоступно',
+  metrics = [],
+  termsTitle,
+  termsIcon,
+  termsBody,
+  features = [],
+  bindPrefix,
+  class: extraClass = '',
+} = Astro.props;
+
+const hasSlider = photos.length > 1;
+const hasMetrics = theme === 'dark' && metrics.length > 0;
+---
+
+<article id={id} class:list={['base-el', `base-el--${theme}`, extraClass]}>
+  <div class="base-el__photo-box" data-photo-slider={hasSlider ? '' : undefined}>
+    {photos.length > 0 ? (
+      <div class="base-el__track" data-photo-track>
+        {photos.map((photo, pIdx) => (
+          <div class="base-el__slide skeleton-surface" data-photo-slide>
+            <img
+              src={bindPrefix ? phpBind(`${bindPrefix}.photos.${pIdx}.src`, photo.src, 'url') : photo.src}
+              alt={bindPrefix ? phpBind(`${bindPrefix}.photos.${pIdx}.alt`, photo.alt, 'attr') : photo.alt}
+              class="base-el__img"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="base-el__empty">
+        <p class="base-el__empty-text">{emptyPhotoText}</p>
+      </div>
+    )}
+
+    {hasSlider && (
+      <>
+        <div class="base-el__arrows">
+          <button
+            type="button"
+            class="base-el__arrow base-el__arrow--prev glass-uniform-16"
+            data-photo-prev
+            aria-label="Предыдущее фото"
+          >
+            <Icon name="chevron_down" theme="light" size={20} class="base-el__arrow-icon base-el__arrow-icon--prev" />
+          </button>
+          <button
+            type="button"
+            class="base-el__arrow base-el__arrow--next glass-uniform-16"
+            data-photo-next
+            aria-label="Следующее фото"
+          >
+            <Icon name="chevron_down" theme="light" size={20} class="base-el__arrow-icon base-el__arrow-icon--next" />
+          </button>
+        </div>
+
+        <div class="base-el__counter glass-uniform-16" data-photo-counter aria-live="polite">
+          1 / {photos.length}
+        </div>
+      </>
+    )}
+
+    {hasMetrics && (
+      <div class="base-el__metrics">
+        {metrics.slice(0, 2).map((metric, mIdx) => (
+          <div class="base-el__metric glass-uniform-16">
+            <p
+              class="base-el__metric-val"
+              set:html={bindPrefix ? phpBind(`${bindPrefix}.metrics.${mIdx}.value`, metric.value) : metric.value}
+            />
+            <p
+              class="base-el__metric-lbl"
+              set:html={bindPrefix ? phpBind(`${bindPrefix}.metrics.${mIdx}.label`, metric.label) : metric.label}
+            />
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+
+  {theme === 'dark' ? (
+    <div class="base-el__copy base-el__copy--dark">
+      <div class="base-el__head">
+        <h3
+          class="base-el__title base-el__title--dark"
+          set:html={bindPrefix ? phpBind(`${bindPrefix}.title`, title) : title}
+        />
+        {description && (
+          <p
+            class="base-el__desc"
+            set:html={bindPrefix ? phpBind(`${bindPrefix}.description`, description) : description}
+          />
+        )}
+      </div>
+
+      {termsBody && (
+        <div class="base-el__terms">
+          <div class="base-el__terms-head">
+            {termsIcon && <Icon name={termsIcon} theme="light" size={28} class="base-el__terms-icon" />}
+            {termsTitle && (
+              <span
+                class="base-el__terms-title"
+                set:html={bindPrefix ? phpBind(`${bindPrefix}.termsTitle`, termsTitle) : termsTitle}
+              />
+            )}
+          </div>
+          <p
+            class="base-el__terms-body"
+            set:html={bindPrefix ? phpBind(`${bindPrefix}.termsBody`, termsBody) : termsBody}
+          />
+        </div>
+      )}
+    </div>
+  ) : (
+    <div class="base-el__copy base-el__copy--light">
+      <div class="base-el__room-title-row">
+        <h3
+          class="base-el__title base-el__title--light"
+          set:html={bindPrefix ? phpBind(`${bindPrefix}.title`, title) : title}
+        />
+      </div>
+
+      {features.length > 0 && (
+        <ul class="base-el__features">
+          {features.map((feat, fIdx) => (
+            <li class="base-el__feature">
+              <Icon name={feat.icon} theme="dark" size={36} class="base-el__feature-icon" />
+              <span
+                class="base-el__feature-text"
+                set:html={bindPrefix ? phpBind(`${bindPrefix}.features.${fIdx}.text`, feat.text) : feat.text}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )}
+</article>
+
+<style>
+  .base-el {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .base-el--dark {
+    background-color: var(--totem-coniferous);
+    border-radius: var(--radius-card);
+  }
+
+  .base-el--light {
+    background-color: var(--totem-beige-light);
+    border-radius: 1.8rem;
+  }
+
+  .base-el__photo-box {
+    position: relative;
+    width: 100%;
+    height: 26rem;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .base-el--light .base-el__photo-box {
+    height: 23.2rem;
+    background-color: var(--totem-beige-light);
+  }
+
+  .base-el__track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+
+  .base-el__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .base-el__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+  }
+
+  .base-el__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .base-el__empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.4rem;
+    background-color: var(--totem-beige-light);
+    border-bottom: max(1px, 0.1rem) solid var(--totem-soft-coniferous);
+  }
+
+  .base-el__empty-text {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-coniferous);
+    text-align: center;
+  }
+
+  .base-el__arrows {
+    position: absolute;
+    inset-inline: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .base-el__arrow {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background-color: var(--totem-spruce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    transition: background-color 180ms ease, opacity 180ms ease;
+  }
+
+  .base-el__arrow:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .base-el__arrow:hover {
+      background-color: var(--totem-moss);
+    }
+  }
+
+  .base-el__arrow-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .base-el__arrow-icon--prev {
+    transform: rotate(90deg);
+  }
+
+  .base-el__arrow-icon--next {
+    transform: rotate(-90deg);
+  }
+
+  .base-el__counter {
+    position: absolute;
+    left: 50%;
+    bottom: 1.2rem;
+    transform: translateX(-50%);
+    min-width: 5rem;
+    height: 2.6rem;
+    padding-inline: 1rem;
+    border-radius: 3.2rem;
+    background-color: var(--totem-blur-img-darker);
+    color: var(--totem-white);
+    font-size: var(--fs-label-sm);
+    line-height: var(--lh-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .base-el--dark .base-el__counter {
+    top: 1.2rem;
+    bottom: auto;
+  }
+
+  .base-el__metrics {
+    position: absolute;
+    left: 1.2rem;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .base-el__metric {
+    background-color: var(--totem-blur-transparent);
+    border-radius: var(--radius-card);
+    padding: 1rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    text-align: center;
+  }
+
+  .base-el__metric-val {
+    font-size: var(--fs-label-lg);
+    line-height: var(--lh-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  .base-el__metric-lbl {
+    font-size: var(--fs-label-sm);
+    line-height: var(--lh-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    color: var(--totem-beige-light);
+    text-transform: uppercase;
+  }
+
+  /* Copy column */
+  .base-el__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 1.6rem;
+    gap: 2rem;
+  }
+
+  .base-el__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .base-el__title {
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+    text-transform: uppercase;
+  }
+
+  .base-el__title--dark {
+    color: var(--totem-white);
+  }
+
+  .base-el__title--light {
+    color: var(--totem-wood);
+  }
+
+  .base-el__desc {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-soft-coniferous);
+  }
+
+  .base-el__terms {
+    border-top: max(1px, 0.1rem) solid var(--totem-moss);
+    padding: 1.2rem 1.6rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .base-el__terms-head {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .base-el__terms-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    flex-shrink: 0;
+  }
+
+  .base-el__terms-title {
+    font-size: var(--fs-label-lg);
+    line-height: var(--lh-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  .base-el__terms-body {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-soft-coniferous);
+  }
+
+  /* Light theme room features */
+  .base-el__room-title-row {
+    width: 100%;
+    padding-bottom: 0.8rem;
+    border-bottom: max(1px, 0.1rem) solid var(--totem-soft-coniferous);
+  }
+
+  .base-el__features {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .base-el__feature {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .base-el__feature-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    flex-shrink: 0;
+  }
+
+  .base-el__feature-text {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-coniferous);
+  }
+
+  /* Tablet >= 640px */
+  @media (min-width: 640px) {
+    .base-el {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 2rem;
+    }
+
+    .base-el--dark {
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    }
+
+    .base-el--light {
+      border-radius: 1.8rem;
+    }
+
+    .base-el__photo-box,
+    .base-el--light .base-el__photo-box {
+      height: auto;
+      min-height: 29rem;
+      aspect-ratio: 732 / 500;
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    }
+
+    .base-el--light .base-el__photo-box {
+      border-radius: 1.8rem 0 0 1.8rem;
+    }
+
+    .base-el__empty {
+      border-bottom: 0;
+      border-right: max(1px, 0.1rem) solid var(--totem-soft-coniferous);
+    }
+
+    .base-el__copy {
+      padding: 2.4rem 2.4rem 2.4rem 0;
+      gap: 2rem;
+    }
+
+    .base-el__metrics {
+      gap: 1.2rem;
+    }
+
+    .base-el__metric {
+      padding: 1.2rem;
+    }
+
+    .base-el__feature-icon {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+  /* Desktop >= 1024px */
+  @media (min-width: 1024px) {
+    .base-el {
+      gap: 3.2rem;
+    }
+
+    .base-el--light {
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    }
+
+    .base-el--light .base-el__photo-box {
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    }
+
+    .base-el__photo-box,
+    .base-el--light .base-el__photo-box {
+      min-height: 47rem;
+    }
+
+    .base-el__metrics {
+      gap: 1.6rem;
+    }
+
+    .base-el__metric {
+      padding: 1.6rem;
+    }
+
+    .base-el__copy {
+      padding: 3.2rem 3.2rem 3.2rem 0;
+      gap: 3.2rem;
+    }
+
+    .base-el__terms {
+      padding: 1.2rem 2.4rem;
+      gap: 1.2rem;
+    }
+
+    .base-el__terms-icon {
+      width: 2.8rem;
+      height: 2.8rem;
+    }
+
+    .base-el__features {
+      gap: 1.2rem;
+    }
+
+    .base-el__feature {
+      gap: 1.6rem;
+    }
+
+    .base-el__feature-icon {
+      width: 3.6rem;
+      height: 3.6rem;
+    }
+  }
+</style>

@@ -1,10 +1,5 @@
-import {
-  dispatchBookingOpen,
-  dispatchCabinModalOpen,
-  dispatchLegalModalOpen,
-  focusFirstInteractive,
-  trapFocusInModal,
-} from './runtime';
+import { focusFirstInteractive, trapFocusInModal } from './runtime';
+import { onCabinBookClick, openGeneralBooking } from './booking';
 import { scrollToTarget } from './smooth-scroll';
 import { withBase } from '../lib/base';
 
@@ -55,9 +50,7 @@ function initBurgerMenu(): void {
   openBtn.addEventListener('click', () => (isOpen ? close() : open()));
   closeBtns.forEach((btn) => btn.addEventListener('click', close));
   navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      close();
-    });
+    link.addEventListener('click', () => close());
   });
 
   document.addEventListener('keydown', (e) => {
@@ -76,8 +69,7 @@ function initBurgerMenu(): void {
     }
   });
 
-  // Close drawer cleanly before any programmatic modal opens from inside burger
-  overlay.querySelectorAll('[data-action="open-booking"]').forEach((btn) => {
+  overlay.querySelectorAll('[data-booking-action]').forEach((btn) => {
     btn.addEventListener('click', () => close(), true);
   });
 }
@@ -107,35 +99,25 @@ function initGlobalActions(): void {
     const target = event.target as HTMLElement | null;
     if (!target) return;
 
-    const legalTrigger = target.closest<HTMLElement>('[data-open-legal]');
-    if (legalTrigger) {
-      event.preventDefault();
-      const tab = legalTrigger.dataset.openLegal === 'privacy' ? 'privacy' : 'docs';
-      dispatchLegalModalOpen(tab);
-      return;
+    const bookingBtn = target.closest<HTMLElement>('[data-booking-action]');
+    if (bookingBtn) {
+      const bookingAction = bookingBtn.dataset.bookingAction;
+      if (bookingAction === 'cabin-direct') {
+        event.preventDefault();
+        onCabinBookClick(bookingBtn.dataset.bnovoRoomId || '', bookingBtn.dataset.cabinId);
+        return;
+      }
+      if (bookingAction === 'booking-open') {
+        event.preventDefault();
+        openGeneralBooking();
+        return;
+      }
     }
 
     const actionEl = target.closest<HTMLElement>('[data-action]');
     if (!actionEl) return;
 
-    const action = actionEl.dataset.action;
-    if (action === 'open-booking') {
-      event.preventDefault();
-      const cabinId = actionEl.dataset.cabinId || undefined;
-      dispatchBookingOpen({ cabinId });
-      return;
-    }
-
-    if (action === 'open-cabin') {
-      event.preventDefault();
-      const cabinId = actionEl.dataset.cabinId;
-      if (cabinId) {
-        dispatchCabinModalOpen(cabinId);
-      }
-      return;
-    }
-
-    if (action === 'scroll-map') {
+    if (actionEl.dataset.action === 'scroll-map') {
       event.preventDefault();
       const mapEl = document.getElementById('territory-map');
       if (mapEl) {
@@ -153,9 +135,9 @@ function initHeaderScrollBehavior(): void {
   const pill = nav?.querySelector<HTMLButtonElement>('[data-nav-expand]');
   if (!nav || !capsule || !pill) return;
 
-  const TOP_LOCK_Y = 48;
-  const COLLAPSE_DELTA = 10;
-  const EXPAND_DELTA = 10;
+  const TOP_LOCK_Y = 120;
+  const COLLAPSE_DELTA = 12;
+  const EXPAND_DELTA = 12;
 
   let isCollapsed = false;
   let lastY = window.scrollY || window.pageYOffset || 0;
@@ -194,12 +176,13 @@ function initHeaderScrollBehavior(): void {
   pill.addEventListener('click', expandManually);
 
   const handleScrollPosition = (currentY: number) => {
-    if (document.body.classList.contains('is-locked')) {
+    const bookingPopupOpen = document.body.hasAttribute('data-booking-popup-open');
+    if (document.body.classList.contains('is-locked') || bookingPopupOpen) {
       lastY = currentY;
       return;
     }
 
-    if (currentY <= TOP_LOCK_Y) {
+    if (currentY < TOP_LOCK_Y) {
       accDelta = 0;
       lastDir = 0;
       lastY = currentY;

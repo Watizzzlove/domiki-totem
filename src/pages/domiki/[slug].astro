@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import HeroCabin from '../../components/cabin/HeroCabin.astro';
+import CabinAmenities from '../../components/cabin/CabinAmenities.astro';
+import CabinRooms from '../../components/cabin/CabinRooms.astro';
+import CultureAndRules from '../../components/CultureAndRules.astro';
+import RelatedCabins from '../../components/cabin/RelatedCabins.astro';
+import Footer from '../../components/Footer.astro';
+import { defaultContent, type CabinItem } from '../../lib/content';
+
+export function getStaticPaths() {
+  return defaultContent.cabins.map((cabin, idx) => ({
+    params: { slug: cabin.slug },
+    props: { cabin, cabinIdx: idx },
+  }));
+}
+
+interface Props {
+  cabin: CabinItem;
+  cabinIdx: number;
+}
+
+const { cabin, cabinIdx } = Astro.props;
+const { seo } = cabin;
+---
+
+<BaseLayout
+  page="cabin"
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={cabin.heroImage.src}
+  canonicalPath={`/domiki/${cabin.slug}/`}
+  titleBind={`cabins.${cabinIdx}.seo.title`}
+  descriptionBind={`cabins.${cabinIdx}.seo.description`}
+  ogTitleBind={`cabins.${cabinIdx}.seo.ogTitle`}
+  ogDescriptionBind={`cabins.${cabinIdx}.seo.ogDescription`}
+>
+  <Navigation activePage="cabins" />
+  <main>
+    <HeroCabin cabin={cabin} cabinIdx={cabinIdx} />
+    <CabinAmenities cabin={cabin} cabinIdx={cabinIdx} />
+    <CabinRooms cabin={cabin} cabinIdx={cabinIdx} />
+    <CultureAndRules />
+    <RelatedCabins currentCabin={cabin} currentIdx={cabinIdx} />
+  </main>
+  <Footer activePage="cabins" />
+</BaseLayout>

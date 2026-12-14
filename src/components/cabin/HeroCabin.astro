@@ -1,0 +1,193 @@
+---
+import Button from '../Button.astro';
+import { defaultContent, type CabinItem } from '../../lib/content';
+import { phpBind } from '../../lib/php-bridge';
+
+export interface Props {
+  cabin: CabinItem;
+  cabinIdx: number;
+}
+
+const { cabin, cabinIdx } = Astro.props;
+const { booking } = defaultContent;
+---
+
+<section class="hero-cabin">
+  <div class="hero-cabin__bg skeleton-surface skeleton-surface--dark" aria-hidden="true">
+    <img
+      src={phpBind(`cabins.${cabinIdx}.heroImage.src`, cabin.heroImage.src, 'url')}
+      alt={phpBind(`cabins.${cabinIdx}.heroImage.alt`, cabin.heroImage.alt, 'attr')}
+      class="hero-cabin__img"
+      fetchpriority="high"
+      decoding="sync"
+    />
+    <div class="hero-cabin__gradient"></div>
+  </div>
+
+  <div class="hero-cabin__spacer" aria-hidden="true"></div>
+
+  <div class="hero-cabin__info glass-progressive-16">
+    <div class="hero-cabin__intro">
+      <h1 class="hero-cabin__title" set:html={phpBind(`cabins.${cabinIdx}.title`, cabin.title)} />
+      <p class="hero-cabin__capacity" set:html={phpBind(`cabins.${cabinIdx}.capacityLabel`, cabin.capacityLabel)} />
+    </div>
+
+    <div class="hero-cabin__summary">
+      <p class="hero-cabin__price" set:html={phpBind(`cabins.${cabinIdx}.priceLabel`, cabin.priceLabel)} />
+      <Button
+        variant="light"
+        label={booking.labels.cabinBookButton}
+        bindPath="booking.labels.cabinBookButton"
+        bookingAction="cabin-direct"
+        bnovoRoomId={cabin.bnovoRoomId}
+        cabinId={cabin.id}
+        class="hero-cabin__cta"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-cabin {
+    position: relative;
+    width: 100%;
+    height: 62.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero-cabin__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-cabin__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-cabin__gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 56.25%, var(--totem-hero-bottom) 100%);
+    pointer-events: none;
+  }
+
+  .hero-cabin__spacer {
+    height: 6.4rem;
+    flex-shrink: 0;
+  }
+
+  .hero-cabin__info {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    width: 100%;
+    padding: 4rem var(--container-px) 2.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    color: var(--totem-white);
+  }
+
+  .hero-cabin__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+  }
+
+  .hero-cabin__title {
+    font-weight: 400;
+    font-size: var(--fs-h1);
+    line-height: var(--lh-h1);
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  .hero-cabin__capacity {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+    color: var(--totem-white);
+  }
+
+  .hero-cabin__summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  .hero-cabin__price {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+    color: var(--totem-white);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  :global(.hero-cabin__cta) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media (min-width: 640px) {
+    .hero-cabin {
+      height: 72rem;
+    }
+
+    .hero-cabin__spacer {
+      height: 8.4rem;
+    }
+
+    .hero-cabin__info {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 4.8rem var(--container-px) 3.6rem;
+      gap: 2.4rem;
+    }
+
+    .hero-cabin__intro {
+      flex: 1 1 0;
+      min-width: 0;
+      gap: 1rem;
+    }
+
+    .hero-cabin__summary {
+      width: auto;
+      flex-shrink: 0;
+      align-items: flex-start;
+    }
+
+    :global(.hero-cabin__cta) {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-cabin {
+      height: 86.4rem;
+    }
+
+    .hero-cabin__spacer {
+      height: 8.7rem;
+    }
+
+    .hero-cabin__info {
+      padding: 6.4rem 3.2rem 5.2rem;
+    }
+
+    .hero-cabin__intro {
+      gap: 1.4rem;
+    }
+  }
+</style>

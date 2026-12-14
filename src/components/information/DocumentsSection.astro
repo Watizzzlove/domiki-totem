@@ -1,0 +1,121 @@
+---
+import DocumentCard from '../DocumentCard.astro';
+import Heading from '../Heading.astro';
+import Pagination from '../Pagination.astro';
+import { defaultContent } from '../../lib/content';
+
+const { informationPage } = defaultContent;
+const docs = informationPage.documents;
+---
+
+<section id="documents" class="documents-section">
+  <div class="heading-wrapper">
+    <Heading
+      titleLine1={informationPage.documentsHeading}
+      titleLine1Bind="informationPage.documentsHeading"
+      layout="stack"
+      theme="dark"
+      titleTone="wood"
+    />
+  </div>
+
+  <div class="documents-carousel" data-carousel>
+    <div class="documents-track" data-carousel-track data-documents-fan>
+      {docs.map((doc, idx) => (
+        <DocumentCard doc={doc} index={idx} total={docs.length} />
+      ))}
+    </div>
+
+    <div class="documents-pagination-wrap">
+      <Pagination
+        count={docs.length}
+        ariaLabel="Навигация по документам"
+        itemLabels={docs.map((d) => d.title)}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .documents-section {
+    background-color: var(--totem-beige-light);
+    padding: 4.8rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .heading-wrapper {
+    width: 100%;
+    padding-inline: var(--container-px);
+  }
+
+  .documents-carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    width: 100%;
+  }
+
+  .documents-track {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.2rem 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.2rem;
+    scrollbar-width: none;
+  }
+
+  .documents-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .documents-pagination-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding-inline: 1.2rem;
+  }
+
+  /* Tablet >= 640px — Fan layout, pagination hidden */
+  @media (min-width: 640px) {
+    .documents-section {
+      padding: 7.2rem var(--container-px);
+      gap: 3.2rem;
+    }
+
+    .heading-wrapper {
+      padding-inline: 0;
+    }
+
+    .documents-track {
+      justify-content: center;
+      gap: 0;
+      padding: 2.4rem 0 3.2rem;
+      min-height: 34.4rem;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .documents-pagination-wrap {
+      display: none;
+    }
+  }
+
+  /* Desktop >= 1024px */
+  @media (min-width: 1024px) {
+    .documents-section {
+      padding: 12.8rem var(--container-px);
+      gap: 3.2rem;
+    }
+
+    .documents-track {
+      min-height: 46.4rem;
+      padding: 3.2rem 0 3.6rem;
+    }
+  }
+</style>

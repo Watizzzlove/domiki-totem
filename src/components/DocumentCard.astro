@@ -1,0 +1,261 @@
+---
+import Icon from './Icon.astro';
+import type { DocumentItem } from '../lib/content';
+import { phpBind } from '../lib/php-bridge';
+
+export interface Props {
+  doc: DocumentItem;
+  index: number;
+  total: number;
+}
+
+const { doc, index, total } = Astro.props;
+// Formulaic symmetric fan offset around center (Block 5.3 rule #6)
+const center = (total - 1) / 2;
+const norm = index - center; // e.g., for 4 cards: -1.5, -0.5, +0.5, +1.5
+const rotDesktop = +(norm * 4).toFixed(2); // -6, -2, +2, +6 deg
+const rotTablet = +(norm * 3.33).toFixed(2); // -5, -1.67, +1.67, +5 deg
+const yDesktop = Math.round(Math.abs(norm) > 1 ? 14 : 0);
+const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
+---
+
+<a
+  href={phpBind(`informationPage.documents.${index}.fileUrl`, doc.fileUrl, 'url')}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="doc-card"
+  data-doc-card
+  data-carousel-card
+  data-doc-index={index}
+  style={`--fan-rot-d: ${rotDesktop}deg; --fan-rot-t: ${rotTablet}deg; --fan-y-d: ${yDesktop}px; --fan-y-t: ${yTablet}px; --fan-norm: ${norm};`}
+>
+  <img
+    src={phpBind(`informationPage.documents.${index}.previewImage.src`, doc.previewImage.src, 'url')}
+    alt={phpBind(`informationPage.documents.${index}.previewImage.alt`, doc.previewImage.alt, 'attr')}
+    class="doc-card__bg"
+    decoding="async"
+  />
+  <div class="doc-card__gradient" aria-hidden="true"></div>
+  <div class="doc-card__dimmer" aria-hidden="true"></div>
+
+  <div class="doc-card__content glass-progressive-16">
+    <h3 class="doc-card__title" set:html={phpBind(`informationPage.documents.${index}.title`, doc.title)} />
+    <p class="doc-card__meta" set:html={phpBind(`informationPage.documents.${index}.meta`, doc.meta)} />
+    <div class="doc-card__footer">
+      <span class="doc-card__pages" set:html={phpBind(`informationPage.documents.${index}.pagesLabel`, doc.pagesLabel)} />
+      <span class="doc-card__btn" aria-hidden="true">
+        <Icon name="arrow_curved" theme="light" size={22} class="doc-card__arrow doc-card__arrow--curved" />
+        <Icon name="arrow_straight" theme="dark" size={22} class="doc-card__arrow doc-card__arrow--straight" />
+      </span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .doc-card {
+    position: relative;
+    flex: 0 0 24rem;
+    width: 24rem;
+    height: 33.9rem;
+    border-radius: 2rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-shadow: var(--totem-shadow-document);
+    scroll-snap-align: center;
+    isolation: isolate;
+    background-color: var(--totem-coniferous);
+    transition:
+      transform 350ms var(--ease-out-expo),
+      box-shadow 350ms ease,
+      opacity 250ms ease;
+    will-change: transform;
+  }
+
+  .doc-card__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .doc-card__gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(47, 74, 58, 0.01) 0%, #2f4a3a 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .doc-card__dimmer {
+    position: absolute;
+    inset: 0;
+    background-color: var(--totem-blur-img-darker);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 250ms ease;
+  }
+
+  .doc-card.is-dimmed .doc-card__dimmer {
+    opacity: 1;
+  }
+
+  .doc-card__content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    color: var(--totem-white);
+  }
+
+  .doc-card__title {
+    font-weight: 400;
+    font-size: var(--fs-label-lg);
+    line-height: var(--lh-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    color: var(--totem-white);
+  }
+
+  .doc-card__meta {
+    font-size: var(--fs-p-small);
+    line-height: var(--lh-p-small);
+    color: var(--totem-white);
+  }
+
+  .doc-card__footer {
+    width: 100%;
+    padding-top: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+
+  .doc-card__pages {
+    font-size: var(--fs-label-sm);
+    line-height: var(--lh-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    color: var(--totem-white);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .doc-card__btn {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    border: max(1px, 0.1rem) solid var(--totem-white);
+    background-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 250ms ease, border-color 250ms ease;
+  }
+
+  .doc-card__arrow {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .doc-card__arrow--straight {
+    display: none;
+  }
+
+  .doc-card.is-focused .doc-card__btn {
+    background-color: var(--totem-white);
+    border-color: var(--totem-white);
+  }
+
+  .doc-card.is-focused .doc-card__arrow--curved {
+    display: none;
+  }
+
+  .doc-card.is-focused .doc-card__arrow--straight {
+    display: block;
+  }
+
+  /* Tablet >= 640px — Fan layout */
+  @media (min-width: 640px) {
+    .doc-card {
+      flex: 0 0 20.4rem;
+      width: 20.4rem;
+      height: 28.8rem;
+      border-radius: 2rem;
+      margin-left: -4.6rem;
+      transform: translateY(var(--fan-y-t)) rotate(var(--fan-rot-t));
+      z-index: 1;
+    }
+
+    .doc-card:first-child {
+      margin-left: 0;
+    }
+
+    .doc-card__content {
+      padding: 1.4rem;
+      gap: 0.6rem;
+    }
+
+    .doc-card__btn {
+      width: 3.2rem;
+      height: 3.2rem;
+    }
+
+    .doc-card__arrow {
+      width: 1.8rem;
+      height: 1.8rem;
+    }
+  }
+
+  /* Desktop >= 1024px — Fan layout + hover focus */
+  @media (min-width: 1024px) {
+    .doc-card {
+      flex: 0 0 28rem;
+      width: 28rem;
+      height: 39.6rem;
+      border-radius: 2.4rem;
+      margin-left: -4.8rem;
+      transform: translateY(var(--fan-y-d)) rotate(var(--fan-rot-d));
+    }
+
+    .doc-card:first-child {
+      margin-left: 0;
+    }
+
+    .doc-card__content {
+      padding: 2.4rem;
+      gap: 1.2rem;
+    }
+
+    .doc-card__btn {
+      width: 4rem;
+      height: 4rem;
+    }
+
+    .doc-card__arrow {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .doc-card.is-focused {
+        transform: translateY(-1.2rem) rotate(0deg) scale(1.05);
+        z-index: 10;
+        box-shadow: var(--totem-shadow-document-hover);
+      }
+
+      .doc-card.is-dimmed {
+        transform: translateX(var(--dim-shift-x, 0px)) translateY(calc(var(--fan-y-d) + 1.6rem))
+          rotate(calc(var(--fan-rot-d) * 1.25)) scale(0.94);
+        z-index: 1;
+      }
+    }
+  }
+</style>

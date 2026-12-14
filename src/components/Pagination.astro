@@ -1,0 +1,58 @@
+---
+export interface Props {
+  count: number;
+  ariaLabel?: string;
+  itemLabels?: string[];
+  class?: string;
+}
+
+const {
+  count,
+  ariaLabel = 'Навигация по слайдам',
+  itemLabels = [],
+  class: extraClass = '',
+} = Astro.props;
+
+const items = Array.from({ length: Math.max(0, count) }, (_, i) => i);
+---
+
+{items.length > 1 && (
+  <div class:list={['totem-pagination', extraClass]} role="tablist" aria-label={ariaLabel} data-carousel-pagination>
+    {items.map((idx) => (
+      <button
+        type="button"
+        class:list={['totem-pagination__dot', { 'is-active': idx === 0 }]}
+        data-carousel-dot={idx}
+        aria-label={itemLabels[idx] ? `Слайд ${idx + 1}: ${itemLabels[idx]}` : `Слайд ${idx + 1}`}
+        aria-current={idx === 0 ? 'true' : 'false'}
+      />
+    ))}
+  </div>
+)}
+
+<style>
+  .totem-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    height: 0.8rem;
+    width: 100%;
+  }
+
+  .totem-pagination__dot {
+    width: 0.4rem;
+    height: 0.8rem;
+    border-radius: 999px;
+    background-color: var(--totem-soft-coniferous);
+    flex-shrink: 0;
+    transition:
+      width 250ms ease,
+      background-color 250ms ease;
+  }
+
+  .totem-pagination__dot.is-active {
+    width: 2.4rem;
+    background-color: var(--totem-moss);
+  }
+</style>

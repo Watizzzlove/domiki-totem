@@ -1,0 +1,161 @@
+---
+import type { InfraObjectCard } from '../lib/content';
+import { phpBind } from '../lib/php-bridge';
+import { withBase } from '../lib/base';
+
+export interface Props {
+  card: InfraObjectCard;
+  bindPrefix: string;
+  class?: string;
+  dataCardAttr?: boolean;
+}
+
+const { card, bindPrefix, class: extraClass = '', dataCardAttr = false } = Astro.props;
+const hasBadge = Boolean(card.badgeValue && card.badgeLabel);
+const Tag = card.href ? 'a' : 'article';
+const resolvedHref = card.href ? withBase(card.href) : undefined;
+---
+
+<Tag
+  href={resolvedHref}
+  class:list={['infra-obj-card totem-card-interactive', extraClass]}
+  data-carousel-card={dataCardAttr ? '' : undefined}
+>
+  <img
+    src={phpBind(`${bindPrefix}.image.src`, card.image.src, 'url')}
+    alt={phpBind(`${bindPrefix}.image.alt`, card.image.alt, 'attr')}
+    class="infra-obj-card__bg totem-photo-zoom"
+    decoding="async"
+  />
+  <div class="infra-obj-card__scrim" aria-hidden="true"></div>
+
+  {hasBadge && (
+    <div class="infra-obj-card__badge-wrap">
+      <div class="infra-obj-card__badge glass-uniform-16">
+        <p class="infra-obj-card__badge-val" set:html={phpBind(`${bindPrefix}.badgeValue`, card.badgeValue!)} />
+        <p class="infra-obj-card__badge-cap" set:html={phpBind(`${bindPrefix}.badgeLabel`, card.badgeLabel!)} />
+      </div>
+    </div>
+  )}
+
+  <div class="infra-obj-card__desc glass-progressive-16">
+    <h3 class="infra-obj-card__title" set:html={phpBind(`${bindPrefix}.title`, card.title)} />
+    <p class="infra-obj-card__text" set:html={phpBind(`${bindPrefix}.description`, card.description)} />
+  </div>
+</Tag>
+
+<style>
+  .infra-obj-card {
+    position: relative;
+    width: 100%;
+    height: 30rem;
+    border-radius: var(--radius-card);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--totem-coniferous);
+  }
+
+  .infra-obj-card__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .infra-obj-card__scrim {
+    position: absolute;
+    inset: 0;
+    background-color: var(--totem-blur-img-darker);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .infra-obj-card__badge-wrap {
+    position: relative;
+    z-index: 2;
+    padding: 1.6rem;
+    padding-bottom: 0;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .infra-obj-card__badge {
+    background-color: var(--totem-blur-transparent);
+    border-radius: var(--radius-compact);
+    padding: 1.2rem;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .infra-obj-card__badge-val {
+    font-weight: 300;
+    font-size: var(--fs-accent);
+    line-height: var(--lh-accent);
+    color: var(--totem-beige-brand);
+    white-space: nowrap;
+  }
+
+  .infra-obj-card__badge-cap {
+    font-size: var(--fs-label-sm);
+    line-height: var(--lh-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  .infra-obj-card__desc {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    width: 100%;
+    padding: 2.4rem 1.6rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    color: var(--totem-white);
+  }
+
+  .infra-obj-card__title {
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+    text-transform: uppercase;
+  }
+
+  .infra-obj-card__text {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+  }
+
+  @media (min-width: 640px) {
+    .infra-obj-card {
+      height: 100%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .infra-obj-card__badge-wrap {
+      padding: 2.4rem;
+      padding-bottom: 0;
+    }
+
+    .infra-obj-card__badge {
+      border-radius: var(--radius-panel);
+      padding: 1.6rem;
+    }
+
+    .infra-obj-card__desc {
+      padding: 3.2rem 2.4rem 2.4rem;
+      gap: 1.2rem;
+    }
+  }
+</style>

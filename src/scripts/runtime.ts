@@ -1,4 +1,4 @@
-import type { CabinCategory, SiteContent } from '../lib/content';
+import type { CabinItem, SiteContent } from '../lib/content';
 
 let cachedRuntime: SiteContent | null = null;
 
@@ -14,14 +14,10 @@ export function getRuntimeContent(): SiteContent | null {
   }
 }
 
-export function findCabinById(cabinId: string | null | undefined): CabinCategory | null {
+export function findCabinById(cabinId: string | null | undefined): CabinItem | null {
   if (!cabinId) return null;
   const data = getRuntimeContent();
   return data?.cabins.find((c) => c.id === cabinId) ?? null;
-}
-
-export function formatRub(amount: number): string {
-  return new Intl.NumberFormat('ru-RU').format(Math.round(amount)) + ' ₽';
 }
 
 export function pluralizeRu(n: number, one: string, few: string, many: string): string {
@@ -31,35 +27,6 @@ export function pluralizeRu(n: number, one: string, few: string, many: string): 
   if (n1 > 1 && n1 < 5) return few;
   if (n1 === 1) return one;
   return many;
-}
-
-export function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-
-export interface BookingRequestDetail {
-  cabinId?: string;
-  checkIn?: string;
-  checkOut?: string;
-  adults?: number;
-  children?: number;
-}
-
-export function dispatchBookingOpen(detail: BookingRequestDetail = {}): void {
-  window.dispatchEvent(new CustomEvent<BookingRequestDetail>('totem:open-booking', { detail }));
-}
-
-export function dispatchCabinModalOpen(cabinId: string): void {
-  window.dispatchEvent(new CustomEvent<{ cabinId: string }>('totem:open-cabin', { detail: { cabinId } }));
-}
-
-export function dispatchLegalModalOpen(tab: 'docs' | 'privacy'): void {
-  window.dispatchEvent(new CustomEvent<{ tab: 'docs' | 'privacy' }>('totem:open-legal', { detail: { tab } }));
 }
 
 export function focusFirstInteractive(container: HTMLElement): void {

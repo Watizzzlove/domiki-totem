@@ -1,0 +1,185 @@
+---
+import Button from './Button.astro';
+import { defaultContent, type CabinItem } from '../lib/content';
+import { phpBind } from '../lib/php-bridge';
+import { withBase } from '../lib/base';
+
+export interface Props {
+  cabin: CabinItem;
+  cabinIdx: number;
+  class?: string;
+  compactGlass?: boolean;
+}
+
+const { cabin, cabinIdx, class: extraClass = '', compactGlass = false } = Astro.props;
+const { booking } = defaultContent;
+const detailHref = withBase(`/domiki/${cabin.slug}/`);
+const specsJoined = cabin.specsParts.join('  /  ');
+---
+
+<article class:list={['cabin-card totem-card-interactive', { 'cabin-card--compact-glass': compactGlass }, extraClass]}>
+  <img
+    src={phpBind(`cabins.${cabinIdx}.cardImage.src`, cabin.cardImage.src, 'url')}
+    alt={phpBind(`cabins.${cabinIdx}.cardImage.alt`, cabin.cardImage.alt, 'attr')}
+    class="cabin-card__bg totem-photo-zoom"
+    decoding="async"
+  />
+  <div class="cabin-card__scrim" aria-hidden="true"></div>
+
+  <div class="cabin-card__glass glass-uniform-16">
+    <div class="cabin-card__head">
+      <h3 class="cabin-card__title" set:html={phpBind(`cabins.${cabinIdx}.cardTitle`, cabin.cardTitle)} />
+      <p class="cabin-card__specs">{specsJoined}</p>
+    </div>
+
+    <div class="cabin-card__foot">
+      <p class="cabin-card__price" set:html={phpBind(`cabins.${cabinIdx}.priceLabel`, cabin.priceLabel)} />
+      <Button
+        variant="light"
+        label={booking.labels.detailsButton}
+        bindPath="booking.labels.detailsButton"
+        href={detailHref}
+        class="cabin-card__btn"
+      />
+    </div>
+  </div>
+</article>
+
+<style>
+  .cabin-card {
+    position: relative;
+    width: 100%;
+    height: 42rem;
+    border-radius: var(--radius-card);
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--totem-coniferous);
+  }
+
+  .cabin-card__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .cabin-card__scrim {
+    position: absolute;
+    inset: 0;
+    background-color: var(--totem-blur-img-darker);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .cabin-card__glass {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: var(--radius-panel);
+    background-color: var(--totem-blur-transparent);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2rem;
+  }
+
+  .cabin-card__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .cabin-card__title {
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+    color: var(--totem-beige-light);
+    text-transform: uppercase;
+  }
+
+  .cabin-card__specs {
+    font-size: var(--fs-label-sm);
+    line-height: var(--lh-label-sm);
+    letter-spacing: var(--ls-label-sm);
+    color: var(--totem-white);
+    text-transform: uppercase;
+  }
+
+  .cabin-card__foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    width: 100%;
+  }
+
+  .cabin-card__price {
+    font-size: var(--fs-label-lg);
+    line-height: var(--lh-label-lg);
+    letter-spacing: var(--ls-label-lg);
+    color: var(--totem-white);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  :global(.cabin-card__btn) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media (min-width: 640px) {
+    .cabin-card {
+      height: 100%;
+      padding: 0.8rem;
+    }
+
+    .cabin-card--compact-glass {
+      align-items: flex-end;
+    }
+
+    .cabin-card--compact-glass .cabin-card__glass {
+      width: 28rem;
+      max-width: 100%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cabin-card {
+      padding: 1.6rem;
+    }
+
+    .cabin-card__glass {
+      padding: 1.6rem;
+      min-height: 18.4rem;
+    }
+
+    .cabin-card__foot {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.6rem;
+    }
+
+    .cabin-card--compact-glass .cabin-card__glass {
+      width: fit-content;
+      min-width: 54rem;
+      max-width: 100%;
+    }
+
+    .cabin-card--compact-glass .cabin-card__foot {
+      gap: 3.2rem;
+    }
+
+    :global(.cabin-card__btn) {
+      width: auto;
+    }
+  }
+</style>

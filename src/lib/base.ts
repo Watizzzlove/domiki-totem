@@ -8,7 +8,11 @@ export function withBase(path: string): string {
 
 export function prefixAssetPathsDeep<T>(value: T): T {
   if (typeof value === 'string') {
-    if (value.startsWith('/assets/') || value.startsWith('/fonts/')) {
+    if (
+      value.startsWith('/assets/') ||
+      value.startsWith('/fonts/') ||
+      value.startsWith('/documents/')
+    ) {
       return withBase(value) as T;
     }
     return value;

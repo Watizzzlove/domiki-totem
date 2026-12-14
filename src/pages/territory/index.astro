@@ -3,32 +3,34 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navigation from '../../components/Navigation.astro';
 import HeroTerritory from '../../components/territory/HeroTerritory.astro';
 import BaseElements from '../../components/territory/BaseElement.astro';
-import RulesAccordion from '../../components/territory/RulesAccordion.astro';
+import CultureAndRules from '../../components/CultureAndRules.astro';
 import NearbySection from '../../components/territory/NearbySection.astro';
+import TerritoryMap from '../../components/TerritoryMap.astro';
 import Footer from '../../components/Footer.astro';
 import { defaultContent } from '../../lib/content';
 
-const { seo } = defaultContent;
+const { seo } = defaultContent.territoryPage;
 ---
 
 <BaseLayout
   page="territory"
-  title={seo.territory.title}
-  description={seo.territory.description}
-  ogTitle={seo.territory.ogTitle}
-  ogDescription={seo.territory.ogDescription}
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
   canonicalPath="/territory/"
-  titleBind="seo.territory.title"
-  descriptionBind="seo.territory.description"
-  ogTitleBind="seo.territory.ogTitle"
-  ogDescriptionBind="seo.territory.ogDescription"
+  titleBind="territoryPage.seo.title"
+  descriptionBind="territoryPage.seo.description"
+  ogTitleBind="territoryPage.seo.ogTitle"
+  ogDescriptionBind="territoryPage.seo.ogDescription"
 >
   <Navigation activePage="territory" />
   <main>
     <HeroTerritory />
     <BaseElements />
-    <RulesAccordion />
+    <CultureAndRules />
     <NearbySection />
+    <TerritoryMap />
   </main>
   <Footer activePage="territory" />
 </BaseLayout>

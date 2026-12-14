@@ -1,6 +1,6 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="icon">
-<path id="contour_01" d="M14 14L34 34" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4A3A"/>
-<path id="contour_02" d="M34 14L14 34" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#19271E"/>
+<path id="contour_01" d="M13.2227 13.2227C13.6522 12.7931 14.3478 12.7931 14.7773 13.2227L34.7773 33.2227C35.2069 33.6522 35.2069 34.3478 34.7773 34.7773C34.3478 35.2069 33.6522 35.2069 33.2227 34.7773L13.2227 14.7773C12.7931 14.3478 12.7931 13.6522 13.2227 13.2227Z" fill="#2F4A3A"/>
+<path id="contour_02" d="M33.2227 13.2227C33.6522 12.7931 34.3478 12.7931 34.7773 13.2227C35.2069 13.6522 35.2069 14.3478 34.7773 14.7773L14.7773 34.7773C14.3478 35.2069 13.6522 35.2069 13.2227 34.7773C12.7931 34.3478 12.7931 33.6522 13.2227 33.2227L33.2227 13.2227Z" fill="#728479"/>
 </g>
 </svg>

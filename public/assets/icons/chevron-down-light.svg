@@ -1,5 +1,5 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="icon">
-<path id="chevron_stroke" d="M12 18L24 30L36 18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="chevron_stroke" d="M35.1514 17.1514C35.62 16.6827 36.38 16.6827 36.8486 17.1514C37.3173 17.62 37.3173 18.38 36.8486 18.8486L24.8486 30.8486C24.38 31.3173 23.62 31.3173 23.1514 30.8486L11.1514 18.8486C10.6827 18.38 10.6827 17.62 11.1514 17.1514C11.62 16.6827 12.38 16.6827 12.8486 17.1514L24 28.3027L35.1514 17.1514Z" fill="white"/>
 </g>
 </svg>

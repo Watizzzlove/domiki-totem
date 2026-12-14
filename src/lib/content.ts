@@ -1,191 +1,344 @@
+export type IconType =
+  | 'forest_clock'
+  | 'closed_territory'
+  | 'water_safety'
+  | 'fire_safety'
+  | 'no_smoking'
+  | 'pets_and_care'
+  | 'banya_steam'
+  | 'guests'
+  | 'price_ruble'
+  | 'pool_included'
+  | 'parking_included'
+  | 'map_gear'
+  | 'map_cabin'
+  | 'map_entry'
+  | 'bedroom'
+  | 'shower'
+  | 'kitchen'
+  | 'terrace'
+  | 'grill'
+  | 'air_conditioner'
+  | 'washer'
+  | 'television'
+  | 'dishwasher'
+  | 'refrigerator'
+  | 'tableware'
+  | 'stairs'
+  | 'bench'
+  | 'forest'
+  | 'toilet'
+  | 'close'
+  | 'chevron_down'
+  | 'chevron_up'
+  | 'burger'
+  | 'arrow_curved'
+  | 'arrow_straight'
+  | 'star_fill';
+
 export interface MediaAsset {
   src: string;
   alt: string;
 }
 
-export interface CabinCategory {
-  id: string;
-  badge: string;
+export interface PageSeo {
   title: string;
-  listTitle: string;
-  areaSqm: number;
-  floors: number;
-  guestsSummary: string;
-  listSubtitle: string;
-  specsLine: string;
-  countOnSite: number;
-  priceFromRub: number;
-  priceLabel: string;
-  popupSummary: string;
   description: string;
-  bnovoRoomId: string;
-  mainImage: string;
-  mainImageAlt: string;
-  gallery: MediaAsset[];
-  mapIds: string[];
+  ogTitle?: string;
+  ogDescription?: string;
 }
 
-export interface MetricItem {
+export interface InfraObjectCard {
+  id: string;
+  title: string;
+  description: string;
+  image: MediaAsset;
+  badgeValue?: string;
+  badgeLabel?: string;
+  href?: string;
+  mapObjectIds?: string[];
+}
+
+export interface MetricCardData {
+  label: string;
   value: string;
+  description: string;
+  href?: string;
+}
+
+export interface MapPinCoordinate {
+  mapObjectId: string;
+  label?: string;
+  icon?: IconType;
+  coords: {
+    desktop: { cxPct: number; cyPct: number };
+    tablet: { cxPct: number; cyPct: number };
+    mobile: { cxPct: number; cyPct: number };
+  };
+}
+
+export interface CabinAmenity {
+  icon: IconType;
   label: string;
 }
 
-export interface InfraHomeCard {
+export interface CabinRoomFeature {
+  icon: IconType;
+  text: string;
+}
+
+export interface CabinRoom {
   id: string;
   title: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  badgeValue?: string;
-  badgeLabel?: string;
-  mapIds?: string[];
+  photos: MediaAsset[];
+  emptyPhotoText?: string;
+  features: CabinRoomFeature[];
+}
+
+export interface CabinItem {
+  id: string;
+  slug: string;
+  bnovoRoomId: string;
+  badgeNumber: string;
+  title: string;
+  cardTitle: string;
+  capacityLabel: string;
+  areaSqm: number;
+  countOnSite: number;
+  specsParts: string[];
+  priceFromRub: number;
+  priceLabel: string;
+  cardImage: MediaAsset;
+  heroImage: MediaAsset;
+  mapListTitle: string;
+  mapListSubtitle: string;
+  mapPopupSummary: string;
+  mapObjectIds: string[];
+  amenities?: CabinAmenity[];
+  amenitiesHeading?: string;
+  roomsSectionHeading?: string;
+  roomsSectionDescription?: string;
+  rooms?: CabinRoom[];
+  relatedHeading?: string;
+  seo: PageSeo;
 }
 
 export interface TerritoryElement {
   id: string;
   title: string;
   description: string;
-  terms: string;
-  icon: string;
-  image: string;
-  imageAlt: string;
-  metrics: MetricItem[];
-  mapIds?: string[];
+  termsTitle: string;
+  termsIcon: IconType;
+  termsBody: string;
+  photos: MediaAsset[];
+  emptyPhotoText?: string;
+  metrics?: Array<{ value: string; label: string }>;
+  mapObjectIds?: string[];
 }
 
-export interface RuleFaqItem {
+export interface RuleItem {
   id: string;
+  icon: IconType;
   title: string;
   body: string;
-  defaultOpen: boolean;
-  icon: string;
+  defaultOpen?: boolean;
 }
 
-export interface NearbyLocation {
+export interface DocumentItem {
   id: string;
   title: string;
-  badgeTop?: string;
-  badgeBottom?: string;
-  description: string;
-  image: string;
-  imageAlt: string;
+  meta: string;
+  pagesLabel: string;
+  fileUrl: string;
+  previewImage: MediaAsset;
+}
+
+export interface MapLegendItem {
+  id: string;
+  type: 'cabin' | 'infra';
+  badgeLabel?: string;
+  badgeIcon?: IconType;
+  title: string;
+  subtitle: string;
+  popupTitle?: string;
+  popupSummary: string;
+  popupPrice?: string;
+  ctaLabel: string;
+  ctaHref: string;
+  mapObjectIds: string[];
 }
 
 export interface SiteContent {
   site: {
     brand: string;
     brandLatin: string;
+    brandLocationTag: string;
     phoneDisplay: string;
     phoneHref: string;
     email: string;
-    workingHours: string;
-    receptionHours: string;
-    legalName: string;
-    inn: string;
-    ogrnip: string;
-    copyright: string;
-    studioCredit: string;
-  };
-  geography: {
-    address: string;
-    lat: number;
-    lng: number;
-    territoryAreaSotok: number;
-    distanceToSeaKm: number;
-    distanceToSeaMinutes: number;
-    distanceMetricDescriptionHome: string;
-    distanceMetricDescriptionTerritory: string;
-  };
-  bnovo: {
-    enabled: boolean;
-    uid: string;
-    mode: 'iframe_modal' | 'redirect';
-    customBaseUrl: string;
-    lang: string;
-    scrollToRooms: boolean;
-    openInNewTab: boolean;
-  };
-  seo: {
-    enableJsonLd: boolean;
-    enableLlmsTxt: boolean;
-    main: {
-      title: string;
-      description: string;
-      ogTitle: string;
-      ogDescription: string;
+    responseTimeHint: string;
+    addressShort: string;
+    addressFull: string;
+    addressLabel: string;
+    workingHoursLabel: string;
+    workingHoursFooter: string;
+    workingHoursFooterLabel: string;
+    orgDataLabel: string;
+    adminHours: string;
+    checkInOutHours: string;
+    receptionShort: string;
+    messengers: {
+      telegramUrl: string;
+      whatsappUrl: string;
     };
-    territory: {
+    legal: {
+      owner: string;
+      inn: string;
+      ogrnip?: string;
+      copyright: string;
+      studioCredit: string;
+      studioUrl?: string;
+      privacyPolicyLabel: string;
+      privacyPolicyUrl: string;
+    };
+    navigation: Array<{
+      id: 'cabins' | 'territory' | 'information';
+      label: string;
+      href: string;
+    }>;
+    footerLinks: Array<{
+      label: string;
+      href: string;
+    }>;
+    footerCta: {
       title: string;
-      description: string;
-      ogTitle: string;
-      ogDescription: string;
+      buttonLabel: string;
+    };
+    yandex: {
+      oid: string;
+      rating: string;
+      reviewsCountLabel: string;
+      mapsPlaceUrl: string;
+      mapEmbedUrl: string;
+      mapPlaceholderText: string;
+      reviewsEmbedUrl: string;
+      reviewsPlaceholderText: string;
+      lat: number;
+      lng: number;
+    };
+    decorImages: {
+      pineBranchCabins: MediaAsset;
+      pineBranchFooter: MediaAsset;
+    };
+    seoDefaults: {
+      enableJsonLd: boolean;
+      enableLlmsTxt: boolean;
     };
   };
+
+  booking: {
+    bnovo: {
+      enabled: boolean;
+      uid: string;
+      bookingBaseUrl: string;
+      lang: 'ru' | 'en';
+      openInNewTab: boolean;
+    };
+    limits: {
+      minAdults: number;
+      maxAdults: number;
+      defaultAdults: number;
+      maxChildren: number;
+      maxTotalGuests: number;
+      maxChildAge: number;
+    };
+    labels: {
+      datesLabel: string;
+      datesPlaceholder: string;
+      guestsLabel: string;
+      submitButton: string;
+      cabinBookButton: string;
+      detailsButton: string;
+    };
+  };
+
+  cultureAndRules: {
+    headingLines: [string, string];
+    description: string;
+    ctaLabel: string;
+    backgroundImage: MediaAsset;
+    rules: RuleItem[];
+  };
+
   homePage: {
-    heroTitleLine1: string;
-    heroTitleLine2: string;
-    heroTitleLine3: string;
-    heroSubtitle: string;
-    heroImage: string;
-    heroImageAlt: string;
-    cabinsHeadingLine1: string;
-    cabinsHeadingLine2: string;
-    cabinsDescription: string;
-    cabinsCountNumber: string;
-    cabinsCountLabelLine1: string;
-    cabinsCountLabelLine2: string;
-    cabinsCountText: string;
-    infraHeadingLine1: string;
-    infraHeadingLine2: string;
-    infraDescription: string;
-    infraClosingTag: string;
-    infraClosingText: string;
-    infraCards: InfraHomeCard[];
-    mapHeadingLine1: string;
-    mapHeadingLine2: string;
-    mapDescription: string;
-    mapCtaLabel: string;
-    footerCtaTitle: string;
-    footerCtaButton: string;
+    hero: {
+      titleLines: [string, string, string];
+      descriptionLines: [string, string, string];
+      backgroundImage: MediaAsset;
+    };
+    cabinsSection: {
+      headingLines: [string, string];
+      description: string;
+      counterNumber: string;
+      counterLabelLines: [string, string];
+      counterText: string;
+    };
+    infrastructureSection: {
+      headingLines: [string, string];
+      description: string;
+      cards: InfraObjectCard[];
+      metricCard: MetricCardData;
+      closingTag: string;
+      closingText: string;
+    };
+    seo: PageSeo;
   };
+
+  cabins: CabinItem[];
+
   territoryPage: {
-    heroTitleLine1: string;
-    heroTitleLine2: string;
-    heroSubtitle: string;
-    heroCtaLabel: string;
-    heroIllustration: string;
-    heroIllustrationAlt: string;
-    elementsHeadingLine1: string;
-    elementsHeadingLine2: string;
-    elementsDescription: string;
-    elementsCtaMidLabel: string;
-    elementsCtaEndLabel: string;
-    elements: TerritoryElement[];
-    rulesHeadingLine1: string;
-    rulesHeadingLine2: string;
-    rulesDescription: string;
-    rulesCtaLabel: string;
-    rulesBgImage: string;
-    rulesBgImageAlt: string;
-    rules: RuleFaqItem[];
-    nearbyHeadingLine1: string;
-    nearbyHeadingLine2: string;
-    nearbyDescription: string;
-    nearbyClosingTag: string;
-    nearbyClosingText: string;
-    nearbyCtaLabel: string;
-    nearbyLocations: NearbyLocation[];
+    hero: {
+      titleLines: [string, string];
+      description: string;
+      ctaLabel: string;
+      illustration: MediaAsset;
+    };
+    elementsSection: {
+      headingLines: [string, string];
+      description: string;
+      ctaMidLabel: string;
+      ctaEndLabel: string;
+      elements: TerritoryElement[];
+    };
+    nearbySection: {
+      headingLines: [string, string];
+      description: string;
+      cards: InfraObjectCard[];
+      metricCard: MetricCardData;
+      closingTag: string;
+      closingText: string;
+      ctaLabel: string;
+    };
+    seo: PageSeo;
   };
-  cabins: CabinCategory[];
-  mapLegend: {
-    poolTitle: string;
-    poolSubtitle: string;
-    banyaTitle: string;
-    banyaSubtitle: string;
-    parkingTitle: string;
-    parkingSubtitle: string;
-    staffTitle: string;
-    staffSubtitle: string;
+
+  informationPage: {
+    contactsHeading: string;
+    documentsHeading: string;
+    reviewsHeading: string;
+    contactsCtaLabel: string;
+    documents: DocumentItem[];
+    seo: PageSeo;
+  };
+
+  territoryMap: {
+    headingLines: [string, string];
+    description: string;
+    ctaLabel: string;
+    entryBadgeLabel: string;
+    selectedBadgeLabel: string;
+    legendItems: MapLegendItem[];
+    pins: MapPinCoordinate[];
   };
 }
 
@@ -193,3 +346,11 @@ import rawContent from '../data/site-content.json';
 import { prefixAssetPathsDeep } from './base';
 
 export const defaultContent: SiteContent = prefixAssetPathsDeep(rawContent as SiteContent);
+
+export function getCabinBySlug(slug: string): CabinItem | undefined {
+  return defaultContent.cabins.find((c) => c.slug === slug);
+}
+
+export function getRelatedCabins(currentCabinId: string): CabinItem[] {
+  return defaultContent.cabins.filter((c) => c.id !== currentCabinId);
+}

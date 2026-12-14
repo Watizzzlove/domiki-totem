@@ -1,18 +1,45 @@
 ---
 import { withBase } from '../lib/base';
+import type { IconType } from '../lib/content';
 
-export type IconName = 'banya-steam' | 'burger' | 'chevron-down' | 'chevron-up' | 'close' | 'closed-territory' | 'fire-safety' | 'forest-clock' | 'guests' | 'map-cabin' | 'map-entry' | 'map-gear' | 'no-smoking' | 'parking-included' | 'pets-and-care' | 'pool-included' | 'price-ruble' | 'water-safety';
+export type IconTheme = 'light' | 'dark' | 'brand' | 'external';
 
-export type IconTheme = 'light' | 'dark' | 'brand';
+export type ExtraIconName = 'telegram-brand' | 'whatsapp-brand' | 'yandex-maps-badge' | 'yandex-map-placeholder' | 'yandex-reviews-placeholder';
 
 export interface Props {
-  name: IconName;
+  name: IconType | ExtraIconName | string;
   theme?: IconTheme;
   size?: number;
   class?: string;
   alt?: string;
   loading?: 'lazy' | 'eager';
 }
+
+const DARK_ONLY_ICONS = new Set([
+  'bedroom',
+  'shower',
+  'kitchen',
+  'terrace',
+  'grill',
+  'air-conditioner',
+  'washer',
+  'television',
+  'dishwasher',
+  'refrigerator',
+  'tableware',
+  'stairs',
+  'bench',
+  'forest',
+  'toilet',
+]);
+
+const STANDALONE_ICONS = new Set<string>([
+  'telegram-brand',
+  'whatsapp-brand',
+  'yandex-maps-badge',
+  'yandex-map-placeholder',
+  'yandex-reviews-placeholder',
+]);
 
 const {
   name,
@@ -23,14 +50,24 @@ const {
   loading,
 } = Astro.props;
 
-const resolvedTheme: IconTheme =
-  (name === 'chevron-down' || name === 'chevron-up')
-    ? theme
-    : theme === 'brand'
-      ? 'light'
-      : theme;
+const normalized = String(name).trim().replace(/_/g, '-');
 
-const src = withBase(`/assets/icons/${name}-${resolvedTheme}.svg`);
+let filename: string;
+if (STANDALONE_ICONS.has(normalized)) {
+  filename = `${normalized}.svg`;
+} else if (normalized === 'star-fill') {
+  filename = 'star-fill-external.svg';
+} else if (DARK_ONLY_ICONS.has(normalized)) {
+  filename = `${normalized}-dark.svg`;
+} else if (normalized === 'chevron-down' || normalized === 'chevron-up') {
+  const resolved = theme === 'external' ? 'dark' : theme;
+  filename = `${normalized}-${resolved}.svg`;
+} else {
+  const resolved = theme === 'dark' ? 'dark' : 'light';
+  filename = `${normalized}-${resolved}.svg`;
+}
+
+const src = withBase(`/assets/icons/${filename}`);
 ---
 
 <img

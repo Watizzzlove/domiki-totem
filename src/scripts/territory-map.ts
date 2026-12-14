@@ -1,293 +1,249 @@
-import { mapObjects } from '../data/map-layers';
-import { dispatchCabinModalOpen, getRuntimeContent } from './runtime';
+import { getRuntimeContent } from './runtime';
+import { scrollToTarget } from './smooth-scroll';
 import { withBase } from '../lib/base';
 
-interface PopupPayload {
-  kind: 'cabin' | 'infra';
-  groupKey: string;
-  targetMapIds: string[];
+interface ActiveState {
+  legendId: string;
   primaryMapId: string;
-  title: string;
-  summary: string;
-  price: string;
-  cabinId?: string;
-  href?: string;
+  targetMapIds: string[];
+  ctaHref: string;
 }
 
 export function initTerritoryMap(): void {
-  const root = document.getElementById('territory-map');
-  if (!root) return;
+  const roots = Array.from(document.querySelectorAll<HTMLElement>('#territory-map'));
+  if (!roots.length) return;
 
-  const canvas = root.querySelector<HTMLElement>('[data-map-canvas]');
-  const popup = root.querySelector<HTMLElement>('[data-map-popup]');
-  const popupTitle = root.querySelector<HTMLElement>('[data-map-popup-title]');
-  const popupSummary = root.querySelector<HTMLElement>('[data-map-popup-summary]');
-  const popupPrice = root.querySelector<HTMLElement>('[data-map-popup-price]');
-  const popupAction = root.querySelector<HTMLButtonElement>('[data-map-popup-action]');
-  const popupClose = root.querySelector<HTMLButtonElement>('[data-map-popup-close]');
-  const legendItems = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-map-legend]'));
-  const objectBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-map-object]'));
+  roots.forEach((root) => {
+    const canvas = root.querySelector<HTMLElement>('[data-map-canvas]');
+    const popup = root.querySelector<HTMLElement>('[data-map-popup]');
+    const popupTitle = root.querySelector<HTMLElement>('[data-map-popup-title]');
+    const popupSummary = root.querySelector<HTMLElement>('[data-map-popup-summary]');
+    const popupPrice = root.querySelector<HTMLElement>('[data-map-popup-price]');
+    const popupAction = root.querySelector<HTMLAnchorElement>('[data-map-popup-action]');
+    const popupActionLabel = root.querySelector<HTMLElement>('[data-map-popup-action-label]');
+    const popupClose = root.querySelector<HTMLButtonElement>('[data-map-popup-close]');
+    const legendItems = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-map-legend]'));
+    const objectBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-map-object]'));
+    const pinBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-map-pin]'));
 
-  if (!canvas || !popup || !popupTitle || !popupSummary || !popupPrice || !popupAction) return;
+    if (!canvas || !popup || !popupTitle || !popupSummary || !popupPrice || !popupAction) return;
 
-  let activePayload: PopupPayload | null = null;
+    let activeState: ActiveState | null = null;
 
-  const buildPayloadForMapId = (mapId: string): PopupPayload | null => {
-    const data = getRuntimeContent();
-    const cabin = data?.cabins.find((c) => c.mapIds?.includes(mapId));
-    if (cabin) {
-      return {
-        kind: 'cabin',
-        groupKey: cabin.id,
-        targetMapIds: cabin.mapIds,
-        primaryMapId: mapId,
-        title: cabin.title,
-        summary: cabin.popupSummary || cabin.specsLine,
-        price: cabin.priceLabel,
-        cabinId: cabin.id,
-      };
-    }
+    const getLegendById = (legendId: string) => {
+      const data = getRuntimeContent();
+      return data?.territoryMap?.legendItems.find((i) => i.id === legendId) ?? null;
+    };
 
-    const legend = data?.mapLegend;
-    if (mapId === 'object-pool') {
-      return {
-        kind: 'infra',
-        groupKey: 'pool',
-        targetMapIds: ['object-pool'],
-        primaryMapId: 'object-pool',
-        title: legend?.poolTitle || 'БАССЕЙН ДО +30°C',
-        summary: 'Открытый подогреваемый бассейн 10×4 м с лежаками и подсветкой (08:00–23:00).',
-        price: 'ВКЛЮЧЁН В ПРОЖИВАНИЕ',
-        href: withBase('/territory/#element-pool'),
-      };
-    }
-    if (mapId === 'object-banya') {
-      return {
-        kind: 'infra',
-        groupKey: 'banya',
-        targetMapIds: ['object-banya'],
-        primaryMapId: 'object-banya',
-        title: legend?.banyaTitle || 'РУССКАЯ БАНЯ НА ДРОВАХ',
-        summary: 'Дровяная парная с обливным ведром, полотенцами, шапочками, тапочками и чаем.',
-        price: '2 000 ₽ / ЧАС (ОТ 2 Ч)',
-        href: withBase('/territory/#element-banya'),
-      };
-    }
-    if (mapId === 'object-parking_near_cabin_90' || mapId === 'object-parking_main') {
-      return {
-        kind: 'infra',
-        groupKey: 'parking',
-        targetMapIds: ['object-parking_near_cabin_90', 'object-parking_main'],
-        primaryMapId: mapId,
-        title: legend?.parkingTitle || 'ПАРКОВКА (2 ЗОНЫ)',
-        summary: 'Две охраняемые парковки под видеонаблюдением 24/7 рядом с домиками 30 и 90 м².',
-        price: 'БЕСПЛАТНО ДЛЯ ГОСТЕЙ',
-        href: withBase('/territory/#element-parking'),
-      };
-    }
-    if (mapId === 'object-staff') {
-      return {
-        kind: 'infra',
-        groupKey: 'staff',
-        targetMapIds: ['object-staff'],
-        primaryMapId: 'object-staff',
-        title: legend?.staffTitle || 'ПЕРСОНАЛ · ВЪЕЗД 24/7',
-        summary: `Закрытая территория 60 соток под охраной. ${data?.geography?.address || 'ул. Ленина, 71Б'}.`,
-        price: 'АДМИНИСТРАТОР 24/7',
-        href: withBase('/territory/#element-territory-kids'),
-      };
-    }
-    return null;
-  };
+    const getLegendByMapId = (mapObjectId: string) => {
+      const data = getRuntimeContent();
+      return data?.territoryMap?.legendItems.find((i) => i.mapObjectIds.includes(mapObjectId)) ?? null;
+    };
 
-  const clearHover = () => {
-    objectBtns.forEach((btn) => btn.classList.remove('is-hovered'));
-    legendItems.forEach((btn) => btn.classList.remove('is-hovered'));
-  };
+    const getPinCoords = (mapObjectId: string): { x: number; y: number } => {
+      const data = getRuntimeContent();
+      const pin = data?.territoryMap?.pins.find((p) => p.mapObjectId === mapObjectId);
+      if (!pin) return { x: 50, y: 50 };
+      if (window.innerWidth >= 1024) return { x: pin.coords.desktop.cxPct, y: pin.coords.desktop.cyPct };
+      if (window.innerWidth >= 640) return { x: pin.coords.tablet.cxPct, y: pin.coords.tablet.cyPct };
+      return { x: pin.coords.mobile.cxPct, y: pin.coords.mobile.cyPct };
+    };
 
-  const setHover = (groupKey: string, mapIds: string[]) => {
-    clearHover();
-    objectBtns.forEach((btn) => {
-      if (mapIds.includes(btn.dataset.mapObject || '')) {
-        btn.classList.add('is-hovered');
-      }
-    });
-    legendItems.forEach((btn) => {
-      if (btn.dataset.mapLegend === groupKey) {
-        btn.classList.add('is-hovered');
-      }
-    });
-  };
+    const clearHover = () => {
+      objectBtns.forEach((b) => b.classList.remove('is-hovered'));
+      pinBtns.forEach((b) => b.classList.remove('is-hovered'));
+      legendItems.forEach((b) => b.classList.remove('is-hovered'));
+    };
 
-  const LEFT_MOBILE_MAP_IDS = new Set([
-    'object-cabin_30_1',
-    'object-cabin_30_2',
-    'object-cabin_30_3',
-    'object-parking_near_cabin_90',
-    'object-parking_main',
-  ]);
+    const setHover = (legendId: string, mapIds: string[]) => {
+      clearHover();
+      objectBtns.forEach((b) => {
+        if (mapIds.includes(b.dataset.mapObject || '')) b.classList.add('is-hovered');
+      });
+      pinBtns.forEach((b) => {
+        if (mapIds.includes(b.dataset.mapPin || '')) b.classList.add('is-hovered');
+      });
+      legendItems.forEach((b) => {
+        if (b.dataset.mapLegend === legendId) b.classList.add('is-hovered');
+      });
+    };
 
-  const positionPopup = (primaryMapId: string) => {
-    const layer = mapObjects.find((o) => o.id === primaryMapId);
+    const positionPopup = (primaryMapId: string) => {
+      const { x, y } = getPinCoords(primaryMapId);
 
-    if (window.innerWidth < 640) {
-      if (layer && LEFT_MOBILE_MAP_IDS.has(primaryMapId)) {
-        popup.dataset.placement = 'mobile-left';
-        const canvasRect = canvas.getBoundingClientRect();
-        const popupRect = popup.getBoundingClientRect();
-        const popupW = popupRect.width || 204;
-        const popupH = popupRect.height || 140;
-        const pad = 8;
-
-        const targetX = (layer.marker.canvasCenterLeftPct / 100) * canvasRect.width;
-        const targetY = (layer.marker.canvasCenterTopPct / 100) * canvasRect.height;
-
-        const rawLeft = targetX - popupW - 14;
-        const clampedLeft = Math.max(pad, Math.min(canvasRect.width - popupW - pad, rawLeft));
-        const rawTop = targetY - popupH / 2;
-        const clampedTop = Math.max(pad, Math.min(canvasRect.height - popupH - pad, rawTop));
-
-        popup.style.left = `${Math.round(clampedLeft)}px`;
-        popup.style.top = `${Math.round(clampedTop)}px`;
+      if (window.innerWidth < 640) {
+        popup.style.removeProperty('left');
+        popup.style.removeProperty('top');
+        // Put popup in top free zone if pin is in lower half, otherwise bottom free zone
+        popup.dataset.placement = y > 52 ? 'mobile-top' : 'mobile-bottom';
         return;
       }
 
-      popup.style.removeProperty('left');
-      popup.style.removeProperty('top');
-      popup.dataset.placement = 'mobile';
-      return;
-    }
+      const openLeft = x > 55;
+      const openAbove = y > 56;
+      const clampedX = Math.max(18, Math.min(82, x));
+      const clampedY = Math.max(14, Math.min(84, y));
 
-    if (!layer) return;
+      popup.style.left = `${clampedX}%`;
+      popup.style.top = `${clampedY}%`;
+      popup.dataset.placement = `${openAbove ? 'top' : 'bottom'}-${openLeft ? 'left' : 'right'}`;
+    };
 
-    const x = layer.marker.canvasCenterLeftPct;
-    const y = layer.marker.canvasCenterTopPct;
+    const hidePopup = () => {
+      popup.hidden = true;
+      popup.classList.remove('is-open');
+      objectBtns.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      pinBtns.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      legendItems.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      activeState = null;
+    };
 
-    // Decide horizontal & vertical anchor so popup always stays nicely inside map canvas
-    const openLeft = x > 56;
-    const openAbove = y > 58;
+    const selectItem = (legendId: string, primaryMapId: string) => {
+      // Toggle off on repeat click of same pin/group
+      if (activeState && activeState.legendId === legendId && activeState.primaryMapId === primaryMapId) {
+        hidePopup();
+        return;
+      }
 
-    const clampedX = Math.max(22, Math.min(78, x));
-    const clampedY = Math.max(16, Math.min(82, y));
+      const legend = getLegendById(legendId) || getLegendByMapId(primaryMapId);
+      if (!legend) return;
 
-    popup.style.left = `${clampedX}%`;
-    popup.style.top = `${clampedY}%`;
-    popup.dataset.placement = `${openAbove ? 'top' : 'bottom'}-${openLeft ? 'left' : 'right'}`;
-  };
+      const resolvedHref = legend.ctaHref ? withBase(legend.ctaHref) : '';
 
-  const selectMapIds = (primaryMapId: string, showPopup = true) => {
-    const payload = buildPayloadForMapId(primaryMapId);
-    if (!payload) return;
+      activeState = {
+        legendId: legend.id,
+        primaryMapId,
+        targetMapIds: legend.mapObjectIds,
+        ctaHref: resolvedHref,
+      };
 
-    activePayload = payload;
-    objectBtns.forEach((btn) => {
-      const id = btn.dataset.mapObject || '';
-      const active = payload.targetMapIds.includes(id);
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
+      objectBtns.forEach((b) => {
+        const active = legend.mapObjectIds.includes(b.dataset.mapObject || '');
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      pinBtns.forEach((b) => {
+        const active = legend.mapObjectIds.includes(b.dataset.mapPin || '');
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      legendItems.forEach((b) => {
+        const active = b.dataset.mapLegend === legend.id;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
 
-    legendItems.forEach((btn) => {
-      const active = btn.dataset.mapLegend === payload.groupKey;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
+      popupTitle.textContent = legend.popupTitle || legend.title;
+      popupSummary.textContent = legend.popupSummary;
 
-    popupTitle.textContent = payload.title;
-    popupSummary.textContent = payload.summary;
-    popupPrice.textContent = payload.price;
-    popupAction.dataset.popupKind = payload.kind;
+      // Conditional price (Block 5.3 rule #4)
+      if (legend.popupPrice) {
+        popupPrice.textContent = legend.popupPrice;
+        popupPrice.hidden = false;
+      } else {
+        popupPrice.textContent = '';
+        popupPrice.hidden = true;
+      }
 
-    if (showPopup) {
+      // Conditional CTA (Block 5.3 rule #4)
+      if (resolvedHref) {
+        popupAction.href = resolvedHref;
+        if (popupActionLabel) popupActionLabel.textContent = legend.ctaLabel || 'ПОДРОБНЕЕ';
+        popupAction.hidden = false;
+      } else {
+        popupAction.hidden = true;
+      }
+
       popup.hidden = false;
       popup.classList.add('is-open');
-      positionPopup(payload.primaryMapId);
-    }
-  };
+      positionPopup(primaryMapId);
+    };
 
-  const hidePopup = () => {
-    popup.classList.remove('is-open');
-    popup.hidden = true;
-    objectBtns.forEach((btn) => {
-      btn.classList.remove('is-active');
-      btn.setAttribute('aria-pressed', 'false');
+    const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const bindCanvasTrigger = (btn: HTMLButtonElement, mapIdAttr: 'mapObject' | 'mapPin') => {
+      const mapId = btn.dataset[mapIdAttr] || '';
+      const groupKey = btn.dataset.mapGroup || '';
+      const groupIds = (btn.dataset.mapGroupIds || mapId).split(',').filter(Boolean);
+
+      btn.addEventListener('pointerenter', () => {
+        if (canHover()) setHover(groupKey, groupIds);
+      });
+      btn.addEventListener('pointerleave', clearHover);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectItem(groupKey, mapId);
+      });
+    };
+
+    objectBtns.forEach((btn) => bindCanvasTrigger(btn, 'mapObject'));
+    pinBtns.forEach((btn) => bindCanvasTrigger(btn, 'mapPin'));
+
+    legendItems.forEach((item) => {
+      const groupKey = item.dataset.mapLegend || '';
+      const mapIds = (item.dataset.mapIds || '').split(',').filter(Boolean);
+      const primary = mapIds[0];
+
+      item.addEventListener('pointerenter', () => {
+        if (canHover()) setHover(groupKey, mapIds);
+      });
+      item.addEventListener('pointerleave', clearHover);
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (primary) selectItem(groupKey, primary);
+      });
     });
-    legendItems.forEach((btn) => {
-      btn.classList.remove('is-active');
-      btn.setAttribute('aria-pressed', 'false');
-    });
-    activePayload = null;
-  };
 
-  // Wire canvas object interactions
-  objectBtns.forEach((btn) => {
-    const id = btn.dataset.mapObject || '';
-    const groupKey = btn.dataset.mapGroup || '';
-    const relatedIds = (btn.dataset.mapGroupIds || id).split(',').filter(Boolean);
-
-    btn.addEventListener('pointerenter', () => {
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        setHover(groupKey, relatedIds);
+    // Smooth-scroll in place if clicking an infra anchor on the current page (/territory/)
+    popupAction.addEventListener('click', (e) => {
+      const href = popupAction.getAttribute('href') || '';
+      const hashIdx = href.indexOf('#');
+      if (hashIdx === -1) return;
+      const hash = href.slice(hashIdx);
+      const targetPath = href.slice(0, hashIdx);
+      const curPath = window.location.pathname;
+      if (!targetPath || targetPath === curPath) {
+        const dest = document.querySelector<HTMLElement>(hash);
+        if (dest) {
+          e.preventDefault();
+          hidePopup();
+          scrollToTarget(dest);
+          history.replaceState(null, '', hash);
+        }
       }
     });
-    btn.addEventListener('pointerleave', clearHover);
-    btn.addEventListener('click', (e) => {
+
+    popupClose?.addEventListener('click', (e) => {
       e.stopPropagation();
-      selectMapIds(id, true);
-    });
-  });
-
-  // Wire legend interactions
-  legendItems.forEach((item) => {
-    const groupKey = item.dataset.mapLegend || '';
-    const mapIds = (item.dataset.mapIds || '').split(',').filter(Boolean);
-    const primaryMapId = mapIds[0];
-
-    item.addEventListener('pointerenter', () => {
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        setHover(groupKey, mapIds);
-      }
-    });
-    item.addEventListener('pointerleave', clearHover);
-    item.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (primaryMapId) {
-        selectMapIds(primaryMapId, true);
-      }
-    });
-  });
-
-  popupAction.addEventListener('click', () => {
-    if (!activePayload) return;
-    if (activePayload.kind === 'cabin' && activePayload.cabinId) {
-      dispatchCabinModalOpen(activePayload.cabinId);
-    } else if (activePayload.href) {
-      window.location.href = activePayload.href;
-    }
-  });
-
-  popupClose?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    hidePopup();
-  });
-
-  canvas.addEventListener('click', (e) => {
-    const target = e.target as HTMLElement;
-    if (!target.closest('[data-map-object]') && !target.closest('[data-map-popup]')) {
       hidePopup();
-    }
-  });
+    });
 
-  window.addEventListener('resize', () => {
-    if (activePayload && !popup.hidden) {
-      positionPopup(activePayload.primaryMapId);
-    }
-  });
+    canvas.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest('[data-map-object]') && !target.closest('[data-map-pin]') && !target.closest('[data-map-popup]')) {
+        hidePopup();
+      }
+    });
 
-  window.addEventListener('totem:map-select', (event) => {
-    const customEvent = event as CustomEvent<{ mapId?: string }>;
-    if (customEvent.detail?.mapId) {
-      selectMapIds(customEvent.detail.mapId, true);
-    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeState) {
+        hidePopup();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (activeState && !popup.hidden) {
+        positionPopup(activeState.primaryMapId);
+      }
+    });
   });
 }

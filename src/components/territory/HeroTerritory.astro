@@ -4,12 +4,13 @@ import { defaultContent } from '../../lib/content';
 import { phpBind } from '../../lib/php-bridge';
 
 const { territoryPage } = defaultContent;
+const { hero } = territoryPage;
 
-const title1 = phpBind('territoryPage.heroTitleLine1', territoryPage.heroTitleLine1);
-const title2 = phpBind('territoryPage.heroTitleLine2', territoryPage.heroTitleLine2);
-const subtitle = phpBind('territoryPage.heroSubtitle', territoryPage.heroSubtitle);
-const heroImg = phpBind('territoryPage.heroIllustration', territoryPage.heroIllustration, 'url');
-const heroAlt = phpBind('territoryPage.heroIllustrationAlt', territoryPage.heroIllustrationAlt, 'attr');
+const title1 = phpBind('territoryPage.hero.titleLines.0', hero.titleLines[0]);
+const title2 = phpBind('territoryPage.hero.titleLines.1', hero.titleLines[1]);
+const subtitle = phpBind('territoryPage.hero.description', hero.description);
+const heroImg = phpBind('territoryPage.hero.illustration.src', hero.illustration.src, 'url');
+const heroAlt = phpBind('territoryPage.hero.illustration.alt', hero.illustration.alt, 'attr');
 ---
 
 <section class="hero-territory">
@@ -25,9 +26,9 @@ const heroAlt = phpBind('territoryPage.heroIllustrationAlt', territoryPage.heroI
 
     <Button
       variant="dark"
-      label={territoryPage.heroCtaLabel}
-      bindPath="territoryPage.heroCtaLabel"
-      action="open-booking"
+      label={hero.ctaLabel}
+      bindPath="territoryPage.hero.ctaLabel"
+      bookingAction="booking-open"
       class="hero-territory__cta"
     />
   </div>
@@ -50,20 +51,21 @@ const heroAlt = phpBind('territoryPage.heroIllustrationAlt', territoryPage.heroI
     display: flex;
     flex-direction: column;
     gap: 2.4rem;
+    min-height: 59.5rem;
     padding-bottom: 3.2rem;
     width: 100%;
     overflow: clip;
   }
 
   .hero-territory__spacer {
-    height: 6.2rem;
+    height: 6.4rem;
     flex-shrink: 0;
   }
 
   .hero-territory__content {
     position: relative;
     z-index: 2;
-    padding: 0 1.6rem;
+    padding: 0 var(--container-px);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -97,7 +99,7 @@ const heroAlt = phpBind('territoryPage.heroIllustrationAlt', territoryPage.heroI
 
   .hero-territory__illustration {
     width: 100%;
-    padding-inline: 1.6rem;
+    padding-inline: var(--container-px);
     display: flex;
     justify-content: center;
   }
@@ -112,6 +114,7 @@ const heroAlt = phpBind('territoryPage.heroIllustrationAlt', territoryPage.heroI
 
   @media (min-width: 640px) {
     .hero-territory {
+      min-height: 71.6rem;
       padding-bottom: 3.2rem;
     }
 
@@ -135,7 +138,7 @@ const heroAlt = phpBind('territoryPage.heroIllustrationAlt', territoryPage.heroI
 
   @media (min-width: 1024px) {
     .hero-territory {
-      min-height: 72rem;
+      min-height: 80rem;
       padding-bottom: 12.8rem;
       gap: 6.4rem;
     }
@@ -145,7 +148,7 @@ const heroAlt = phpBind('territoryPage.heroIllustrationAlt', territoryPage.heroI
     }
 
     .hero-territory__content {
-      padding: 3.2rem;
+      padding: 3.2rem var(--container-px);
       gap: 3.2rem;
     }
 
@@ -156,7 +159,7 @@ const heroAlt = phpBind('territoryPage.heroIllustrationAlt', territoryPage.heroI
     .hero-territory__illustration {
       position: absolute;
       left: 82.4rem;
-      top: 30.7rem;
+      top: 34.7rem;
       width: 61.6rem;
       height: 41.3rem;
       padding: 0;

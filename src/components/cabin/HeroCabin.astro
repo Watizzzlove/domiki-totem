@@ -18,6 +18,8 @@ const { booking } = defaultContent;
     <img
       src={phpBind(`cabins.${cabinIdx}.heroImage.src`, cabin.heroImage.src, 'url')}
       alt={phpBind(`cabins.${cabinIdx}.heroImage.alt`, cabin.heroImage.alt, 'attr')}
+      width="1280"
+      height="853"
       class="hero-cabin__img"
       fetchpriority="high"
       loading="eager"

@@ -3,6 +3,7 @@ import BookingSearch from '../BookingSearch.astro';
 import Icon from '../Icon.astro';
 import { defaultContent } from '../../lib/content';
 import { phpBind } from '../../lib/php-bridge';
+import { withBase } from '../../lib/base';
 
 const { homePage, site } = defaultContent;
 const { hero } = homePage;
@@ -15,6 +16,7 @@ const desc1 = phpBind('homePage.hero.descriptionLines.0', hero.descriptionLines[
 const desc2 = phpBind('homePage.hero.descriptionLines.1', hero.descriptionLines[1]);
 const desc3 = phpBind('homePage.hero.descriptionLines.2', hero.descriptionLines[2]);
 const heroImg = phpBind('homePage.hero.backgroundImage.src', hero.backgroundImage.src, 'url');
+const heroSrcset = `${withBase('/assets/photos/hero-main-800.webp')} 800w, ${withBase('/assets/photos/hero-main-1440.webp')} 1440w, ${heroImg} 2560w`;
 const heroAlt = phpBind('homePage.hero.backgroundImage.alt', hero.backgroundImage.alt, 'attr');
 const rating = phpBind('site.yandex.rating', yandex.rating);
 const reviewsCount = phpBind('site.yandex.reviewsCountLabel', yandex.reviewsCountLabel);
@@ -25,7 +27,11 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
   <div class="hero-home__bg skeleton-surface skeleton-surface--dark" aria-hidden="true">
     <img
       src={heroImg}
+      srcset={heroSrcset}
+      sizes="100vw"
       alt={heroAlt}
+      width="2560"
+      height="1704"
       class="hero-home__img"
       fetchpriority="high"
       loading="eager"

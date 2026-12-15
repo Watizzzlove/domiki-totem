@@ -14,6 +14,8 @@ export interface Props {
   ogDescription?: string;
   ogImage?: string;
   heroPreload?: string;
+  heroPreloadSrcset?: string;
+  heroPreloadSizes?: string;
   canonicalPath: string;
   titleBind?: string;
   descriptionBind?: string;
@@ -29,6 +31,8 @@ const {
   ogDescription = description,
   ogImage = defaultContent.homePage.hero.backgroundImage.src,
   heroPreload,
+  heroPreloadSrcset,
+  heroPreloadSizes,
   canonicalPath,
   titleBind,
   descriptionBind,
@@ -111,7 +115,16 @@ const dynamicFaqLd = isPhpBuild()
     <link rel="icon" type="image/svg+xml" href={withBase('/assets/brand/logo-dark.svg')} />
     <link rel="preload" href={withBase('/fonts/futura-pt-book.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={withBase('/fonts/futura-pt-light.woff2')} as="font" type="font/woff2" crossorigin />
-    {heroPreload && <link rel="preload" as="image" href={heroPreload} fetchpriority="high" />}
+    {heroPreload && (
+      <link
+        rel="preload"
+        as="image"
+        href={heroPreload}
+        imagesrcset={heroPreloadSrcset}
+        imagesizes={heroPreloadSizes}
+        fetchpriority="high"
+      />
+    )}
 
     {jsonLdEnabledStart && <Fragment set:html={jsonLdEnabledStart} />}
     <script type="application/ld+json" set:html={dynamicLodgingLd} />

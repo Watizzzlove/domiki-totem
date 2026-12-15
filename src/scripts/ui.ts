@@ -30,6 +30,7 @@ function initBurgerMenu(): void {
     lastTrigger = openBtn;
     syncOrigin();
     overlay.classList.add('is-open');
+    overlay.removeAttribute('inert');
     overlay.setAttribute('aria-hidden', 'false');
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('is-locked');
@@ -41,6 +42,7 @@ function initBurgerMenu(): void {
     isOpen = false;
     syncOrigin();
     overlay.classList.remove('is-open');
+    overlay.setAttribute('inert', '');
     overlay.setAttribute('aria-hidden', 'true');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('is-locked');
@@ -71,26 +73,6 @@ function initBurgerMenu(): void {
 
   overlay.querySelectorAll('[data-booking-action]').forEach((btn) => {
     btn.addEventListener('click', () => close(), true);
-  });
-}
-
-function initImageLoadStates(): void {
-  const surfaces = document.querySelectorAll<HTMLElement>('.skeleton-surface');
-  surfaces.forEach((surface) => {
-    const img = surface.querySelector<HTMLImageElement>('img');
-    if (!img) {
-      surface.classList.add('is-loaded');
-      return;
-    }
-
-    const markLoaded = () => surface.classList.add('is-loaded');
-
-    if (img.complete && img.naturalWidth > 0) {
-      markLoaded();
-    } else {
-      img.addEventListener('load', markLoaded, { once: true });
-      img.addEventListener('error', markLoaded, { once: true });
-    }
   });
 }
 
@@ -270,6 +252,5 @@ export function initUi(): void {
   initBurgerMenu();
   initHeaderScrollBehavior();
   initRevealFooter();
-  initImageLoadStates();
   initGlobalActions();
 }

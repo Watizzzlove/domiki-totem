@@ -48,6 +48,8 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
             <img
               src={bindPrefix ? phpBind(`${bindPrefix}.photos.${pIdx}.src`, photo.src, 'url') : photo.src}
               alt={bindPrefix ? phpBind(`${bindPrefix}.photos.${pIdx}.alt`, photo.alt, 'attr') : photo.alt}
+              width="1280"
+              height="960"
               class="base-el__img"
               loading="lazy"
               decoding="async"

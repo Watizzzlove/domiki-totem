@@ -1,4 +1,4 @@
-/* Shimmer Skeleton Loading States (CLS = 0) */
+/* Static calm photo surface fallbacks (no shimmer/skeleton animations, CLS = 0) */
 .skeleton-surface {
   position: relative;
   overflow: hidden;
@@ -7,42 +7,6 @@
 
 .skeleton-surface--dark {
   background-color: #23362b;
-}
-
-.skeleton-surface::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(
-    100deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.55) 50%,
-    transparent 80%
-  );
-  animation: totem-shimmer 1.4s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.skeleton-surface--dark::after {
-  background: linear-gradient(
-    100deg,
-    transparent 20%,
-    rgba(180, 190, 184, 0.14) 50%,
-    transparent 80%
-  );
-}
-
-.skeleton-surface.is-loaded::after {
-  display: none;
-  animation: none;
-}
-
-@keyframes totem-shimmer {
-  100% {
-    transform: translateX(100%);
-  }
 }
 
 /* Shared card photo hover zoom (Desktop only — avoid idle will-change GPU bloat) */

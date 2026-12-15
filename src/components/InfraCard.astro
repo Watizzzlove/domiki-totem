@@ -25,6 +25,8 @@ const resolvedHref = card.href ? withBase(card.href) : undefined;
   <img
     src={phpBind(`${bindPrefix}.image.src`, card.image.src, 'url')}
     alt={phpBind(`${bindPrefix}.image.alt`, card.image.alt, 'attr')}
+    width="1280"
+    height="853"
     class="infra-obj-card__bg totem-photo-zoom"
     loading="lazy"
     decoding="async"

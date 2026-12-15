@@ -17,7 +17,7 @@ const items = Array.from({ length: Math.max(0, count) }, (_, i) => i);
 ---
 
 {items.length > 1 && (
-  <div class:list={['totem-pagination', extraClass]} role="tablist" aria-label={ariaLabel} data-carousel-pagination>
+  <div class:list={['totem-pagination', extraClass]} role="group" aria-label={ariaLabel} data-carousel-pagination>
     {items.map((idx) => (
       <button
         type="button"

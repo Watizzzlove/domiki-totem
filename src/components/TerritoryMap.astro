@@ -46,7 +46,7 @@ function pinVars(pin: (typeof pins)[number]): string {
 
   <div class="map-section__body">
     <div class="map-section__legend-col">
-      <div class="map-legend" role="list" aria-label="Объекты территории">
+      <div class="map-legend" role="group" aria-label="Объекты территории">
         {legendItems.map((item, idx) => (
           <button
             type="button"
@@ -85,18 +85,12 @@ function pinVars(pin: (typeof pins)[number]): string {
 
     <div class="map-canvas-wrap">
       <div class="map-canvas" data-map-canvas>
-        <!-- Updated 8-color roads layer -->
+        <!-- Updated 8-color roads layer (single composite inline SVG, 0 HTTP requests) -->
         <div class="map-roads" style={toCssStyle(mapRoadsLayer.boxStyle)} aria-hidden="true">
-          {mapRoadsLayer.sprites.map((sp) => (
-            <div class="map-sprite-box" style={toCssStyle(sp.boxStyle)}>
-              <div class="map-sprite-inner" style={toCssStyle(sp.innerStyle)}>
-                <img src={withBase(sp.src)} alt="" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          ))}
+          <Fragment set:html={mapRoadsLayer.svg} />
         </div>
 
-        <!-- 13 Interactive Building/Zone Visual Layers -->
+        <!-- 13 Interactive Building/Zone Visual Layers (composite inline SVGs) -->
         {mapObjects.map((obj) => {
           const legend = findLegendForMapId(obj.id);
           return (
@@ -111,13 +105,7 @@ function pinVars(pin: (typeof pins)[number]): string {
               aria-pressed="false"
             >
               <span class="map-object__sprites" aria-hidden="true">
-                {obj.sprites.map((sp) => (
-                  <span class="map-sprite-box" style={toCssStyle(sp.boxStyle)}>
-                    <span class="map-sprite-inner" style={toCssStyle(sp.innerStyle)}>
-                      <img src={withBase(sp.src)} alt="" loading="lazy" decoding="async" />
-                    </span>
-                  </span>
-                ))}
+                <Fragment set:html={obj.svg} />
               </span>
             </button>
           );
@@ -352,18 +340,20 @@ function pinVars(pin: (typeof pins)[number]): string {
     overflow: visible;
   }
 
-  .map-roads,
-  .map-sprite-box,
-  .map-sprite-inner {
+  .map-roads {
     position: absolute;
     pointer-events: none;
   }
 
-  .map-sprite-inner img {
-    display: block;
+  .map-canvas :global(.map-composite-svg) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     max-width: none;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
   }
 
   .map-object {

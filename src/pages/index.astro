@@ -7,8 +7,10 @@ import InfrastructureBento from '../components/home/InfrastructureBento.astro';
 import TerritoryMap from '../components/TerritoryMap.astro';
 import Footer from '../components/Footer.astro';
 import { defaultContent } from '../lib/content';
+import { withBase } from '../lib/base';
 
 const { seo, hero } = defaultContent.homePage;
+const heroPreloadSrcset = `${withBase('/assets/photos/hero-main-800.webp')} 800w, ${withBase('/assets/photos/hero-main-1440.webp')} 1440w, ${hero.backgroundImage.src} 2560w`;
 ---
 
 <BaseLayout
@@ -18,6 +20,8 @@ const { seo, hero } = defaultContent.homePage;
   ogTitle={seo.ogTitle}
   ogDescription={seo.ogDescription}
   heroPreload={hero.backgroundImage.src}
+  heroPreloadSrcset={heroPreloadSrcset}
+  heroPreloadSizes="100vw"
   canonicalPath="/"
   titleBind="homePage.seo.title"
   descriptionBind="homePage.seo.description"

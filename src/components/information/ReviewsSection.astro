@@ -34,6 +34,7 @@ const placeholderText = site.yandex.reviewsPlaceholderText;
       </div>
     )}
   </div>
+  <a class="reviews-link" href={field('site.yandex.mapsPlaceUrl', site.yandex.mapsPlaceUrl)} target="_blank" rel="noopener noreferrer">Открыть на Яндекс Картах ↗</a>
 </section>
 
 <style>
@@ -42,17 +43,27 @@ const placeholderText = site.yandex.reviewsPlaceholderText;
     padding: 4rem var(--container-px);
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 2.4rem;
     width: 100%;
   }
 
+  .reviews-link {
+    color: var(--totem-coniferous);
+    font-size: max(16px, var(--fs-p-big));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   .reviews-section__head {
     flex-shrink: 0;
+    text-align: center;
   }
 
   .reviews-embed {
-    width: 100%;
-    height: 54.4rem;
+    /* The Yandex panel stops growing at 760 CSS pixels, even when rem scales. */
+    width: min(100%, 762px);
+    height: clamp(480px, 54.4rem, 680px);
     border-radius: var(--radius-card);
     overflow: hidden;
     background-color: var(--totem-soft-coniferous);
@@ -60,7 +71,7 @@ const placeholderText = site.yandex.reviewsPlaceholderText;
 
   .reviews-embed--live {
     background-color: var(--totem-white);
-    border: max(1px, 0.1rem) solid var(--totem-soft-coniferous);
+    border: 1px solid var(--totem-soft-coniferous);
   }
 
   .reviews-embed__iframe {
@@ -103,20 +114,7 @@ const placeholderText = site.yandex.reviewsPlaceholderText;
   @media (min-width: 1024px) {
     .reviews-section {
       padding: 6.4rem var(--container-px);
-      flex-direction: row;
-      align-items: flex-start;
-      justify-content: space-between;
       gap: 4.8rem;
-    }
-
-    .reviews-embed {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
-    .reviews-embed--live {
-      flex: 0 1 76rem;
-      max-width: 76rem;
     }
   }
 </style>

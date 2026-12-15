@@ -1,6 +1,6 @@
 ---
 import BookingSearch from '../BookingSearch.astro';
-import Icon from '../Icon.astro';
+import { withBase } from '../../lib/base';
 import { defaultContent } from '../../lib/content';
 import { edit, field, homeHeroImage } from '../../lib/cms';
 
@@ -9,9 +9,7 @@ const { hero } = homePage;
 const { yandex } = site;
 
 const image = homeHeroImage(hero.backgroundImage.src);
-const rating = yandex.rating;
-const reviewsCount = yandex.reviewsCountLabel;
-const mapsUrl = yandex.mapsPlaceUrl;
+const badgeUrl = 'https://yandex.ru/sprav/widget/rating-badge/' + yandex.oid + '?theme=dark';
 ---
 
 <section class="hero-home">
@@ -48,26 +46,20 @@ const mapsUrl = yandex.mapsPlaceUrl;
         <span class="hero-home__line">{field('hero.descriptionLines.2', hero.descriptionLines[2])}</span>
       </p>
 
-      <a
-        href={field('site.yandex.mapsPlaceUrl', mapsUrl)}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="yandex-rating glass-uniform-16"
-        aria-label={`Рейтинг на Яндекс.Картах: ${field('site.yandex.rating', rating)}, ${field('site.yandex.reviewsCountLabel', reviewsCount)}`}
-      >
-        <Icon name="yandex-maps-badge" size={24} class="yandex-rating__logo" />
-        <span class="yandex-rating__score" data-cms-edit={edit('text', 'site.yandex.rating')}>{field('site.yandex.rating', rating)}</span>
-        <span class="yandex-rating__reviews">
-          <span class="yandex-rating__stars" aria-hidden="true">
-            <Icon name="star_fill" theme="external" size={18} class="yandex-rating__star" />
-            <Icon name="star_fill" theme="external" size={18} class="yandex-rating__star" />
-            <Icon name="star_fill" theme="external" size={18} class="yandex-rating__star" />
-            <Icon name="star_fill" theme="external" size={18} class="yandex-rating__star" />
-            <Icon name="star_fill" theme="external" size={18} class="yandex-rating__star" />
-          </span>
-          <span class="yandex-rating__count" data-cms-edit={edit('text', 'site.yandex.reviewsCountLabel')}>{field('site.yandex.reviewsCountLabel', reviewsCount)}</span>
-        </span>
-      </a>
+      <div class="yandex-rating">
+        <div class="yandex-rating__badge">
+          <iframe
+            src={field('site.yandex.badgeUrl', badgeUrl)}
+            title="Рейтинг на Яндекс Картах"
+            data-cms-edit={edit('yandex', 'site.yandex.reviewsEmbedUrl')}
+            width="150"
+            height="50"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <a class="yandex-rating__link" href={withBase('/information/#reviews')}>Читать отзывы</a>
+      </div>
     </div>
   </div>
 
@@ -156,62 +148,32 @@ const mapsUrl = yandex.mapsPlaceUrl;
     color: var(--totem-white);
   }
 
-  /* Yandex Rating glass pill */
   .yandex-rating {
-    display: inline-flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-    padding: 0.8rem 1rem;
-    border-radius: 1.6rem;
-    background-color: var(--totem-blur-transparent);
-    color: var(--totem-white);
-    transition: background-color 220ms ease, transform 220ms var(--ease-out-expo);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .yandex-rating:hover {
-      background-color: var(--totem-blur-coniferous);
-      transform: translateY(-0.2rem);
-    }
-  }
-
-  .yandex-rating :global(.yandex-rating__logo) {
-    width: 2.2rem;
-    height: 2.2rem;
     flex-shrink: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
   }
 
-  .yandex-rating__score {
-    font-size: var(--fs-label-lg);
-    line-height: var(--lh-label-lg);
-    letter-spacing: var(--ls-label-lg);
+  .yandex-rating__badge,
+  .yandex-rating__badge iframe {
+    width: 150px;
+    height: 50px;
+    display: block;
+    border: 0;
+  }
+
+  .yandex-rating__badge {
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .yandex-rating__link {
     color: var(--totem-white);
-    white-space: nowrap;
-  }
-
-  .yandex-rating__reviews {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
-  }
-
-  .yandex-rating__stars {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-  }
-
-  .yandex-rating__stars :global(.yandex-rating__star) {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  .yandex-rating__count {
-    font-size: var(--fs-p-small);
-    line-height: var(--lh-p-small);
-    color: var(--totem-white);
-    white-space: nowrap;
+    font-size: max(14px, var(--fs-p-small));
+    line-height: 1.35;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   @media (min-width: 640px) {
@@ -233,16 +195,6 @@ const mapsUrl = yandex.mapsPlaceUrl;
       flex-direction: row;
       align-items: flex-start;
       gap: 3.2rem;
-    }
-
-    .yandex-rating :global(.yandex-rating__logo) {
-      width: 2.4rem;
-      height: 2.4rem;
-    }
-
-    .yandex-rating__stars :global(.yandex-rating__star) {
-      width: 1.7rem;
-      height: 1.7rem;
     }
   }
 
@@ -268,16 +220,6 @@ const mapsUrl = yandex.mapsPlaceUrl;
 
     .hero-home__subtitle {
       padding-left: 1.6rem;
-    }
-
-    .yandex-rating {
-      gap: 0.88rem;
-      padding: 0.75rem 0.9rem;
-    }
-
-    .yandex-rating__stars :global(.yandex-rating__star) {
-      width: 1.76rem;
-      height: 1.76rem;
     }
   }
 </style>

@@ -15,8 +15,7 @@ final class Content
     public function __construct(private readonly array $base, private readonly Media $media)
     {
         $this->schema = json_decode(file_get_contents(__DIR__ . '/../content.schema.json'), false, 512, JSON_THROW_ON_ERROR);
-        $data = $base;
-        $data['schemaVersion'] = 2;
+        $data = self::withBrandFields($base);
         $data['revision'] = 1;
         $data['site'] += ['checkIn' => '14:00', 'checkOut' => '12:00', 'petsAllowed' => true];
         $data['technical'] = [
@@ -84,6 +83,29 @@ final class Content
             $result[$key] = $this->project($value[$key], $child, "$path.$key");
         }
         return $result;
+    }
+
+    // Read old snapshots without rewriting their history or advancing the draft.
+    public static function upgrade(array $data): array
+    {
+        if (($data['schemaVersion'] ?? null) !== 2) {
+            return $data;
+        }
+        return self::withBrandFields($data);
+    }
+
+    private static function withBrandFields(array $data): array
+    {
+        unset($data['site']['yandex']['rating'], $data['site']['yandex']['reviewsCountLabel']);
+        $data['site']['faviconId'] = '';
+        foreach (['homePage', 'territoryPage', 'informationPage'] as $page) {
+            $data[$page]['seo']['shareImageId'] = '';
+        }
+        foreach ($data['cabins'] as $id => $cabin) {
+            $data['cabins'][$id]['seo']['shareImageId'] = '';
+        }
+        $data['schemaVersion'] = 3;
+        return $data;
     }
 
     public function seed(): array
@@ -172,6 +194,9 @@ final class Content
         foreach ($source as $key => $value) {
             $data[$key] = is_array($value) ? $this->resolveImages($value, $public) : $value;
         }
+        if (!empty($data['shareImageId'])) {
+            $data['shareUrl'] = $this->media->brandUrl('share', $data['shareImageId'], $public);
+        }
         if (isset($data['photos'])) {
             $data['count'] = count($data['photos']);
             $data['empty'] = !$data['count'];
@@ -189,6 +214,7 @@ final class Content
         $count = count($docs);
         $data['hasDocumentPages'] = $count > 1;
         foreach ($docs as $i => &$doc) {
+            $doc['publicUrl'] = $this->media->pdfUrl($doc['pdfId']);
             $doc['fileUrl'] = $this->media->pdf($doc['pdfId'], $public);
             if ($doc['id'] === 'privacy-policy') {
                 $data['site']['legal']['privacyPolicyUrl'] = $doc['fileUrl'];
@@ -208,6 +234,13 @@ final class Content
         $data = $this->resolveImages($data, $public);
         $this->documents($data, $public);
         $site = &$data['site'];
+        $site['iconUrl'] = $site['faviconId']
+            ? $this->media->brandUrl('favicon', $site['faviconId'], $public)
+            : '/assets/brand/logo-dark.svg';
+        if (!preg_match('~^https://(?:www\.)?yandex\.ru/maps-reviews-widget/([0-9]+)/?(?:\?|$)~', $site['yandex']['reviewsEmbedUrl'], $m)) {
+            throw new InvalidArgumentException('Укажите адрес виджета отзывов Яндекса с числовым ID организации.');
+        }
+        $site['yandex']['badgeUrl'] = "https://yandex.ru/sprav/widget/rating-badge/$m[1]?theme=dark";
         $site['phoneHref'] = 'tel:+' . preg_replace('/\D/', '', $site['phoneDisplay']);
         $site['hasMessengers'] = (bool) array_filter($site['messengers']);
         $site['yandex'] += $this->base['site']['yandex'];

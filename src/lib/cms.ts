@@ -22,7 +22,7 @@ export function jsonField(path: string, value: unknown): string {
     : JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e').replaceAll('&', '\\u0026');
 }
 
-export function edit(type: 'map' | 'documents' | 'text' | 'heading' | 'price' | 'image' | 'gallery' | 'list', path: string) {
+export function edit(type: 'yandex' | 'map' | 'documents' | 'text' | 'heading' | 'price' | 'image' | 'gallery' | 'list', path: string) {
   return exporting ? `${type}:${path}` : undefined;
 }
 

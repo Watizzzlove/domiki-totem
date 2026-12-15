@@ -49,9 +49,14 @@ final class Media
         return $id;
     }
 
+    public function pdfUrl(string $id): string
+    {
+        return $this->pdfs[$id] ?? "/documents/$id.pdf";
+    }
+
     public function pdf(string $id, string $public): string
     {
-        $url = $this->pdfs[$id] ?? "/documents/$id.pdf";
+        $url = $this->pdfUrl($id);
         $source = isset($this->pdfs[$id]) ? $this->assets . $url : $this->storage . "/pdf/$id.pdf";
         if (!is_file($source)) {
             throw new RuntimeException('Не найден PDF документа.');
@@ -84,10 +89,78 @@ final class Media
         return ['assetId' => $key, 'alt' => $image['alt']];
     }
 
+
+    private const BRAND_FILES = [
+        'favicon' => [192, 192, 'png'],
+        'share' => [1200, 630, 'jpg'],
+    ];
+
+    /** Keep transparency and fit the icon. Fill social cards with a centred crop. */
+    private function encodeBrandImage(\GdImage $source, string $role, string $hash): void
+    {
+        [$width, $height] = self::BRAND_FILES[$role];
+        $dir = $this->storage . '/brand';
+        if (!is_dir($dir) && !mkdir($dir, 0700, true)) {
+            throw new RuntimeException('Cannot create brand image directory');
+        }
+        $dest = $this->brandFile($role, $hash);
+        if (is_file($dest)) {
+            return;
+        }
+        $tmp = $dest . '.' . bin2hex(random_bytes(6));
+        $out = imagecreatetruecolor($width, $height);
+        $icon = $role === 'favicon';
+        if ($icon) {
+            imagealphablending($out, false);
+            imagesavealpha($out, true);
+            imagefill($out, 0, 0, imagecolorallocatealpha($out, 0, 0, 0, 127));
+        } else {
+            imagefill($out, 0, 0, imagecolorallocate($out, 255, 255, 255));
+        }
+        $x = imagesx($source);
+        $y = imagesy($source);
+        $scale = $icon ? min($width / $x, $height / $y) : max($width / $x, $height / $y);
+        $sw = max(1, min($x, (int) round($width / $scale)));
+        $sh = max(1, min($y, (int) round($height / $scale)));
+        $w = max(1, min($width, (int) round($sw * $scale)));
+        $h = max(1, min($height, (int) round($sh * $scale)));
+        imagecopyresampled($out, $source, intdiv($width - $w, 2), intdiv($height - $h, 2),
+            intdiv($x - $sw, 2), intdiv($y - $sh, 2), $w, $h, $sw, $sh);
+        $encoded = $icon ? imagepng($out, $tmp, 8) : imagejpeg($out, $tmp, 88);
+        if (!$encoded || !getimagesize($tmp) || !rename($tmp, $dest)) {
+            throw new RuntimeException('Cannot encode site image');
+        }
+    }
+
+    public function brandFile(string $role, string $hash): string
+    {
+        $ext = self::BRAND_FILES[$role][2];
+        return $this->storage . "/brand/$role-$hash.$ext";
+    }
+
+    public function brandUrl(string $role, string $hash, string $public): string
+    {
+        $source = $this->brandFile($role, $hash);
+        if (!is_file($source)) {
+            throw new \InvalidArgumentException('Загрузите изображение заново.');
+        }
+        if ($public === '') {
+            return "/admin/brand/$role/$hash";
+        }
+        $url = '/assets/brand/' . basename($source);
+        if (!is_file($public . $url) && !copy($source, $public . $url)) {
+            throw new RuntimeException('Cannot publish site image');
+        }
+        return $url;
+    }
+
     /** Create immutable, content-addressed derivatives outside the public directory. */
     public function import(string $file, string $role): string
     {
-        $widths = self::WIDTHS[$role] ?? throw new RuntimeException('Unknown image role');
+        $widths = self::WIDTHS[$role] ?? [];
+        if (!$widths && !isset(self::BRAND_FILES[$role])) {
+            throw new RuntimeException('Unknown image role');
+        }
         if (!is_file($file) || filesize($file) > 20 * 1024 * 1024) {
             throw new RuntimeException('Image missing or larger than 20 MiB');
         }
@@ -95,9 +168,10 @@ final class Media
         if (!$info || $info[0] * $info[1] > 24000000 || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) {
             throw new RuntimeException('Expected a JPEG, PNG or WebP up to 24 MP');
         }
-        $hash = hash('sha256', 'webp-v1|' . $role . '|' . hash_file('sha256', $file));
+        $format = isset(self::BRAND_FILES[$role]) ? 'brand-v1' : 'webp-v1';
+        $hash = hash('sha256', "$format|$role|" . hash_file('sha256', $file));
         $target = $this->storage . '/media/' . $hash;
-        if (is_dir($target)) {
+        if ($widths && is_dir($target)) {
             return $hash;
         }
         $source = @imagecreatefromstring(file_get_contents($file));
@@ -115,6 +189,10 @@ final class Media
             if ($angle) {
                 $source = imagerotate($source, $angle, 0);
             }
+        }
+        if (isset(self::BRAND_FILES[$role])) {
+            $this->encodeBrandImage($source, $role, $hash);
+            return $hash;
         }
         $tmp = $target . '-' . bin2hex(random_bytes(6));
         if (!mkdir($tmp, 0700, true)) {

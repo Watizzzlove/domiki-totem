@@ -19,6 +19,8 @@ const icons = {
   cabin: 'M2 12 12 3l10 9M5 10v11h14V10M8 14h8M8 17h8',
   down: 'M6 9l6 6 6-6',
   up: 'M6 15l6-6 6 6',
+  left: 'M15 6l-6 6 6 6',
+  right: 'M9 6l6 6-6 6',
   search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
   gear: 'M4 6h4m4 0h8M4 17h9m4 0h3M12 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   calendar: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15h3',
@@ -142,7 +144,7 @@ async function busy(task) {
     report(error);
   } finally {
     locked = false;
-    $('#apply').disabled = false;
+    $('#apply').disabled = !!fields.querySelector('[data-needs-pdf]');
     $('#fields').inert = false;
   }
 }
@@ -175,7 +177,7 @@ function resize() {
   frame.style.transform = 'scale(' + scale + ')';
   $('#canvas').style.width = viewport * scale + 'px';
 }
-function navigate(page, hash = '', keep = false) {
+function navigate(page, hash = '', keep = false, reveal = '') {
   const scroll = keep && frame.contentDocument ? frame.contentWindow.scrollY : 0;
   route = page;
   hideMobile();
@@ -188,7 +190,17 @@ function navigate(page, hash = '', keep = false) {
     const current = frame.contentDocument?.location;
     const fallback = state.routes.find((r) => r.path === current?.pathname);
     if (fallback) return navigate(fallback, current.hash);
-    if (!attachEditor(frame, mode, state.routes, navigate, edit, icon)) {
+    if (
+      !attachEditor(
+        frame,
+        mode,
+        state.routes,
+        navigate,
+        edit,
+        icon,
+        state.draft.informationPage.documents.length,
+      )
+    ) {
       report(Error('Не удалось показать страницу. Обновите редактор.'));
       return;
     }
@@ -196,6 +208,7 @@ function navigate(page, hash = '', keep = false) {
     const restore = () => {
       if (hash) doc.getElementById(hash.slice(1))?.scrollIntoView();
       else frame.contentWindow.scrollTo(0, scroll);
+      if (reveal) doc.querySelector(reveal)?.scrollIntoView({ block: 'nearest', inline: 'center' });
     };
     restore();
     doc.fonts.ready.then(restore);
@@ -262,11 +275,11 @@ function refresh(result) {
       : 'Первая публикация';
   $('.utilities a').hidden = !state.published;
 }
-async function commit(action, data, message) {
+async function commit(action, data, message, reveal = '') {
   const result = await request(action, data);
   refresh(result);
   dialog.close();
-  if (action !== 'publish') navigate(route, '', true);
+  if (action !== 'publish') navigate(route, '', true, reveal);
   notify(message);
 }
 function open(title, save, apply = 'Применить', cls = '') {
@@ -279,10 +292,11 @@ function open(title, save, apply = 'Применить', cls = '') {
   $('#error').hidden = true;
   $('#apply').textContent = apply;
   $('#apply').hidden = !apply;
+  $('#apply').disabled = false;
   $('#cancel').textContent = apply ? 'Отмена' : 'Закрыть';
   form.onsubmit = (event) => {
     event.preventDefault();
-    if (apply)
+    if (apply && !$('#apply').disabled)
       busy(
         save ||
           (async () => {
@@ -361,12 +375,13 @@ function uploadButton(label, accept, many, onFiles, cls = 'drop') {
   wrapper.append(choose, picker);
   const handle = (files) =>
     busy(async () => {
+      const label = $('#apply').textContent;
       $('#apply').textContent = 'Загрузка…';
       try {
         await onFiles([...files]);
       } finally {
         picker.value = '';
-        $('#apply').textContent = 'Применить';
+        $('#apply').textContent = label;
       }
     });
   picker.onchange = () => handle(picker.files);
@@ -490,106 +505,294 @@ function gallery(path, multiple) {
   }
   draw();
 }
-function documents() {
-  open('Документы', null, 'Применить', 'wide');
+
+function documentCard(path) {
+  const adding = !path;
+  open(adding ? 'Новый документ' : 'Карточка документа', async () => {
+    if (!differences(state.draft, pending).length) return dialog.close();
+    const index = Math.min(i, docs.length - 1);
+    await commit('save', pending, 'Черновик сохранён', '[data-doc-index="' + index + '"]');
+  });
   const docs = pending.informationPage.documents;
-  function draw() {
-    const scroll = fields.scrollTop;
-    fields.replaceChildren(
-      el('p', 'От 1 до 6 документов, до 20 МБ каждый. Ссылка в подвале обновится вместе с PDF политики.'),
+  let i = adding ? docs.length : Number(path.split('.').at(-1));
+  if (adding) {
+    $('#apply').disabled = true;
+    fields.append(
+      el('p', 'Выберите PDF до 20 МБ. Затем добавьте название и обложку карточки.'),
+      uploadButton('Выбрать PDF', 'application/pdf', false, async ([file]) => {
+        const title = file.name.replace(/\.pdf$/i, '') || 'Новый документ';
+        docs.push({
+          id: crypto.randomUUID(),
+          pdfId: await upload(file, 'pdf'),
+          title,
+          meta: 'PDF',
+          pagesLabel: 'PDF',
+          previewImage: { assetId: state.documentCover, alt: title },
+        });
+        draw();
+      }),
     );
-    if (docs.length < 6)
+    fields.firstElementChild.dataset.needsPdf = '';
+  } else draw();
+
+  function draw() {
+    const doc = docs[i],
+      root = 'informationPage.documents.' + i;
+    const policy = doc.id === 'privacy-policy';
+    fields.replaceChildren();
+    const row = el('div', '', 'row');
+    function shift(to) {
+      move(docs, i, to);
+      i = to;
+      draw();
+    }
+    row.append(
+      el('strong', 'Позиция ' + (i + 1) + ' из ' + docs.length),
+      tool('Переместить влево', 'left', () => shift(i - 1), i === 0),
+      tool('Переместить вправо', 'right', () => shift(i + 1), i === docs.length - 1),
+    );
+    fields.append(row);
+    const link = el('a', 'Открыть PDF');
+    link.href = '/admin/pdf/' + doc.pdfId;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const actions = el('div', '', 'row');
+    actions.append(
+      link,
+      uploadButton(
+        'Заменить PDF',
+        'application/pdf',
+        false,
+        async ([file]) => {
+          doc.pdfId = await upload(file, 'pdf');
+          link.href = '/admin/pdf/' + doc.pdfId;
+          link.textContent = 'Открыть новый PDF';
+        },
+        'outline',
+      ),
+    );
+    fields.append(actions);
+    if (policy)
+      fields.append(el('small', 'Политика обязательна. Ссылка в подвале обновится вместе с файлом.'));
+    input(fields, 'Название', root + '.title', { rows: 2 });
+    const details = el('div', '', 'grid');
+    input(details, 'Редакция и формат', root + '.meta');
+    input(details, 'Количество листов', root + '.pagesLabel');
+    fields.append(details);
+    const preview = el('div', '', 'row');
+    const img = el('img');
+    img.src = imageUrl(doc.previewImage.assetId);
+    img.alt = '';
+    img.width = 66;
+    preview.append(
+      img,
+      uploadButton(
+        'Заменить обложку',
+        formats,
+        false,
+        async ([file]) => {
+          doc.previewImage.assetId = await upload(file, 'card');
+          img.src = imageUrl(doc.previewImage.assetId);
+        },
+        'outline',
+      ),
+    );
+    fields.append(preview);
+    input(fields, 'Описание обложки (alt)', root + '.previewImage.alt');
+    if (!policy && !adding) {
       fields.append(
-        uploadButton('Добавить PDF', 'application/pdf', false, async ([file]) => {
-          const title = file.name.replace(/\.pdf$/i, '');
-          docs.push({
-            id: crypto.randomUUID(),
-            pdfId: await upload(file, 'pdf'),
-            title,
-            meta: 'PDF',
-            pagesLabel: 'PDF',
-            previewImage: { assetId: docs[0].previewImage.assetId, alt: title },
-          });
-          draw();
-          fields.scrollTop = fields.scrollHeight;
-        }),
-      );
-    const grid = el('div', '', 'grid');
-    fields.append(grid);
-    docs.forEach((doc, i) => {
-      const path = 'informationPage.documents.' + i;
-      const card = el('section', '', 'box');
-      const row = el('div', '', 'row');
-      const policy = doc.id === 'privacy-policy';
-      row.append(el('strong', policy ? 'Политика' : 'Документ ' + (i + 1)));
-      reorder(row, docs, i, draw, !policy);
-      card.append(row);
-      const link = el('a', 'Открыть PDF');
-      link.href = '/admin/pdf/' + doc.pdfId;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      const actions = el('div', '', 'row');
-      actions.append(
-        link,
-        uploadButton(
-          'Заменить PDF',
-          'application/pdf',
-          false,
-          async ([file]) => {
-            doc.pdfId = await upload(file, 'pdf');
-            draw();
-            fields.querySelector('p').textContent =
-              'PDF заменён. Нажмите «Применить», чтобы сохранить черновик.';
+        button(
+          'Удалить карточку',
+          () => {
+            if (!confirm('Убрать «' + doc.title + '» из черновика?')) return;
+            docs.splice(i, 1);
+            fields.replaceChildren(
+              el(
+                'p',
+                'Карточка будет удалена из черновика после применения. На сайте она останется до публикации.',
+              ),
+            );
+            $('#apply').textContent = 'Убрать из черновика';
           },
-          'outline',
+          'trash',
+          'danger',
         ),
       );
-      card.append(actions);
-      input(card, 'Название', path + '.title', { rows: 2 });
-      input(card, 'Редакция и формат', path + '.meta');
-      input(card, 'Количество листов', path + '.pagesLabel');
-      const preview = el('div', '', 'row');
-      const img = el('img');
-      img.src = imageUrl(doc.previewImage.assetId);
-      img.width = 52;
-      img.alt = '';
-      preview.append(
-        img,
-        uploadButton(
-          'Обложка',
-          formats,
-          false,
-          async ([file]) => {
-            doc.previewImage.assetId = await upload(file, 'card');
-            draw();
-          },
-          'outline',
-        ),
-      );
-      card.append(preview);
-      input(card, 'Описание обложки (alt)', path + '.previewImage.alt');
-      grid.append(card);
-    });
-    fields.scrollTop = scroll;
+    }
   }
-  draw();
 }
+
+// Decode icon formats in the browser. The server only receives raster pixels.
+async function iconUpload(file) {
+  if (!/\.(ico|svg)$/i.test(file.name)) return file;
+  if (file.size > 2 * 1024 * 1024) throw Error('Размер иконки ICO или SVG должен быть до 2 МБ.');
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const side = 192;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = side;
+    const scale = side / Math.max(img.naturalWidth, img.naturalHeight);
+    const w = img.naturalWidth * scale,
+      h = img.naturalHeight * scale;
+    canvas.getContext('2d').drawImage(img, (side - w) / 2, (side - h) / 2, w, h);
+    const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!png) throw Error();
+    return new File([png], 'favicon.png', { type: 'image/png' });
+  } catch {
+    throw Error('Не удалось прочитать иконку. Загрузите квадратный PNG.');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 function seo() {
   const root = route.id ? 'cabins.' + route.id : route.template + 'Page';
   const h1 =
     root + (route.id ? '.title' : route.template === 'information' ? '.contactsHeading' : '.hero.titleLines');
-  open('SEO · ' + pageName(route));
-  fields.append(el('p', route.path));
-  lines(h1, 'Заголовок H1');
-  group('Поисковая выдача', root + '.seo', {
-    title: 'Заголовок (title)',
-    description: ['Описание (description)', { rows: 4 }],
-  });
-  if (route.id || route.path === '/')
-    fields.append(
-      el('small', route.id ? '[price] подставляет цену домика.' : '[minPrice] подставляет минимальную цену.'),
+  open('SEO · ' + pageName(route), null, 'Применить', 'seo-dialog');
+  const page = get(pending, root);
+  const site = pending.site;
+  const domain = new URL(state.origin).hostname;
+  const canonical = domain + route.path;
+  const price = route.id
+    ? page.priceFromRub
+    : Math.min(...Object.values(pending.cabins).map((c) => c.priceFromRub));
+  const formatted = String(price).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  const format = (text) =>
+    route.id || route.path === '/' ? text.replaceAll(route.id ? '[price]' : '[minPrice]', formatted) : text;
+  const tabs = el('div', '', 'segment seo-tabs');
+  const panels = el('div', '', 'seo-panels');
+  const controls = el('section', '', 'seo-controls');
+  const sample = el('section', '', 'seo-sample');
+  panels.append(controls, sample);
+  fields.append(tabs, panels);
+  const searchTab = button('Поиск и вкладка', () => draw(false), 'search');
+  const socialTab = button('Социальные сети', () => draw(true), 'external');
+  tabs.append(searchTab, socialTab);
+  const brandUrl = (role, id) => '/admin/brand/' + role + '/' + id;
+  function draw(social) {
+    if (!form.reportValidity()) return;
+    fields.scrollTop = 0;
+    searchTab.ariaPressed = String(!social);
+    socialTab.ariaPressed = String(social);
+    controls.replaceChildren();
+    sample.replaceChildren(el('h3', social ? 'Ссылка в сообщении' : 'Вкладка браузера'));
+    const path = root + '.seo.';
+    const title = input(
+      controls,
+      social ? 'Заголовок ссылки' : 'Заголовок (title)',
+      path + (social ? 'ogTitle' : 'title'),
+      { rows: 2 },
     );
-  group('Социальные сети', root + '.seo', { ogTitle: 'Заголовок', ogDescription: ['Описание', { rows: 3 }] });
+    const description = input(
+      controls,
+      social ? 'Описание ссылки' : 'Описание (description)',
+      path + (social ? 'ogDescription' : 'description'),
+      { rows: 3 },
+    );
+    title.maxLength = 250;
+    description.maxLength = 3000;
+    if (route.id || route.path === '/')
+      controls.append(
+        el('small', (route.id ? '[price] — цена домика' : '[minPrice] — минимальная цена') + ' в рублях.'),
+      );
+    const asset = el('div', '', 'box seo-file');
+    const row = el('div', '', 'row');
+    const thumb = el('img');
+    thumb.alt = '';
+    const role = social ? 'share' : 'favicon';
+    const owner = social ? page.seo : site;
+    const key = social ? 'shareImageId' : 'faviconId';
+    const fallback = social
+      ? imageUrl((route.id ? page.heroImage : pending.homePage.hero.backgroundImage).assetId)
+      : '/assets/brand/logo-dark.svg';
+    const reset = button('Сбросить', () => {
+      owner[key] = '';
+      refreshImage(true);
+    });
+    const uploadControl = uploadButton(
+      social ? 'Загрузить обложку' : 'Загрузить фавикон',
+      social ? formats : formats + ',.ico,.svg',
+      false,
+      async ([file]) => {
+        owner[key] = await upload(social ? file : await iconUpload(file), role);
+        refreshImage(true);
+      },
+      'outline',
+    );
+    row.append(thumb, uploadControl, reset);
+    const hint = el('small');
+    asset.append(el('strong', social ? 'Обложка этой страницы' : 'Фавикон всего сайта'), row, hint);
+    controls.append(asset);
+    if (!social) {
+      const current = get(pending, h1);
+      const group = el('div', '', 'seo-h1');
+      (Array.isArray(current) ? current : [current]).forEach((_, i) =>
+        input(
+          group,
+          Array.isArray(current) ? 'Заголовок H1 · ' + (i + 1) : 'Заголовок H1',
+          h1 + (Array.isArray(current) ? '.' + i : ''),
+        ),
+      );
+      controls.append(group);
+    }
+    const previewTitle = el('strong', '', 'snippet-title');
+    const previewDescription = el('p', '', 'snippet-copy');
+    const previewImage = el('img');
+    const tabImage = el('img');
+    const tabTitle = el('span');
+    previewImage.alt = tabImage.alt = '';
+    if (social) {
+      const card = el('div', '', 'shared-card');
+      const body = el('div');
+      body.append(el('small', domain), previewTitle, previewDescription);
+      card.append(previewImage, body);
+      sample.append(card);
+    } else {
+      const tab = el('div', '', 'tab-sample');
+      tab.append(tabImage, tabTitle, icon('x'));
+      const search = el('div', '', 'search-sample');
+      const source = el('div', '', 'search-source');
+      const address = el('div');
+      address.append(el('strong', site.brand), el('small', canonical));
+      source.append(previewImage, address);
+      search.append(source, previewTitle, previewDescription);
+      sample.append(tab, el('h3', 'Поисковая выдача'), search);
+    }
+    sample.append(
+      el(
+        'small',
+        social
+          ? 'Пример карточки Open Graph. Сервисы могут обрезать фото и сохранять старое превью в кеше.'
+          : 'Пример сниппета. Поисковик может изменить текст под запрос или выбрать другую иконку.',
+      ),
+    );
+    function refreshImage(reveal = false) {
+      if (reveal && matchMedia('(max-width:720px)').matches) fields.scrollTop = 0;
+      const src = owner[key] ? brandUrl(role, owner[key]) : fallback;
+      previewImage.src = thumb.src = src;
+      if (!social) tabImage.src = src;
+      reset.hidden = !owner[key];
+      hint.textContent = social
+        ? (owner[key]
+            ? 'Обложка сохранится в JPEG 1200 × 630.'
+            : 'Сейчас используется фото ' + (route.id ? 'домика.' : 'главной страницы.')) +
+          ' PNG, JPEG или WebP. Кадрирование по центру.'
+        : 'Одна иконка для семи страниц. PNG, JPEG, WebP, ICO или SVG. На сайте — квадратный PNG 192 × 192 после загрузки.';
+    }
+    function refreshText() {
+      tabTitle.textContent = previewTitle.textContent = format(title.value);
+      previewDescription.textContent = format(description.value);
+    }
+    title.addEventListener('input', refreshText);
+    description.addEventListener('input', refreshText);
+    refreshImage();
+    refreshText();
+  }
+  draw(false);
 }
 function baseSettings() {
   open('Настройки базы');
@@ -613,12 +816,16 @@ function baseSettings() {
     whatsappUrl: ['WhatsApp · https://wa.me/', { optional: true }],
   });
   group('Яндекс Карты', 'site.yandex', {
-    rating: 'Рейтинг',
-    reviewsCountLabel: 'Подпись к рейтингу',
     mapsPlaceUrl: 'Ссылка на организацию',
     mapEmbedUrl: 'Адрес виджета карты',
     reviewsEmbedUrl: 'Адрес виджета отзывов',
   });
+  fields.append(
+    el(
+      'small',
+      'Рейтинг обновляется в бейдже Яндекса по ID из адреса виджета отзывов. Число отзывов и оценок видно на странице «Информация».',
+    ),
+  );
   group('Организация', 'site.legal', {
     owner: 'Владелец',
     inn: 'ИНН',
@@ -665,12 +872,31 @@ function booking() {
     detailsButton: 'Подробнее',
   });
 }
+
 function technical() {
   open('Технические файлы');
+  const tabs = el('div', '', 'file-tabs');
+  fields.append(tabs);
+  const items = [];
+  function panel(name) {
+    const area = el('section', '', 'file-panel');
+    const tab = button(name, () => {
+      items.forEach((item) => {
+        item.area.hidden = item.area !== area;
+        item.tab.ariaPressed = String(item.area === area);
+      });
+      fields.scrollTop = 0;
+    });
+    items.push({ tab, area });
+    tabs.append(tab);
+    fields.append(area);
+    return area;
+  }
   for (const key of ['robots', 'llms']) {
-    const area = input(fields, key + '.txt', 'technical.' + key, { rows: 7, optional: true });
+    const box = panel(key + '.txt');
+    const area = input(box, key + '.txt', 'technical.' + key, { rows: 10, optional: true });
     area.className = 'code';
-    fields.append(
+    box.append(
       uploadButton(
         'Загрузить ' + key + '.txt',
         '.txt,text/plain',
@@ -685,16 +911,70 @@ function technical() {
       ),
     );
   }
-  fields.append(el('p', 'sitemap.xml формируется из семи адресов при каждой публикации.'));
-  const link = el('a', 'Открыть опубликованный sitemap.xml', 'outline');
-  link.href = '/sitemap.xml';
-  link.target = '_blank';
-  if (state.published) fields.append(link);
+  const generated = [
+    [
+      'llms-full.txt',
+      'full',
+      'Расширенное описание семи страниц. При публикации собирается из текстов сайта, цен и правил.',
+    ],
+    ['sitemap.xml', 'sitemap', 'Карта сайта формируется при публикации из семи адресов.'],
+    [
+      'Schema.org',
+      'schema',
+      'Страница «' +
+        pageName(route) +
+        '». Разметка JSON-LD встроена в HTML. Поля обновляются вместе с контентом сайта.',
+    ],
+  ].map(([name, key, message]) => {
+    const box = panel(name);
+    box.append(el('p', message));
+    const area = el('textarea', '', 'code');
+    area.rows = 12;
+    area.readOnly = true;
+    area.setAttribute('aria-label', name);
+    area.placeholder = 'Подготовка черновика…';
+    box.append(area);
+    return { box, area, name, key };
+  });
+  items[0].tab.click();
+  request('technical?path=' + encodeURIComponent(route.path))
+    .then((result) => {
+      for (const { box, area, name, key } of generated) {
+        area.value = key === 'schema' ? JSON.stringify(result.schema, null, 2) : result[key];
+        const row = el('div', '', 'row');
+        row.append(
+          button('Скачать', () => {
+            const url = URL.createObjectURL(new Blob([area.value], { type: 'text/plain;charset=utf-8' }));
+            const link = el('a');
+            link.href = url;
+            link.download = key === 'schema' ? 'schema.jsonld' : name;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+          }),
+        );
+        if (state.published && key !== 'schema') {
+          const link = el('a', 'Открыть на сайте');
+          link.href = '/' + name;
+          link.rel = 'noopener';
+          link.target = '_blank';
+          row.append(link);
+        }
+        box.append(row);
+      }
+    })
+    .catch((error) => generated.forEach(({ area }) => (area.placeholder = error.message)));
 }
-
 function edit(type, path, rect) {
   if (type === 'gallery' || type === 'image') return gallery(path, type === 'gallery');
-  if (type === 'documents') return documents();
+  if (type === 'documents') return documentCard(path);
+  if (type === 'yandex') {
+    open('Рейтинг на Яндекс Картах');
+    fields.append(
+      el('p', 'Бейдж и отзывы обновляются Яндексом. Для смены организации измените адрес виджета отзывов.'),
+    );
+    input(fields, 'Адрес виджета отзывов', path);
+    return;
+  }
   if (type === 'map') {
     open('Объект на карте');
     const cabin = !!get(pending, path).badgeLabel;
@@ -801,6 +1081,8 @@ function describe(path) {
   const labels = {
     photos: 'Галерея',
     documents: 'Документы',
+    faviconId: 'Фавикон',
+    shareImageId: 'Обложка ссылки',
     priceFromRub: 'Цена за ночь',
     title: 'Заголовок',
     description: 'Описание',
@@ -911,11 +1193,25 @@ function review() {
   for (const change of changes) {
     const box = el('div', '', 'diff');
     box.append(el('strong', describe(change.path)));
-    compare(box, change.before, change.after);
+    if (/\.(shareImageId|faviconId)$/.test(change.path)) {
+      const role = change.path.endsWith('faviconId') ? 'favicon' : 'share';
+      const line = el('div', '', 'grid');
+      for (const id of [change.before, change.after]) {
+        if (!id) line.append(el('p', 'По умолчанию'));
+        else {
+          const img = el('img');
+          img.src = '/admin/brand/' + role + '/' + id;
+          img.alt = 'Изображение';
+          img.style.objectFit = 'contain';
+          line.append(img);
+        }
+      }
+      box.append(line);
+    } else compare(box, change.before, change.after);
     fields.append(box);
   }
 }
-const actions = { seo, site: baseSettings, booking, technical, documents, history };
+const actions = { seo, site: baseSettings, booking, technical, history };
 for (const b of document.querySelectorAll('[data-action]'))
   b.onclick = () => {
     if (!state) return;

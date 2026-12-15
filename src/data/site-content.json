@@ -72,8 +72,6 @@
     },
     "yandex": {
       "oid": "188167061135",
-      "rating": "5.0",
-      "reviewsCountLabel": "156 отзывов",
       "mapsPlaceUrl": "https://yandex.ru/maps/org/totem/188167061135/",
       "mapEmbedUrl": "https://yandex.ru/map-widget/v1/?ll=38.136223%2C44.512307&mode=poi&poi%5Bpoint%5D=38.136223%2C44.512307&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D188167061135&z=17",
       "mapPlaceholderText": "Здесь будет интерактивная Яндекс.Карта",

@@ -14,7 +14,7 @@ final class Renderer
     private array $routes;
     public readonly Content $content;
 
-    public function __construct(string $templates, Media $media, private string $origin)
+    public function __construct(string $templates, Media $media, public readonly string $origin)
     {
         $this->twig = new Environment(new FilesystemLoader($templates), [
             'autoescape' => 'html', 'strict_variables' => true,
@@ -48,7 +48,9 @@ final class Renderer
         $page = [
             'seo' => $seo,
             'canonical' => $this->origin . $path,
-            'ogImage' => $this->origin . ($cabin['heroImage']['src'] ?? $view['hero']['backgroundImage']['src']),
+            'ogImage' => ($preview ? '' : $this->origin) . ($seo['shareUrl'] ?? $cabin['heroImage']['src'] ?? $view['hero']['backgroundImage']['src']),
+            'icon' => $view['site']['iconUrl'],
+            'iconType' => $view['site']['faviconId'] ? 'image/png' : 'image/svg+xml',
         ];
         $runtime = ['booking' => $view['booking']];
         if ($type === 'home' || $type === 'territory') {
@@ -58,6 +60,7 @@ final class Renderer
             $runtime['booking']['bnovo']['openInNewTab'] = true;
         }
         if ($editing) {
+            $view['site']['yandex']['badgeUrl'] = 'about:blank';
             $view['site']['yandex']['mapEmbedUrl'] = $view['site']['yandex']['reviewsEmbedUrl'] = 'about:blank';
         }
         $related = array_diff_key($view['cards'], [$route['id'] ?? '' => true]);
@@ -78,6 +81,79 @@ final class Renderer
         throw new \InvalidArgumentException('Страница не найдена.');
     }
 
+    private function sitemap(): string
+    {
+        $urls = '';
+        foreach ($this->routes as $route) {
+            $urls .= '<url><loc>' . htmlspecialchars($this->origin . $route['path'], ENT_XML1) . "</loc></url>\n";
+        }
+        return '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
+            . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n$urls</urlset>\n";
+    }
+
+    /** Generate a readable companion to llms.txt from public content only. */
+    private function fullText(array $view): string
+    {
+        $site = $view['site'];
+        $lines = ['# ' . $view['lodging']['name'], '', $view['homeSeo']['description'], '',
+            $site['addressFull'], $site['phoneDisplay'], $site['email'], $site['adminHours'], $site['checkInOutHours']];
+        foreach ($this->routes as $route) {
+            $lines[] = '';
+            $cabin = $view['cards'][$route['id'] ?? ''] ?? null;
+            $section = $cabin ?? $view[$route['template'] . 'Page'];
+            $seo = $route['template'] === 'home' ? $view['homeSeo'] : $section['seo'];
+            $lines[] = '## [' . $seo['title'] . '](' . $this->origin . $route['path'] . ')';
+            if ($route['template'] !== 'home') {
+                $lines[] = $seo['description'];
+            }
+            if ($cabin) {
+                $lines[] = $cabin['priceLabel'] . ' · ' . $cabin['capacityLabel'];
+                $lines[] = $cabin['specs'];
+                $lines[] = implode(', ', array_column($cabin['amenities'], 'label'));
+                $lines[] = $cabin['roomsSectionDescription'];
+                foreach ($cabin['rooms'] as $room) {
+                    $lines[] = '- ' . $room['title'] . ' — ' . implode(', ', array_column($room['features'], 'text'));
+                }
+            } elseif ($route['template'] === 'territory') {
+                $lines[] = $section['hero']['description'];
+                foreach ($section['elementsSection']['elements'] as $item) {
+                    $lines[] = '- ' . $item['title'] . ' — ' . $item['description'] . ' ' . $item['termsBody'];
+                }
+                foreach ($section['nearbySection']['cards'] as $card) {
+                    $lines[] = '- ' . $card['title'] . ' — ' . $card['description'];
+                }
+            } elseif ($route['template'] === 'information') {
+                foreach ($section['documents'] as $doc) {
+                    $lines[] = '- [' . $doc['title'] . '](' . $this->origin . $doc['publicUrl'] . ')';
+                }
+            } else {
+                $lines[] = implode(' ', $view['hero']['titleLines']);
+                $lines[] = implode(' ', $view['hero']['descriptionLines']);
+                $lines[] = $section['cabinsSection']['description'];
+                $lines[] = $section['infrastructureSection']['description'];
+            }
+        }
+        $lines[] = "\n## " . implode(' ', $view['cultureAndRules']['headingLines']);
+        foreach ($view['cultureAndRules']['rules'] as $rule) {
+            $lines[] = '- ' . $rule['title'] . ' — ' . $rule['body'];
+        }
+        return implode("\n", $lines) . "\n";
+    }
+
+    public function technical(array $data, string $path): array
+    {
+        $view = $this->content->view($data, '');
+        foreach ($this->routes as $route) {
+            if ($route['path'] === $path) {
+                $html = $this->page($view, $route, false, true);
+                preg_match_all('~<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>~s', $html, $items);
+                $schema = array_map(fn($json) => json_decode($json, true, 512, JSON_THROW_ON_ERROR), $items[1]);
+                return ['schema' => $schema, 'sitemap' => $this->sitemap(), 'full' => $this->fullText($view)];
+            }
+        }
+        throw new \InvalidArgumentException('Страница не найдена.');
+    }
+
     private function write(string $file, string $text): void
     {
         if (file_put_contents($file, $text) !== strlen($text)) {
@@ -88,18 +164,16 @@ final class Renderer
     public function render(array $data, string $public, bool $editing): void
     {
         $view = $this->content->view($data, $public);
-        $urls = '';
         foreach ($this->routes as $route) {
             $dir = $public . $route['path'];
             if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
                 throw new RuntimeException("Cannot create $dir");
             }
             $this->write($dir . 'index.html', $this->page($view, $route, $editing));
-            $urls .= '<url><loc>' . htmlspecialchars($this->origin . $route['path'], ENT_XML1) . "</loc></url>\n";
         }
         $this->write("$public/robots.txt", $data['technical']['robots']);
         $this->write("$public/llms.txt", $data['technical']['llms']);
-        $this->write("$public/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
-            . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n$urls</urlset>\n");
+        $this->write("$public/sitemap.xml", $this->sitemap());
+        $this->write("$public/llms-full.txt", $this->fullText($view));
     }
 }

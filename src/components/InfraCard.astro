@@ -60,6 +60,8 @@ const resolvedHref = card.href ? withBase(card.href) : undefined;
     width: 100%;
     height: 30rem;
     border-radius: var(--radius-card);
+    /* Keep composited backdrop filters inside the same contour at fractional zoom. */
+    clip-path: inset(0 round var(--radius-card));
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -125,6 +127,7 @@ const resolvedHref = card.href ? withBase(card.href) : undefined;
   }
 
   .infra-obj-card__desc {
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
     position: relative;
     z-index: 2;
     flex: 1 0 0;
@@ -140,6 +143,7 @@ const resolvedHref = card.href ? withBase(card.href) : undefined;
   }
 
   .infra-obj-card__desc-grad {
+    border-radius: inherit;
     position: absolute;
     inset: 0;
     z-index: 1;

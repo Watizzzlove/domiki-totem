@@ -1,5 +1,5 @@
 // The parent owns the editor. No editor resources are referenced in guest HTML.
-export function attachEditor(frame, mode, routes, navigate, edit, icon) {
+export function attachEditor(frame, mode, routes, navigate, edit, icon, docCount) {
   const doc = frame.contentDocument;
   const win = frame.contentWindow;
   if (!doc?.querySelector('main')) return false;
@@ -8,6 +8,7 @@ export function attachEditor(frame, mode, routes, navigate, edit, icon) {
     (event) => {
       const link = event.target.closest('a[href]');
       if (mode === 'edit') {
+        if (event.target.closest('.cms-add-document')) return;
         event.preventDefault();
         event.stopImmediatePropagation();
         const target =
@@ -56,7 +57,10 @@ export function attachEditor(frame, mode, routes, navigate, edit, icon) {
   doc.querySelectorAll('iframe[data-edit-path]').forEach((child) => {
     const box = child.parentElement;
     box.classList.add('cms-embed');
-    Object.assign(box.dataset, child.dataset, { caption: child.title + ' · Откройте в режиме просмотра' });
+    const badge = child.dataset.editType === 'yandex';
+    Object.assign(box.dataset, child.dataset, {
+      caption: badge ? 'Яндекс Карты' : child.title + ' · Откройте в режиме просмотра',
+    });
     child.removeAttribute('data-edit-path');
     child.tabIndex = -1;
   });
@@ -68,6 +72,16 @@ export function attachEditor(frame, mode, routes, navigate, edit, icon) {
       pin.dataset.editPath = legend.dataset.editPath;
       pin.dataset.editType = 'map';
     }
+  }
+  const heading = doc.querySelector('#documents .heading-wrapper');
+  if (heading) {
+    const add = doc.createElement('button');
+    add.type = 'button';
+    add.className = 'cms-add-document';
+    add.append(icon('plus'), docCount < 6 ? 'Добавить документ' : 'Добавлено 6 из 6 документов');
+    add.disabled = docCount >= 6;
+    add.addEventListener('click', () => edit('documents', null));
+    heading.after(add);
   }
   const targets = [...doc.querySelectorAll('[data-edit-path]')];
   for (const target of targets) {

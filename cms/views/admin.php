@@ -35,7 +35,6 @@
         <button data-icon="search" data-action="seo">SEO страницы</button>
         <button data-icon="gear" data-action="site">Настройки базы</button>
         <button data-icon="calendar" data-action="booking">Бронирование Bnovo</button>
-        <button data-icon="files" data-action="documents">Документы</button>
         <button data-icon="code" data-action="technical">Технические файлы</button>
         <button data-icon="history" data-action="history">История публикаций</button>
       </nav>

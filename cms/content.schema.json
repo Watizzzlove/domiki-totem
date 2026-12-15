@@ -5,13 +5,14 @@
   "additionalProperties": false,
   "required": ["schemaVersion","revision","site","booking","cultureAndRules","homePage","cabins","territoryPage","informationPage","territoryMap","technical"],
   "properties": {
-    "schemaVersion": {"const":2},
+    "schemaVersion": {"const":3},
     "revision": {"type":"integer","minimum":1},
     "site": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["brand","brandLocationTag","addressShort","addressFull","responseTimeHint","addressLabel","workingHoursLabel","workingHoursFooter","workingHoursFooterLabel","orgDataLabel","adminHours","checkInOutHours","receptionShort","phoneDisplay","email","checkIn","checkOut","petsAllowed","legal","messengers","navigation","footerLinks","footerCta","yandex"],
+      "required": ["faviconId","brand","brandLocationTag","addressShort","addressFull","responseTimeHint","addressLabel","workingHoursLabel","workingHoursFooter","workingHoursFooterLabel","orgDataLabel","adminHours","checkInOutHours","receptionShort","phoneDisplay","email","checkIn","checkOut","petsAllowed","legal","messengers","navigation","footerLinks","footerCta","yandex"],
       "properties": {
+        "faviconId": {"$ref":"#/$defs/optionalAsset"},
         "brand": {"$ref":"#/$defs/text"},
         "brandLocationTag": {"$ref":"#/$defs/text"},
         "addressShort": {"$ref":"#/$defs/text"},
@@ -82,10 +83,8 @@
         "yandex": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["rating","reviewsCountLabel","mapsPlaceUrl","mapEmbedUrl","reviewsEmbedUrl"],
+          "required": ["mapsPlaceUrl","mapEmbedUrl","reviewsEmbedUrl"],
           "properties": {
-            "rating": {"$ref":"#/$defs/text"},
-            "reviewsCountLabel": {"$ref":"#/$defs/text"},
             "mapsPlaceUrl": {"$ref":"#/$defs/yandexUrl"},
             "mapEmbedUrl": {"$ref":"#/$defs/yandexUrl"},
             "reviewsEmbedUrl": {"$ref":"#/$defs/yandexUrl"}
@@ -315,13 +314,15 @@
         "alt": {"$ref":"#/$defs/text"}
       }
     },
+    "optionalAsset": {"type":"string","pattern":"^(?:[0-9a-f]{64})?$"},
     "seo": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["title","description","ogTitle","ogDescription"],
+      "required": ["title","description","ogTitle","ogDescription","shareImageId"],
       "properties": {
         "title": {"$ref":"#/$defs/text"},
         "description": {"$ref":"#/$defs/copy"},
+        "shareImageId": {"$ref":"#/$defs/optionalAsset"},
         "ogTitle": {"$ref":"#/$defs/text"},
         "ogDescription": {"$ref":"#/$defs/copy"}
       }

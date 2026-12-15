@@ -23,7 +23,7 @@ const imgAlt = doc.previewImage.alt;
 
 <a
   data-cms-each={exporting ? 'doc:informationPage.documents' : undefined}
-  data-cms-edit={edit('documents', 'informationPage.documents')}
+  data-cms-edit={edit('documents', 'informationPage.documents.' + field('loop.index0', index))}
   href={field('doc.fileUrl', doc.fileUrl)}
   target="_blank"
   rel="noopener noreferrer"

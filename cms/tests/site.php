@@ -6,6 +6,21 @@ require __DIR__ . '/prototype.php';
 
 $state = $cms->state();
 $draft = $state['draft'];
+$legacy = $draft;
+$legacy['schemaVersion'] = 2;
+$legacy['site']['yandex'] += ['rating' => '5,0', 'reviewsCountLabel' => '156 отзывов'];
+unset($legacy['site']['faviconId']);
+foreach (['homePage', 'territoryPage', 'informationPage'] as $name) {
+    unset($legacy[$name]['seo']['shareImageId']);
+}
+foreach (array_keys($legacy['cabins']) as $id) {
+    unset($legacy['cabins'][$id]['seo']['shareImageId']);
+}
+$upgraded = Totem\Content::upgrade($legacy);
+$renderer->content->validate($upgraded);
+// JSON object keys may be appended in a different order than in a fresh seed.
+check($upgraded == $draft, 'v2 migration must preserve content and revision');
+check(Totem\Content::upgrade($draft) === $draft, 'Upgrading v3 must be a no-op');
 $paths = [];
 $galleries = [];
 foreach ($state['routes'] as $route) {
@@ -34,6 +49,8 @@ foreach ($state['routes'] as $route) {
     check(!preg_match('~data-(edit|cms)-|__TT_|/admin/~', $static), 'Private markers in guest HTML');
 }
 check(count($galleries) === 21 && count($paths) >= 330, 'Binding coverage');
+check(str_contains($cms->preview('/', false), 'yandex.ru/sprav/widget/rating-badge/188167061135'), 'Live rating in preview');
+check(!str_contains($cms->preview('/', true), 'rating-badge/188167061135'), 'No live rating in Edit');
 echo 'PASS ' . count($paths) . " distinct bindings, 21 galleries, 7 routes, edit/preview/static separation\n";
 
 $invalid = $draft;
@@ -56,8 +73,25 @@ $draft['technical'] = ['robots' => "User-agent: *\nDisallow: /admin/", 'llms' =>
 $docs = &$draft['informationPage']['documents'];
 $docs[1]['pdfId'] = $cms->media->importPdf("$build/astro/documents/privacy-policy.pdf");
 $docs[] = ['id' => 'new-test', 'title' => 'Новый документ'] + $docs[0];
+$draft['site']['faviconId'] = $cms->media->import("$photos/nearby-beach.webp", 'favicon');
+$draft['informationPage']['seo']['shareImageId'] = $cms->media->import("$photos/nearby-beach.webp", 'share');
+$draft['site']['yandex']['reviewsEmbedUrl'] = 'https://yandex.ru/maps-reviews-widget/123456789?comments';
 $next = $cms->generate($cms->save($draft));
 $info = page($next, '/information/');
+$favicon = textAt($info, '//link[@rel="icon"]/@href');
+$share = textAt($info, '//meta[@property="og:image"]/@content');
+check(str_starts_with($favicon, '/assets/brand/') && str_starts_with($share, "$origin/assets/brand/"), 'Published brand URLs');
+check(array_slice(getimagesize($next . $favicon), 0, 3) === [192, 192, IMAGETYPE_PNG], 'PNG favicon');
+check(array_slice(getimagesize($next . substr($share, strlen($origin))), 0, 3) === [1200, 630, IMAGETYPE_JPEG], 'Social card crop');
+check(textAt($info, '//meta[@name="twitter:image"]/@content') === $share, 'Twitter image');
+foreach ($state['routes'] as $route) {
+    $x = page($next, $route['path']);
+    check(textAt($x, '//link[@rel="icon"]/@href') === $favicon, 'Site-wide favicon');
+    check((textAt($x, '//meta[@property="og:image"]/@content') === $share) === ($route['path'] === '/information/'), 'Per-page social image');
+}
+check(str_contains(file_get_contents("$next/index.html"), 'rating-badge/123456789?theme=dark'), 'Rating must follow reviews ID');
+check(!is_file($published . $favicon), 'Brand assets must stay out of earlier releases');
+echo "PASS v2 migration, site icon, page-specific sharing image and Yandex rating\n";
 check($info->query('//*[@data-doc-card]')->length === 5 && $info->query('//*[@data-carousel-dot]')->length === 5, 'PDF pagination');
 check(!$info->query('//*[@class="messenger-link"]')->length, 'Empty messengers');
 check(textAt($info, '//*[@class="contacts-card__phone"]/@href') === 'tel:+79995552211', 'Derived phone');
@@ -74,13 +108,24 @@ $cabinPage = page($next, '/domiki/domik-50/');
 check(textAt($cabinPage, '//*[@data-bnovo-room-id]/@data-bnovo-room-id') === '501', 'Bnovo category');
 check(str_contains(textAt($cabinPage, '(//script[@type="application/ld+json"])[2]'), 'Обновлённые условия проживания'), 'FAQ JSON-LD');
 check(substr_count(file_get_contents("$next/sitemap.xml"), '<loc>') === 7, 'Sitemap');
+$tech = $cms->technical('/information/');
+check($tech['schema'][0]['@type'] === 'LodgingBusiness' && count($tech['schema']) === 1, 'Information JSON-LD');
+check($cms->technical('/territory/')['schema'][1]['@type'] === 'FAQPage', 'Territory JSON-LD');
+check($tech['sitemap'] === file_get_contents("$next/sitemap.xml"), 'Sitemap preview');
+check($tech['full'] === file_get_contents("$next/llms-full.txt"), 'LLM preview');
+check(str_contains($tech['full'], 'Новый документ') && !str_contains($tech['full'], '/admin/'), 'Public LLM document links');
 foreach ($draft['technical'] as $key => $text) {
     check(file_get_contents("$next/$key.txt") === $text, $key);
 }
 echo "PASS contacts, documents, territory, SEO, map, Bnovo settings, FAQ and technical files\n";
 
 $old = $state['history'][0]['release'];
+// Simulate restoring from an untouched v2 snapshot in this isolated store.
+$snapshot = "$store/releases/$old/published.json";
+file_put_contents($snapshot, json_encode($legacy, JSON_THROW_ON_ERROR));
 $cms->restore($old, $cms->draft()['revision']);
+check($cms->draft()['schemaVersion'] === 3 && $cms->draft()['site']['faviconId'] === '', 'Restored draft migration');
+check(json_decode(file_get_contents($snapshot), true)['schemaVersion'] === 2, 'Original snapshot was modified');
 check($cms->current() === $next, 'Restore must leave guests on the latest release');
 check($cms->draft()['technical'] === $state['draft']['technical'], 'Snapshot restore');
 check(count($cms->state()['history']) === 3, 'History must contain only successful publications');

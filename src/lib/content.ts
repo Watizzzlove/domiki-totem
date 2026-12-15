@@ -212,8 +212,6 @@ export interface SiteContent {
     };
     yandex: {
       oid: string;
-      rating: string;
-      reviewsCountLabel: string;
       mapsPlaceUrl: string;
       mapEmbedUrl: string;
       mapPlaceholderText: string;

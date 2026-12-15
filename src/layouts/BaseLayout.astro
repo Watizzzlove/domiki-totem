@@ -95,11 +95,17 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content={field('page.canonical', absolute(withBase(canonicalPath)))} />
+    <meta property="og:site_name" content={field('site.brand', site.brand)} />
     <meta property="og:title" content={field('page.seo.ogTitle', ogTitle)} />
     <meta property="og:description" content={field('page.seo.ogDescription', ogDescription)} />
     <meta property="og:image" content={field('page.ogImage', absolute(ogImage))} />
+    <meta property="og:image:alt" content={field('page.seo.ogTitle', ogTitle)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={field('page.ogImage', absolute(ogImage))} />
 
-    <link rel="icon" type="image/svg+xml" href={withBase('/assets/brand/logo-dark.svg')} />
+    <link rel="icon" type={field('page.iconType', 'image/svg+xml')} href={field('page.icon', withBase('/assets/brand/logo-dark.svg'))} />
+    <link rel="apple-touch-icon" href={field('page.icon', withBase('/assets/brand/logo-dark.svg'))} />
     <link rel="preload" href={withBase('/fonts/futura-pt-book.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={withBase('/fonts/futura-pt-light.woff2')} as="font" type="font/woff2" crossorigin />
     {heroPreload && (

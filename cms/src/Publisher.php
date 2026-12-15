@@ -53,7 +53,7 @@ final class Publisher
 
     public function draft(): array
     {
-        return json_decode(file_get_contents($this->draftFile), true, 512, JSON_THROW_ON_ERROR);
+        return Content::upgrade(json_decode(file_get_contents($this->draftFile), true, 512, JSON_THROW_ON_ERROR));
     }
 
     public function save(array $data): int
@@ -78,7 +78,7 @@ final class Publisher
     private function snapshot(string $id): array
     {
         $file = $this->storage . "/releases/$id/published.json";
-        return json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+        return Content::upgrade(json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR));
     }
 
     public function state(): array
@@ -90,6 +90,8 @@ final class Publisher
                 'published' => $pointer ? $this->snapshot($pointer['release']) : null,
                 'history' => $pointer['history'] ?? [],
                 'routes' => $this->renderer->routes(),
+                'origin' => $this->renderer->origin,
+                'documentCover' => $this->renderer->content->seed()['informationPage']['documents'][0]['previewImage']['assetId'],
                 'images' => $this->media->thumbnails(),
             ];
         });
@@ -103,6 +105,11 @@ final class Publisher
         $data = $this->snapshot($release);
         $data['revision'] = $revision;
         $this->save($data);
+    }
+
+    public function technical(string $path): array
+    {
+        return $this->renderer->technical($this->draft(), $path);
     }
 
     public function preview(string $path, bool $editing): string

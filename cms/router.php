@@ -29,7 +29,7 @@ function reply(array $data, int $status = 200): never
 function serve(string $file): never
 {
     $type = match (pathinfo($file, PATHINFO_EXTENSION)) {
-        'webp' => 'image/webp', 'svg' => 'image/svg+xml', 'pdf' => 'application/pdf', 'woff2' => 'font/woff2',
+        'png' => 'image/png', 'jpg' => 'image/jpeg', 'webp' => 'image/webp', 'svg' => 'image/svg+xml', 'pdf' => 'application/pdf', 'woff2' => 'font/woff2',
         'js' => 'text/javascript', 'css' => 'text/css', 'html' => 'text/html; charset=utf-8',
         'txt' => 'text/plain; charset=utf-8', 'xml' => 'application/xml', default => null,
     };
@@ -138,6 +138,9 @@ try {
         serve(reset($files) ?: '');
     }
     $cms = new Publisher($build, $storage, 'https://domikitotem.ru');
+    if (preg_match('~^/admin/brand/(favicon|share)/([a-f0-9]{64})$~D', $path, $m)) {
+        serve($cms->media->brandFile($m[1], $m[2]));
+    }
     if (preg_match('~^/admin/pdf/([a-f0-9]{64})$~D', $path, $m)) {
         serve($cms->media->privatePdf($m[1]));
     }
@@ -145,6 +148,9 @@ try {
         header('Content-Type: text/html; charset=utf-8');
         echo $cms->preview($_GET['path'] ?? '/', ($_GET['mode'] ?? '') === 'edit');
         exit;
+    }
+    if ($path === '/admin/technical' && !$post) {
+        reply($cms->technical($_GET['path'] ?? '/'));
     }
     if ($path === '/admin/state' && !$post) {
         reply($cms->state());

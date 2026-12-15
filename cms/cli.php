@@ -20,7 +20,7 @@ try {
         'import' => $cms->media->import($argv[3], $argv[2]),
         'preview', 'publish' => $cms->generate((int) ($argv[2] ?? 0), $command === 'preview'),
         'current' => $cms->current(),
-        default => throw new InvalidArgumentException('Use init, draft, save <file>, import <hero|card|gallery> <file>, preview <revision>, publish <revision>, current'),
+        default => throw new InvalidArgumentException('Use init, draft, save <file>, import <hero|card|gallery|favicon|share> <file>, preview <revision>, publish <revision>, current'),
     };
     echo $result, PHP_EOL;
 } catch (Throwable $e) {

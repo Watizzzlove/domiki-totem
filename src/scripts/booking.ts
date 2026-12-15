@@ -546,7 +546,7 @@ export function initBooking(): void {
           const grid = document.createElement('div');
           grid.className = 'child-age-grid';
 
-          for (let a = 0; a <= (limits.maxChildAge || 17); a++) {
+          for (let a = 0; a <= (limits.maxChildAge ?? 17); a++) {
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = `child-age-chip${age === a ? ' is-selected' : ''}`;

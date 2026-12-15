@@ -1,0 +1,21 @@
+{
+  "name": "totem/publisher",
+  "description": "Local static publisher for TOTEM",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.3",
+    "ext-gd": "*",
+    "ext-fileinfo": "*",
+    "ext-mbstring": "*",
+    "twig/twig": "^3.15",
+    "opis/json-schema": "^2.4"
+  },
+  "autoload": {
+    "psr-4": {"Totem\\": "src/"}
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": false
+  }
+}

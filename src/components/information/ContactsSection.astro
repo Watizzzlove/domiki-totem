@@ -1,32 +1,32 @@
 ---
+import { edit, field, exporting } from '../../lib/cms';
 import Button from '../Button.astro';
 import Heading from '../Heading.astro';
 import Icon from '../Icon.astro';
 import { defaultContent } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
 
 const { site, informationPage } = defaultContent;
 
-const addressLabel = phpBind('site.addressLabel', site.addressLabel);
-const addressFull = phpBind('site.addressFull', site.addressFull);
-const workingHoursLabel = phpBind('site.workingHoursLabel', site.workingHoursLabel);
-const adminHours = phpBind('site.adminHours', site.adminHours);
-const checkInOutHours = phpBind('site.checkInOutHours', site.checkInOutHours);
-const responseHint = phpBind('site.responseTimeHint', site.responseTimeHint);
-const phoneDisplay = phpBind('site.phoneDisplay', site.phoneDisplay);
-const phoneHref = phpBind('site.phoneHref', site.phoneHref, 'url');
-const email = phpBind('site.email', site.email);
+const addressLabel = site.addressLabel;
+const addressFull = site.addressFull;
+const workingHoursLabel = site.workingHoursLabel;
+const adminHours = site.adminHours;
+const checkInOutHours = site.checkInOutHours;
+const responseHint = site.responseTimeHint;
+const phoneDisplay = site.phoneDisplay;
+const phoneHref = site.phoneHref;
+const email = site.email;
 const tgUrl = site.messengers.telegramUrl?.trim();
 const waUrl = site.messengers.whatsappUrl?.trim();
 const hasMessengers = Boolean(tgUrl || waUrl);
 const mapEmbedUrl = site.yandex.mapEmbedUrl?.trim();
-const mapPlaceholder = phpBind('site.yandex.mapPlaceholderText', site.yandex.mapPlaceholderText);
+const mapPlaceholder = site.yandex.mapPlaceholderText;
 ---
 
 <section id="contacts" class="contacts-section">
   <Heading
-    titleLine1={informationPage.contactsHeading}
-    titleLine1Bind="informationPage.contactsHeading"
+    level="h1"
+    titlePath="informationPage.contactsHeading" titleLine1={field('informationPage.contactsHeading', informationPage.contactsHeading)}
     layout="stack"
     theme="dark"
     titleTone="wood"
@@ -36,33 +36,33 @@ const mapPlaceholder = phpBind('site.yandex.mapPlaceholderText', site.yandex.map
     <div class="contacts-details">
       <div class="contacts-info-groups">
         <div class="contacts-group">
-          <h3 class="contacts-group__label" set:html={addressLabel} />
-          <p class="contacts-group__value" set:html={addressFull} />
+          <h3 class="contacts-group__label" data-cms-edit={edit('text', 'site.addressLabel')}>{field('site.addressLabel', addressLabel)}</h3>
+          <p class="contacts-group__value" data-cms-edit={edit('text', 'site.addressFull')}>{field('site.addressFull', addressFull)}</p>
         </div>
 
         <div class="contacts-group">
-          <h3 class="contacts-group__label" set:html={workingHoursLabel} />
+          <h3 class="contacts-group__label" data-cms-edit={edit('text', 'site.workingHoursLabel')}>{field('site.workingHoursLabel', workingHoursLabel)}</h3>
           <div class="contacts-group__lines">
-            <p class="contacts-group__value" set:html={adminHours} />
-            <p class="contacts-group__value" set:html={checkInOutHours} />
+            <p class="contacts-group__value" data-cms-edit={edit('text', 'site.adminHours')}>{field('site.adminHours', adminHours)}</p>
+            <p class="contacts-group__value" data-cms-edit={edit('text', 'site.checkInOutHours')}>{field('site.checkInOutHours', checkInOutHours)}</p>
           </div>
         </div>
       </div>
 
       <div class="contacts-card">
         <div class="contacts-card__phone-block">
-          <p class="contacts-card__hint" set:html={responseHint} />
-          <a href={phoneHref} class="contacts-card__phone" set:html={phoneDisplay} />
+          <p class="contacts-card__hint" data-cms-edit={edit('text', 'site.responseTimeHint')}>{field('site.responseTimeHint', responseHint)}</p>
+          <a href={field('site.phoneHref', phoneHref)} class="contacts-card__phone" data-cms-edit={edit('text', 'site.phoneDisplay')}>{field('site.phoneDisplay', phoneDisplay)}</a>
         </div>
 
-        <a href={`mailto:${site.email}`} class="contacts-card__email" set:html={email} />
+        <a href={`mailto:${field('site.email', site.email)}`} class="contacts-card__email" data-cms-edit={edit('text', 'site.email')}>{field('site.email', email)}</a>
 
         <div class="contacts-card__actions">
           {hasMessengers && (
-            <div class="contacts-card__messengers">
+            <div class="contacts-card__messengers" data-cms-if={exporting ? "site.hasMessengers" : undefined}>
               {tgUrl && (
                 <a
-                  href={phpBind('site.messengers.telegramUrl', tgUrl, 'url')}
+                  data-cms-if={exporting ? 'site.messengers.telegramUrl' : undefined} data-cms-edit={edit('text', 'site.messengers.telegramUrl')} href={field('site.messengers.telegramUrl', tgUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="messenger-link"
@@ -73,7 +73,7 @@ const mapPlaceholder = phpBind('site.yandex.mapPlaceholderText', site.yandex.map
               )}
               {waUrl && (
                 <a
-                  href={phpBind('site.messengers.whatsappUrl', waUrl, 'url')}
+                  data-cms-if={exporting ? 'site.messengers.whatsappUrl' : undefined} data-cms-edit={edit('text', 'site.messengers.whatsappUrl')} href={field('site.messengers.whatsappUrl', waUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="messenger-link"
@@ -87,8 +87,7 @@ const mapPlaceholder = phpBind('site.yandex.mapPlaceholderText', site.yandex.map
 
           <Button
             variant="accent"
-            label={informationPage.contactsCtaLabel}
-            bindPath="informationPage.contactsCtaLabel"
+            labelPath="informationPage.contactsCtaLabel" label={informationPage.contactsCtaLabel}
             bookingAction="booking-open"
             class="contacts-card__cta"
           />
@@ -99,7 +98,7 @@ const mapPlaceholder = phpBind('site.yandex.mapPlaceholderText', site.yandex.map
     <div class:list={['contacts-map', { 'contacts-map--placeholder': !mapEmbedUrl }]}>
       {mapEmbedUrl ? (
         <iframe
-          src={mapEmbedUrl}
+          src={field('site.yandex.mapEmbedUrl', mapEmbedUrl)} data-cms-edit={edit('text', 'site.yandex.mapEmbedUrl')}
           title="База отдыха «ТОТЕМ» на Яндекс.Картах"
           class="contacts-map__iframe"
           allowfullscreen
@@ -108,7 +107,7 @@ const mapPlaceholder = phpBind('site.yandex.mapPlaceholderText', site.yandex.map
       ) : (
         <div class="contacts-map__fallback">
           <Icon name="yandex-map-placeholder" size={72} class="contacts-map__icon" />
-          <p class="contacts-map__placeholder-text" set:html={mapPlaceholder} />
+          <p class="contacts-map__placeholder-text">{mapPlaceholder}</p>
         </div>
       )}
     </div>

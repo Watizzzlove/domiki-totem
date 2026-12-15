@@ -1,30 +1,34 @@
 ---
+import { field, exporting } from '../lib/cms';
 export interface Props {
   count: number;
+  documents?: boolean;
   ariaLabel?: string;
   itemLabels?: string[];
   class?: string;
 }
 
 const {
-  count,
+  count, documents,
   ariaLabel = 'Навигация по слайдам',
   itemLabels = [],
   class: extraClass = '',
 } = Astro.props;
 
+const dynamic = exporting && documents;
 const items = Array.from({ length: Math.max(0, count) }, (_, i) => i);
 ---
 
 {items.length > 1 && (
-  <div class:list={['totem-pagination', extraClass]} role="group" aria-label={ariaLabel} data-carousel-pagination>
-    {items.map((idx) => (
+  <div data-cms-if={dynamic ? "hasDocumentPages" : undefined} class:list={['totem-pagination', extraClass]} role="group" aria-label={ariaLabel} data-carousel-pagination>
+    {(dynamic ? [0] : items).map((idx) => (
       <button
         type="button"
-        class:list={['totem-pagination__dot', { 'is-active': idx === 0 }]}
-        data-carousel-dot={idx}
-        aria-label={itemLabels[idx] ? `Слайд ${idx + 1}: ${itemLabels[idx]}` : `Слайд ${idx + 1}`}
-        aria-current={idx === 0 ? 'true' : 'false'}
+        class:list={[dynamic ? field('doc.dotClass', '') : 'totem-pagination__dot', { 'is-active': !dynamic && idx === 0 }]}
+        data-cms-each={dynamic ? 'doc:informationPage.documents' : undefined}
+        data-carousel-dot={dynamic ? field('loop.index0', idx) : idx}
+        aria-label={dynamic ? field('doc.slideLabel', '') : itemLabels[idx] ? `Слайд ${idx + 1}: ${itemLabels[idx]}` : `Слайд ${idx + 1}`}
+        aria-current={dynamic ? field('doc.current', '') as 'true' | 'false' : idx === 0 ? 'true' : 'false'}
       />
     ))}
   </div>

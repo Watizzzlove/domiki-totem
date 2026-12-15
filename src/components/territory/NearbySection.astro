@@ -1,17 +1,17 @@
 ---
+import { edit, field } from '../../lib/cms';
 import Button from '../Button.astro';
 import Heading from '../Heading.astro';
 import InfraCard from '../InfraCard.astro';
 import MetricCard from '../MetricCard.astro';
 import Pagination from '../Pagination.astro';
 import { defaultContent } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
 
 const { nearbySection } = defaultContent.territoryPage;
 const { cards, metricCard } = nearbySection;
 
-const closingTag = phpBind('territoryPage.nearbySection.closingTag', nearbySection.closingTag);
-const closingText = phpBind('territoryPage.nearbySection.closingText', nearbySection.closingText);
+const closingTag = nearbySection.closingTag;
+const closingText = nearbySection.closingText;
 
 const slotClasses = [
   'nearby-bento__slot--beach',
@@ -24,12 +24,11 @@ const slotClasses = [
 <section id="nearby" class="nearby-section">
   <div class="heading-wrapper">
     <Heading
-      titleLine1={nearbySection.headingLines[0]}
-      titleLine2={nearbySection.headingLines[1]}
-      description={nearbySection.description}
-      titleLine1Bind="territoryPage.nearbySection.headingLines.0"
-      titleLine2Bind="territoryPage.nearbySection.headingLines.1"
-      descriptionBind="territoryPage.nearbySection.description"
+      titlePath="territoryPage.nearbySection.headingLines"
+      descriptionPath="territoryPage.nearbySection.description"
+      titleLine1={field('territoryPage.nearbySection.headingLines.0', nearbySection.headingLines[0])}
+      titleLine2={field('territoryPage.nearbySection.headingLines.1', nearbySection.headingLines[1])}
+      description={field('territoryPage.nearbySection.description', nearbySection.description)}
       layout="split"
       theme="dark"
       titleTone="coniferous"
@@ -40,12 +39,12 @@ const slotClasses = [
     <div class="nearby-bento" data-carousel-track>
       {cards.map((card, idx) => (
         <div class:list={['nearby-bento__slot', slotClasses[idx] || '']} data-carousel-card>
-          <InfraCard card={card} bindPrefix={`territoryPage.nearbySection.cards.${idx}`} />
+          <InfraCard path={'territoryPage.nearbySection.cards.' + idx} card={card} />
         </div>
       ))}
 
       <div class="nearby-bento__slot nearby-bento__slot--metric">
-        <MetricCard metric={metricCard} bindPrefix="territoryPage.nearbySection.metricCard" />
+        <MetricCard path="territoryPage.nearbySection.metricCard" metric={metricCard} />
       </div>
     </div>
 
@@ -53,25 +52,24 @@ const slotClasses = [
       <Pagination
         count={cards.length}
         ariaLabel="Навигация по ближайшим локациям"
-        itemLabels={cards.map((c) => c.title)}
+        itemLabels={cards.map((c, i) => field('territoryPage.nearbySection.cards.' + i + '.title', c.title))}
       />
     </div>
   </div>
 
   <div class="nearby-mobile-metric">
-    <MetricCard metric={metricCard} bindPrefix="territoryPage.nearbySection.metricCard" />
+    <MetricCard path="territoryPage.nearbySection.metricCard" metric={metricCard} />
   </div>
 
   <div class="nearby-closing">
-    <span class="nearby-closing__tag" set:html={closingTag} />
-    <p class="nearby-closing__text" set:html={closingText} />
+    <span class="nearby-closing__tag" data-cms-edit={edit('text', 'territoryPage.nearbySection.closingTag')}>{field('territoryPage.nearbySection.closingTag', closingTag)}</span>
+    <p class="nearby-closing__text" data-cms-edit={edit('text', 'territoryPage.nearbySection.closingText')}>{field('territoryPage.nearbySection.closingText', closingText)}</p>
   </div>
 
   <div class="nearby-cta-wrap">
     <Button
       variant="dark"
-      label={nearbySection.ctaLabel}
-      bindPath="territoryPage.nearbySection.ctaLabel"
+      labelPath="territoryPage.nearbySection.ctaLabel" label={nearbySection.ctaLabel}
       bookingAction="booking-open"
       class="nearby-cta"
     />

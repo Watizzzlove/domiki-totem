@@ -1,33 +1,27 @@
 ---
 import CabinCard from '../CabinCard.astro';
-import { defaultContent, getRelatedCabins, type CabinItem } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
+import { getRelatedCabins, type CabinItem } from '../../lib/content';
+import { edit, field, exporting } from '../../lib/cms';
 
 export interface Props {
   currentCabin: CabinItem;
-  currentIdx: number;
 }
 
-const { currentCabin, currentIdx } = Astro.props;
+const path = 'cabins.' + field('cabin.id', '');
+const { currentCabin } = Astro.props;
 const related = getRelatedCabins(currentCabin.id);
 const heading = currentCabin.relatedHeading || 'ДРУГИЕ ДОМИКИ';
 ---
 
 <section id="related-cabins" class="related-section">
-  <h2
-    class="related-section__title"
-    set:html={phpBind(`cabins.${currentIdx}.relatedHeading`, heading)}
-  />
+  <h2 class="related-section__title" data-cms-edit={edit('text', path + '.relatedHeading')}>{field('cabin.relatedHeading', heading)}</h2>
 
   <div class="related-grid">
-    {related.map((cabin) => {
-      const origIdx = defaultContent.cabins.findIndex((c) => c.id === cabin.id);
-      return (
-        <div class="related-grid__item">
-          <CabinCard cabin={cabin} cabinIdx={origIdx} />
-        </div>
-      );
-    })}
+    {(exporting ? [currentCabin] : related).map((cabin) => (
+      <div class="related-grid__item" data-cms-each={exporting ? 'card:related' : undefined}>
+        <CabinCard cabin={cabin} related />
+      </div>
+    ))}
   </div>
 </section>
 

@@ -1,17 +1,17 @@
 ---
+import { edit, field, exporting } from '../lib/cms';
 import ProgressiveBlur from './ProgressiveBlur.astro';
 import type { InfraObjectCard } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
 import { withBase } from '../lib/base';
 
 export interface Props {
+  path: string;
   card: InfraObjectCard;
-  bindPrefix: string;
   class?: string;
   dataCardAttr?: boolean;
 }
 
-const { card, bindPrefix, class: extraClass = '', dataCardAttr = false } = Astro.props;
+const { path, card, class: extraClass = '', dataCardAttr = false } = Astro.props;
 const hasBadge = Boolean(card.badgeValue && card.badgeLabel);
 const Tag = card.href ? 'a' : 'article';
 const resolvedHref = card.href ? withBase(card.href) : undefined;
@@ -23,10 +23,13 @@ const resolvedHref = card.href ? withBase(card.href) : undefined;
   data-carousel-card={dataCardAttr ? '' : undefined}
 >
   <img
-    src={phpBind(`${bindPrefix}.image.src`, card.image.src, 'url')}
-    alt={phpBind(`${bindPrefix}.image.alt`, card.image.alt, 'attr')}
-    width="1280"
-    height="853"
+    data-cms-edit={edit('image', path + '.image')}
+    src={field(path + '.image.src', card.image.src)}
+    alt={field(path + '.image.alt', card.image.alt)}
+    srcset={exporting ? field(path + '.image.srcset', '') : undefined}
+    sizes={exporting ? '(min-width: 1024px) 50vw, 100vw' : undefined}
+    width={field(path + '.image.width', 1280)}
+    height={field(path + '.image.height', 853)}
     class="infra-obj-card__bg totem-photo-zoom"
     loading="lazy"
     decoding="async"
@@ -34,11 +37,11 @@ const resolvedHref = card.href ? withBase(card.href) : undefined;
   <div class="infra-obj-card__scrim" aria-hidden="true"></div>
 
   <!-- Upper flex:1 slot stays in flow even when badge is hidden so progressive blur covers only lower half -->
-  <div class="infra-obj-card__badge-wrap" aria-hidden={!hasBadge ? 'true' : undefined}>
-    {hasBadge && (
-      <div class="infra-obj-card__badge glass-uniform-16">
-        <p class="infra-obj-card__badge-val" set:html={phpBind(`${bindPrefix}.badgeValue`, card.badgeValue!)} />
-        <p class="infra-obj-card__badge-cap" set:html={phpBind(`${bindPrefix}.badgeLabel`, card.badgeLabel!)} />
+  <div class="infra-obj-card__badge-wrap" aria-hidden={!exporting && !hasBadge ? 'true' : undefined}>
+    {(hasBadge || exporting) && (
+      <div data-cms-if={exporting ? path + ".hasBadge" : undefined} class="infra-obj-card__badge glass-uniform-16">
+        <p class="infra-obj-card__badge-val" data-cms-edit={edit('text', path + '.badgeValue')}>{field(path + '.badgeValue', card.badgeValue!)}</p>
+        <p class="infra-obj-card__badge-cap" data-cms-edit={edit('text', path + '.badgeLabel')}>{field(path + '.badgeLabel', card.badgeLabel!)}</p>
       </div>
     )}
   </div>
@@ -46,8 +49,8 @@ const resolvedHref = card.href ? withBase(card.href) : undefined;
   <div class="infra-obj-card__desc">
     <ProgressiveBlur />
     <div class="infra-obj-card__desc-grad" aria-hidden="true"></div>
-    <h3 class="infra-obj-card__title" set:html={phpBind(`${bindPrefix}.title`, card.title)} />
-    <p class="infra-obj-card__text" set:html={phpBind(`${bindPrefix}.description`, card.description)} />
+    <h3 class="infra-obj-card__title" data-cms-edit={edit('text', path + '.title')}>{field(path + '.title', card.title)}</h3>
+    <p class="infra-obj-card__text" data-cms-edit={edit('text', path + '.description')}>{field(path + '.description', card.description)}</p>
   </div>
 </Tag>
 

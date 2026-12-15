@@ -1,23 +1,23 @@
 ---
+import { edit, field } from '../lib/cms';
 import Button from './Button.astro';
 import Heading from './Heading.astro';
 import Icon from './Icon.astro';
 import { defaultContent } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
 
 const { cultureAndRules } = defaultContent;
-const bgImg = phpBind('cultureAndRules.backgroundImage.src', cultureAndRules.backgroundImage.src, 'url');
+const bgImg = cultureAndRules.backgroundImage.src;
 const bgImgMobile = cultureAndRules.backgroundImageMobile
-  ? phpBind('cultureAndRules.backgroundImageMobile.src', cultureAndRules.backgroundImageMobile.src, 'url')
+  ? cultureAndRules.backgroundImageMobile.src
   : bgImg;
-const bgAlt = phpBind('cultureAndRules.backgroundImage.alt', cultureAndRules.backgroundImage.alt, 'attr');
+const bgAlt = cultureAndRules.backgroundImage.alt;
 ---
 
 <section id="rules" class="rules-section">
   <div class="rules-section__bg" aria-hidden="true">
     <picture>
-      <source media="(max-width: 639px)" srcset={bgImgMobile} width="1441" height="2560" />
-      <img src={bgImg} alt={bgAlt} width="2560" height="1420" loading="lazy" decoding="async" />
+      <source media="(max-width: 639px)" srcset={field('cultureAndRules.backgroundImageMobile.src', bgImgMobile)} width="1441" height="2560" />
+      <img data-cms-edit={edit('image', 'cultureAndRules.backgroundImage')} src={field('cultureAndRules.backgroundImage.src', bgImg)} alt={field('cultureAndRules.backgroundImage.alt', bgAlt)} width="2560" height="1420" loading="lazy" decoding="async" />
     </picture>
     <div class="rules-section__scrim"></div>
   </div>
@@ -25,20 +25,18 @@ const bgAlt = phpBind('cultureAndRules.backgroundImage.alt', cultureAndRules.bac
   <div class="rules-section__inner">
     <div class="rules-section__manifesto">
       <Heading
-        titleLine1={cultureAndRules.headingLines[0]}
-        titleLine2={cultureAndRules.headingLines[1]}
-        description={cultureAndRules.description}
-        titleLine1Bind="cultureAndRules.headingLines.0"
-        titleLine2Bind="cultureAndRules.headingLines.1"
-        descriptionBind="cultureAndRules.description"
+        titlePath="cultureAndRules.headingLines"
+        descriptionPath="cultureAndRules.description"
+        titleLine1={field('cultureAndRules.headingLines.0', cultureAndRules.headingLines[0])}
+        titleLine2={field('cultureAndRules.headingLines.1', cultureAndRules.headingLines[1])}
+        description={field('cultureAndRules.description', cultureAndRules.description)}
         layout="stack"
         theme="light"
       />
 
       <Button
         variant="light"
-        label={cultureAndRules.ctaLabel}
-        bindPath="cultureAndRules.ctaLabel"
+        labelPath="cultureAndRules.ctaLabel" label={cultureAndRules.ctaLabel}
         bookingAction="booking-open"
         class="rules-section__cta"
       />
@@ -56,13 +54,13 @@ const bgAlt = phpBind('cultureAndRules.backgroundImage.alt', cultureAndRules.bac
               aria-expanded={isOpen ? 'true' : 'false'}
             >
               <Icon name={rule.icon} theme="light" size={36} class="info-plate__icon" />
-              <span class="info-plate__title" set:html={phpBind(`cultureAndRules.rules.${idx}.title`, rule.title)} />
+              <span class="info-plate__title" data-cms-edit={edit('text', 'cultureAndRules.rules.' + idx + '.title')}>{field('cultureAndRules.rules.' + idx + '.title', rule.title)}</span>
               <Icon name="chevron_down" theme="brand" size={20} class="info-plate__chevron" />
             </button>
 
             <div class="info-plate__body-wrap" data-rule-body aria-hidden={isOpen ? 'false' : 'true'}>
               <div class="info-plate__body-inner">
-                <p class="info-plate__body" set:html={phpBind(`cultureAndRules.rules.${idx}.body`, rule.body)} />
+                <p class="info-plate__body" data-cms-edit={edit('text', 'cultureAndRules.rules.' + idx + '.body')}>{field('cultureAndRules.rules.' + idx + '.body', rule.body)}</p>
               </div>
             </div>
           </article>

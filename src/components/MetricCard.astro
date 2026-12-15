@@ -1,25 +1,25 @@
 ---
+import { edit, field } from '../lib/cms';
 import type { MetricCardData } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
 import { withBase } from '../lib/base';
 
 export interface Props {
+  path: string;
   metric: MetricCardData;
-  bindPrefix: string;
   class?: string;
 }
 
-const { metric, bindPrefix, class: extraClass = '' } = Astro.props;
+const { path, metric, class: extraClass = '' } = Astro.props;
 const Tag = metric.href ? 'a' : 'div';
 const resolvedHref = metric.href ? withBase(metric.href) : undefined;
 ---
 
 <Tag href={resolvedHref} class:list={['metric-card', extraClass]}>
   <div class="metric-card__top">
-    <span class="metric-card__label" set:html={phpBind(`${bindPrefix}.label`, metric.label)} />
-    <span class="metric-card__value" set:html={phpBind(`${bindPrefix}.value`, metric.value)} />
+    <span class="metric-card__label" data-cms-edit={edit('text', path + '.label')}>{field(path + '.label', metric.label)}</span>
+    <span class="metric-card__value" data-cms-edit={edit('text', path + '.value')}>{field(path + '.value', metric.value)}</span>
   </div>
-  <p class="metric-card__desc" set:html={phpBind(`${bindPrefix}.description`, metric.description)} />
+  <p class="metric-card__desc" data-cms-edit={edit('text', path + '.description')}>{field(path + '.description', metric.description)}</p>
 </Tag>
 
 <style>

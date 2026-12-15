@@ -3,27 +3,28 @@ import BaseElementCard from '../BaseElementCard.astro';
 import Button from '../Button.astro';
 import Heading from '../Heading.astro';
 import { defaultContent, type CabinItem } from '../../lib/content';
+import { field, exporting, examples } from '../../lib/cms';
 
 export interface Props {
   cabin: CabinItem;
-  cabinIdx: number;
 }
 
-const { cabin, cabinIdx } = Astro.props;
+const path = 'cabins.' + field('cabin.id', '');
+const { cabin } = Astro.props;
 const { booking } = defaultContent;
 const rooms = cabin.rooms ?? [];
 const headingTitle = cabin.roomsSectionHeading || 'ПОДРОБНЕЕ О ДОМИКЕ';
 const headingDesc = cabin.roomsSectionDescription || '';
 ---
 
-{rooms.length > 0 && (
-  <section id="room-details" class="room-details-section">
+{(exporting || rooms.length > 0) && (
+  <section id="room-details" class="room-details-section" data-cms-if={exporting ? 'cabin.rooms' : undefined}>
     <div class="heading-wrapper">
       <Heading
-        titleLine1={headingTitle}
-        description={headingDesc}
-        titleLine1Bind={`cabins.${cabinIdx}.roomsSectionHeading`}
-        descriptionBind={headingDesc ? `cabins.${cabinIdx}.roomsSectionDescription` : undefined}
+        titlePath={path + '.roomsSectionHeading'}
+        descriptionPath={path + '.roomsSectionDescription'}
+        titleLine1={field('cabin.roomsSectionHeading', headingTitle)}
+        description={field('cabin.roomsSectionDescription', headingDesc)}
         layout="split"
         theme="dark"
         titleTone="coniferous"
@@ -31,15 +32,14 @@ const headingDesc = cabin.roomsSectionDescription || '';
     </div>
 
     <div class="room-details-list">
-      {rooms.map((room, rIdx) => (
+      {examples(rooms, { id: '', title: '', photos: [], features: [] }).map((room) => (
         <BaseElementCard
-          id={`room-${room.id}`}
+          id={'room-' + field('room.id', room.id)}
           theme="light"
-          title={room.title}
+          title={field('room.title', room.title)}
           photos={room.photos}
           emptyPhotoText={room.emptyPhotoText}
           features={room.features}
-          bindPrefix={`cabins.${cabinIdx}.rooms.${rIdx}`}
         />
       ))}
     </div>
@@ -47,11 +47,10 @@ const headingDesc = cabin.roomsSectionDescription || '';
     <div class="room-details-cta">
       <Button
         variant="dark"
-        label={booking.labels.cabinBookButton}
-        bindPath="booking.labels.cabinBookButton"
+        labelPath="booking.labels.cabinBookButton" label={booking.labels.cabinBookButton}
         bookingAction="cabin-direct"
-        bnovoRoomId={cabin.bnovoRoomId}
-        cabinId={cabin.id}
+        bnovoRoomId={field('cabin.bnovoRoomId', cabin.bnovoRoomId)}
+        cabinId={field('cabin.id', cabin.id)}
         class="room-details-cta__btn"
       />
     </div>

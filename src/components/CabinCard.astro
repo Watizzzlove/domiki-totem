@@ -1,32 +1,39 @@
 ---
 import Button from './Button.astro';
-import { defaultContent, type CabinItem } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
+import { defaultContent, priceLabel, type CabinItem } from '../lib/content';
 import { withBase } from '../lib/base';
+import { edit, field, exporting } from '../lib/cms';
 
 export interface Props {
   cabin: CabinItem;
-  cabinIdx: number;
+  related?: boolean;
   class?: string;
   compactGlass?: boolean;
 }
 
-const { cabin, cabinIdx, class: extraClass = '', compactGlass = false } = Astro.props;
+const { cabin, related, class: extraClass = '', compactGlass = false } = Astro.props;
 const { booking } = defaultContent;
-const detailHref = withBase(`/domiki/${cabin.slug}/`);
-const specsJoined = cabin.specsParts.join('  /  ');
+const key = related ? 'card' : `cards.${cabin.id}`;
+const path = 'cabins.' + (related ? field('card.id', cabin.id) : cabin.id);
+const detailHref = field(key + '.href', withBase(`/domiki/${cabin.slug}/`));
+const specsJoined = field(key + '.specs', cabin.specsParts.join('  /  '));
+const title = field(key + '.cardTitle', cabin.cardTitle);
+const price = field(key + '.priceLabel', priceLabel(cabin));
 ---
 
 <a
   href={detailHref}
   class:list={['cabin-card totem-card-interactive', { 'cabin-card--compact-glass': compactGlass }, extraClass]}
-  aria-label={`${cabin.cardTitle} — ${cabin.priceLabel}. Подробнее`}
+  aria-label={`${title} — ${price}. Подробнее`}
 >
   <img
-    src={phpBind(`cabins.${cabinIdx}.cardImage.src`, cabin.cardImage.src, 'url')}
-    alt={phpBind(`cabins.${cabinIdx}.cardImage.alt`, cabin.cardImage.alt, 'attr')}
-    width="1280"
-    height="853"
+    data-cms-edit={edit('image', path + '.cardImage')}
+    src={field(key + '.cardImage.src', cabin.cardImage.src)}
+    alt={field(key + '.cardImage.alt', cabin.cardImage.alt)}
+    srcset={exporting ? field(key + '.cardImage.srcset', '') : undefined}
+    sizes={exporting ? '(min-width: 1024px) 50vw, 100vw' : undefined}
+    width={field(key + '.cardImage.width', 1280)}
+    height={field(key + '.cardImage.height', 853)}
     class="cabin-card__bg totem-photo-zoom"
     loading="lazy"
     decoding="async"
@@ -35,16 +42,15 @@ const specsJoined = cabin.specsParts.join('  /  ');
 
   <div class="cabin-card__glass glass-uniform-16">
     <div class="cabin-card__head">
-      <h3 class="cabin-card__title" set:html={phpBind(`cabins.${cabinIdx}.cardTitle`, cabin.cardTitle)} />
-      <p class="cabin-card__specs">{specsJoined}</p>
+      <h3 class="cabin-card__title" data-cms-edit={edit('text', path + '.cardTitle')}>{title}</h3>
+      <p class="cabin-card__specs" data-cms-edit={edit('list', path + '.specsParts')}>{specsJoined}</p>
     </div>
 
     <div class="cabin-card__foot">
-      <p class="cabin-card__price" set:html={phpBind(`cabins.${cabinIdx}.priceLabel`, cabin.priceLabel)} />
+      <p class="cabin-card__price" data-cms-edit={edit('price', path + '.priceFromRub')}>{price}</p>
       <Button
         variant="light"
-        label={booking.labels.detailsButton}
-        bindPath="booking.labels.detailsButton"
+        labelPath="booking.labels.detailsButton" label={booking.labels.detailsButton}
         asSpan={true}
         class="cabin-card__btn"
       />

@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ТОТЕМ · Черновик сайта",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","revision","site","booking","cultureAndRules","homePage","cabins","territoryPage","informationPage","territoryMap","technical"],
+  "properties": {
+    "schemaVersion": {"const":2},
+    "revision": {"type":"integer","minimum":1},
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["brand","brandLocationTag","addressShort","addressFull","responseTimeHint","addressLabel","workingHoursLabel","workingHoursFooter","workingHoursFooterLabel","orgDataLabel","adminHours","checkInOutHours","receptionShort","phoneDisplay","email","checkIn","checkOut","petsAllowed","legal","messengers","navigation","footerLinks","footerCta","yandex"],
+      "properties": {
+        "brand": {"$ref":"#/$defs/text"},
+        "brandLocationTag": {"$ref":"#/$defs/text"},
+        "addressShort": {"$ref":"#/$defs/text"},
+        "addressFull": {"$ref":"#/$defs/text"},
+        "responseTimeHint": {"$ref":"#/$defs/text"},
+        "addressLabel": {"$ref":"#/$defs/text"},
+        "workingHoursLabel": {"$ref":"#/$defs/text"},
+        "workingHoursFooter": {"$ref":"#/$defs/text"},
+        "workingHoursFooterLabel": {"$ref":"#/$defs/text"},
+        "orgDataLabel": {"$ref":"#/$defs/text"},
+        "adminHours": {"$ref":"#/$defs/text"},
+        "checkInOutHours": {"$ref":"#/$defs/text"},
+        "receptionShort": {"$ref":"#/$defs/text"},
+        "phoneDisplay": {"type":"string","maxLength":35,"pattern":"^\\+?[0-9 ()-]+$"},
+        "email": {"type":"string","maxLength":254,"pattern":"^\\S+@\\S+\\.\\S+$"},
+        "checkIn": {"type":"string","maxLength":5,"pattern":"^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+        "checkOut": {"type":"string","maxLength":5,"pattern":"^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+        "petsAllowed": {"type":"boolean"},
+        "legal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["owner","copyright","studioCredit","privacyPolicyLabel","inn"],
+          "properties": {
+            "owner": {"$ref":"#/$defs/text"},
+            "copyright": {"$ref":"#/$defs/text"},
+            "studioCredit": {"$ref":"#/$defs/text"},
+            "privacyPolicyLabel": {"$ref":"#/$defs/text"},
+            "inn": {"type":"string","maxLength":12,"pattern":"^([0-9]{10}|[0-9]{12})$"}
+          }
+        },
+        "messengers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["telegramUrl","whatsappUrl"],
+          "properties": {
+            "telegramUrl": {"type":"string","maxLength":500,"pattern":"^(https://t\\.me/\\S+)?$"},
+            "whatsappUrl": {"type":"string","maxLength":500,"pattern":"^(https://wa\\.me/\\S+)?$"}
+          }
+        },
+        "navigation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label"],
+            "properties": {"label":{"$ref":"#/$defs/text"}}
+          }
+        },
+        "footerLinks": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label"],
+            "properties": {"label":{"$ref":"#/$defs/text"}}
+          }
+        },
+        "footerCta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title","buttonLabel"],
+          "properties": {"title":{"$ref":"#/$defs/text"},"buttonLabel":{"$ref":"#/$defs/text"}}
+        },
+        "yandex": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rating","reviewsCountLabel","mapsPlaceUrl","mapEmbedUrl","reviewsEmbedUrl"],
+          "properties": {
+            "rating": {"$ref":"#/$defs/text"},
+            "reviewsCountLabel": {"$ref":"#/$defs/text"},
+            "mapsPlaceUrl": {"$ref":"#/$defs/yandexUrl"},
+            "mapEmbedUrl": {"$ref":"#/$defs/yandexUrl"},
+            "reviewsEmbedUrl": {"$ref":"#/$defs/yandexUrl"}
+          }
+        }
+      }
+    },
+    "booking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bnovo","limits","labels"],
+      "properties": {
+        "bnovo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled","uid","lang","openInNewTab"],
+          "properties": {
+            "enabled": {"type":"boolean"},
+            "uid": {"type":"string","maxLength":100,"pattern":"^[a-zA-Z0-9_-]*$"},
+            "lang": {"enum":["ru","en"]},
+            "openInNewTab": {"type":"boolean"}
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minAdults","maxAdults","defaultAdults","maxTotalGuests","maxChildren","maxChildAge"],
+          "properties": {
+            "minAdults": {"type":"integer","minimum":1,"maximum":30},
+            "maxAdults": {"type":"integer","minimum":1,"maximum":30},
+            "defaultAdults": {"type":"integer","minimum":1,"maximum":30},
+            "maxTotalGuests": {"type":"integer","minimum":1,"maximum":30},
+            "maxChildren": {"type":"integer","minimum":0,"maximum":20},
+            "maxChildAge": {"type":"integer","minimum":0,"maximum":17}
+          }
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["datesLabel","datesPlaceholder","guestsLabel","submitButton","cabinBookButton","detailsButton"],
+          "properties": {
+            "datesLabel": {"$ref":"#/$defs/text"},
+            "datesPlaceholder": {"$ref":"#/$defs/text"},
+            "guestsLabel": {"$ref":"#/$defs/text"},
+            "submitButton": {"$ref":"#/$defs/text"},
+            "cabinBookButton": {"$ref":"#/$defs/text"},
+            "detailsButton": {"$ref":"#/$defs/text"}
+          }
+        }
+      }
+    },
+    "cultureAndRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headingLines","description","ctaLabel","backgroundImage","backgroundImageMobile","rules"],
+      "properties": {
+        "headingLines": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/text"}},
+        "description": {"$ref":"#/$defs/copy"},
+        "ctaLabel": {"$ref":"#/$defs/text"},
+        "backgroundImage": {"$ref":"#/$defs/image"},
+        "backgroundImageMobile": {"$ref":"#/$defs/image"},
+        "rules": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title","body"],
+            "properties": {"title":{"$ref":"#/$defs/text"},"body":{"$ref":"#/$defs/copy"}}
+          }
+        }
+      }
+    },
+    "homePage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seo","hero","cabinsSection","infrastructureSection"],
+      "properties": {
+        "seo": {"$ref":"#/$defs/seo"},
+        "hero": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["titleLines","descriptionLines","backgroundImage"],
+          "properties": {
+            "titleLines": {"type":"array","minItems":3,"maxItems":3,"items":{"$ref":"#/$defs/text"}},
+            "descriptionLines": {"type":"array","minItems":3,"maxItems":3,"items":{"$ref":"#/$defs/text"}},
+            "backgroundImage": {"$ref":"#/$defs/image"}
+          }
+        },
+        "cabinsSection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["headingLines","description","counterNumber","counterLabelLines","counterText"],
+          "properties": {
+            "headingLines": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/text"}},
+            "description": {"$ref":"#/$defs/copy"},
+            "counterNumber": {"$ref":"#/$defs/text"},
+            "counterLabelLines": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/text"}},
+            "counterText": {"$ref":"#/$defs/copy"}
+          }
+        },
+        "infrastructureSection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["headingLines","description","cards","metricCard","closingTag","closingText"],
+          "properties": {
+            "headingLines": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/text"}},
+            "description": {"$ref":"#/$defs/copy"},
+            "cards": {"type":"array","minItems":4,"maxItems":4,"items":{"$ref":"#/$defs/infra"}},
+            "metricCard": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label","value","description"],
+              "properties": {"label":{"$ref":"#/$defs/text"},"value":{"$ref":"#/$defs/text"},"description":{"$ref":"#/$defs/copy"}}
+            },
+            "closingTag": {"$ref":"#/$defs/text"},
+            "closingText": {"$ref":"#/$defs/text"}
+          }
+        }
+      }
+    },
+    "cabins": {
+      "type": "object",
+      "propertyNames": {"pattern":"^[a-z0-9-]+$"},
+      "additionalProperties": {"$ref":"#/$defs/cabin"}
+    },
+    "territoryPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seo","hero","elementsSection","nearbySection"],
+      "properties": {
+        "seo": {"$ref":"#/$defs/seo"},
+        "hero": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["titleLines","description","ctaLabel","illustration"],
+          "properties": {
+            "titleLines": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/text"}},
+            "description": {"$ref":"#/$defs/copy"},
+            "ctaLabel": {"$ref":"#/$defs/text"},
+            "illustration": {"$ref":"#/$defs/image"}
+          }
+        },
+        "elementsSection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["headingLines","description","ctaMidLabel","ctaEndLabel","elements"],
+          "properties": {
+            "headingLines": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/text"}},
+            "description": {"$ref":"#/$defs/copy"},
+            "ctaMidLabel": {"$ref":"#/$defs/text"},
+            "ctaEndLabel": {"$ref":"#/$defs/text"},
+            "elements": {"type":"array","minItems":5,"maxItems":5,"items":{"$ref":"#/$defs/element"}}
+          }
+        },
+        "nearbySection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["headingLines","description","cards","metricCard","closingTag","closingText","ctaLabel"],
+          "properties": {
+            "headingLines": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/text"}},
+            "description": {"$ref":"#/$defs/copy"},
+            "cards": {"type":"array","minItems":4,"maxItems":4,"items":{"$ref":"#/$defs/infra"}},
+            "metricCard": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label","value","description"],
+              "properties": {"label":{"$ref":"#/$defs/text"},"value":{"$ref":"#/$defs/text"},"description":{"$ref":"#/$defs/copy"}}
+            },
+            "closingTag": {"$ref":"#/$defs/text"},
+            "closingText": {"$ref":"#/$defs/text"},
+            "ctaLabel": {"$ref":"#/$defs/text"}
+          }
+        }
+      }
+    },
+    "informationPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seo","contactsHeading","documentsHeading","reviewsHeading","contactsCtaLabel","documents"],
+      "properties": {
+        "seo": {"$ref":"#/$defs/seo"},
+        "contactsHeading": {"$ref":"#/$defs/text"},
+        "documentsHeading": {"$ref":"#/$defs/text"},
+        "reviewsHeading": {"$ref":"#/$defs/text"},
+        "contactsCtaLabel": {"$ref":"#/$defs/text"},
+        "documents": {"type":"array","minItems":1,"maxItems":6,"items":{"$ref":"#/$defs/document"}}
+      }
+    },
+    "territoryMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headingLines","description","ctaLabel","entryBadgeLabel","selectedBadgeLabel","legendItems"],
+      "properties": {
+        "headingLines": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/text"}},
+        "description": {"$ref":"#/$defs/copy"},
+        "ctaLabel": {"$ref":"#/$defs/text"},
+        "entryBadgeLabel": {"$ref":"#/$defs/text"},
+        "selectedBadgeLabel": {"$ref":"#/$defs/text"},
+        "legendItems": {"type":"array","minItems":8,"maxItems":8,"items":{"$ref":"#/$defs/legend"}}
+      }
+    },
+    "technical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["robots","llms"],
+      "properties": {"robots":{"type":"string","maxLength":65536},"llms":{"type":"string","maxLength":65536}}
+    }
+  },
+  "$defs": {
+    "text": {"type":"string","maxLength":250,"pattern":"\\S"},
+    "copy": {"type":"string","maxLength":3000,"pattern":"\\S"},
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assetId","alt"],
+      "properties": {"assetId":{"type":"string","maxLength":64,"pattern":"^[0-9a-f]{64}$"},"alt":{"$ref":"#/$defs/text"}}
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","assetId","alt"],
+      "properties": {
+        "id": {"type":"string","maxLength":80,"pattern":"^[a-z0-9-]+$"},
+        "assetId": {"type":"string","maxLength":64,"pattern":"^[0-9a-f]{64}$"},
+        "alt": {"$ref":"#/$defs/text"}
+      }
+    },
+    "seo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title","description","ogTitle","ogDescription"],
+      "properties": {
+        "title": {"$ref":"#/$defs/text"},
+        "description": {"$ref":"#/$defs/copy"},
+        "ogTitle": {"$ref":"#/$defs/text"},
+        "ogDescription": {"$ref":"#/$defs/copy"}
+      }
+    },
+    "infra": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title","description","image","badgeLabel","badgeValue"],
+      "properties": {
+        "title": {"$ref":"#/$defs/text"},
+        "description": {"$ref":"#/$defs/copy"},
+        "image": {"$ref":"#/$defs/image"},
+        "badgeLabel": {"type":"string","maxLength":250},
+        "badgeValue": {"type":"string","maxLength":250}
+      }
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title","emptyPhotoText","photos","features"],
+      "properties": {
+        "title": {"$ref":"#/$defs/text"},
+        "emptyPhotoText": {"$ref":"#/$defs/text"},
+        "photos": {"type":"array","minItems":0,"maxItems":50,"items":{"$ref":"#/$defs/frame"}},
+        "features": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text"],
+            "properties": {"text":{"$ref":"#/$defs/copy"}}
+          }
+        }
+      }
+    },
+    "cabin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cardTitle","title","capacityLabel","amenitiesHeading","roomsSectionHeading","relatedHeading","roomsSectionDescription","cardImage","heroImage","bnovoRoomId","priceFromRub","specsParts","rooms","amenities","seo"],
+      "properties": {
+        "cardTitle": {"$ref":"#/$defs/text"},
+        "title": {"$ref":"#/$defs/text"},
+        "capacityLabel": {"$ref":"#/$defs/text"},
+        "amenitiesHeading": {"$ref":"#/$defs/text"},
+        "roomsSectionHeading": {"$ref":"#/$defs/text"},
+        "relatedHeading": {"$ref":"#/$defs/text"},
+        "roomsSectionDescription": {"$ref":"#/$defs/copy"},
+        "cardImage": {"$ref":"#/$defs/image"},
+        "heroImage": {"$ref":"#/$defs/image"},
+        "bnovoRoomId": {"type":"string","maxLength":80,"pattern":"^[0-9]*$"},
+        "priceFromRub": {"type":"integer","minimum":1,"maximum":9999999},
+        "specsParts": {"type":"array","minItems":3,"maxItems":3,"items":{"$ref":"#/$defs/text"}},
+        "rooms": {
+          "type": "object",
+          "propertyNames": {"pattern":"^[a-z0-9-]+$"},
+          "additionalProperties": {"$ref":"#/$defs/room"}
+        },
+        "amenities": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label"],
+            "properties": {"label":{"$ref":"#/$defs/text"}}
+          }
+        },
+        "seo": {"$ref":"#/$defs/seo"}
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","title","meta","pagesLabel","pdfId","previewImage"],
+      "properties": {
+        "id": {"type":"string","maxLength":80,"pattern":"^[a-z0-9-]+$"},
+        "title": {"$ref":"#/$defs/text"},
+        "meta": {"$ref":"#/$defs/text"},
+        "pagesLabel": {"$ref":"#/$defs/text"},
+        "pdfId": {"type":"string","maxLength":64,"pattern":"^[0-9a-f]{64}$"},
+        "previewImage": {"$ref":"#/$defs/image"}
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title","description","termsTitle","termsBody","emptyPhotoText","photos","metrics"],
+      "properties": {
+        "title": {"$ref":"#/$defs/text"},
+        "description": {"$ref":"#/$defs/copy"},
+        "termsTitle": {"$ref":"#/$defs/text"},
+        "termsBody": {"$ref":"#/$defs/copy"},
+        "emptyPhotoText": {"$ref":"#/$defs/text"},
+        "photos": {"type":"array","minItems":0,"maxItems":50,"items":{"$ref":"#/$defs/frame"}},
+        "metrics": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label","value"],
+            "properties": {"label":{"$ref":"#/$defs/text"},"value":{"$ref":"#/$defs/text"}}
+          }
+        }
+      }
+    },
+    "legend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title","subtitle","popupTitle","popupSummary","ctaLabel","popupPrice","badgeLabel"],
+      "properties": {
+        "title": {"$ref":"#/$defs/text"},
+        "subtitle": {"$ref":"#/$defs/text"},
+        "popupTitle": {"$ref":"#/$defs/text"},
+        "popupSummary": {"$ref":"#/$defs/copy"},
+        "ctaLabel": {"$ref":"#/$defs/text"},
+        "popupPrice": {"type":"string","maxLength":250},
+        "badgeLabel": {"type":"string","maxLength":12}
+      }
+    },
+    "yandexUrl": {"type":"string","maxLength":1500,"pattern":"^https://(www\\.)?yandex\\.ru/[^\\s]+$"}
+  }
+}

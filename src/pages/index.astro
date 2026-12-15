@@ -7,10 +7,10 @@ import InfrastructureBento from '../components/home/InfrastructureBento.astro';
 import TerritoryMap from '../components/TerritoryMap.astro';
 import Footer from '../components/Footer.astro';
 import { defaultContent } from '../lib/content';
-import { withBase } from '../lib/base';
+import { homeHeroImage } from '../lib/cms';
 
 const { seo, hero } = defaultContent.homePage;
-const heroPreloadSrcset = `${withBase('/assets/photos/hero-main-800.webp')} 800w, ${withBase('/assets/photos/hero-main-1440.webp')} 1440w, ${hero.backgroundImage.src} 2560w`;
+const image = homeHeroImage(hero.backgroundImage.src);
 ---
 
 <BaseLayout
@@ -19,14 +19,10 @@ const heroPreloadSrcset = `${withBase('/assets/photos/hero-main-800.webp')} 800w
   description={seo.description}
   ogTitle={seo.ogTitle}
   ogDescription={seo.ogDescription}
-  heroPreload={hero.backgroundImage.src}
-  heroPreloadSrcset={heroPreloadSrcset}
+  heroPreload={image.src}
+  heroPreloadSrcset={image.srcset}
   heroPreloadSizes="100vw"
   canonicalPath="/"
-  titleBind="homePage.seo.title"
-  descriptionBind="homePage.seo.description"
-  ogTitleBind="homePage.seo.ogTitle"
-  ogDescriptionBind="homePage.seo.ogDescription"
 >
   <Navigation activePage="home" />
   <main>

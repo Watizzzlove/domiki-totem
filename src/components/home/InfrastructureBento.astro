@@ -1,16 +1,16 @@
 ---
+import { edit, field } from '../../lib/cms';
 import Heading from '../Heading.astro';
 import InfraCard from '../InfraCard.astro';
 import MetricCard from '../MetricCard.astro';
 import { defaultContent } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
 
 const { homePage } = defaultContent;
 const { infrastructureSection } = homePage;
 const { cards, metricCard } = infrastructureSection;
 
-const closingTag = phpBind('homePage.infrastructureSection.closingTag', infrastructureSection.closingTag);
-const closingText = phpBind('homePage.infrastructureSection.closingText', infrastructureSection.closingText);
+const closingTag = infrastructureSection.closingTag;
+const closingText = infrastructureSection.closingText;
 
 const slotClasses = [
   'infra-bento__slot--pool',
@@ -22,12 +22,11 @@ const slotClasses = [
 
 <section id="infrastructure" class="infra-section">
   <Heading
-    titleLine1={infrastructureSection.headingLines[0]}
-    titleLine2={infrastructureSection.headingLines[1]}
-    description={infrastructureSection.description}
-    titleLine1Bind="homePage.infrastructureSection.headingLines.0"
-    titleLine2Bind="homePage.infrastructureSection.headingLines.1"
-    descriptionBind="homePage.infrastructureSection.description"
+    titlePath="homePage.infrastructureSection.headingLines"
+    descriptionPath="homePage.infrastructureSection.description"
+    titleLine1={field('homePage.infrastructureSection.headingLines.0', infrastructureSection.headingLines[0])}
+    titleLine2={field('homePage.infrastructureSection.headingLines.1', infrastructureSection.headingLines[1])}
+    description={field('homePage.infrastructureSection.description', infrastructureSection.description)}
     layout="split"
     theme="dark"
     titleTone="coniferous"
@@ -36,18 +35,18 @@ const slotClasses = [
   <div class="infra-bento">
     {cards.map((card, idx) => (
       <div class:list={['infra-bento__slot', slotClasses[idx] || '']}>
-        <InfraCard card={card} bindPrefix={`homePage.infrastructureSection.cards.${idx}`} />
+        <InfraCard path={'homePage.infrastructureSection.cards.' + idx} card={card} />
       </div>
     ))}
 
     <div class="infra-bento__slot infra-bento__slot--metric">
-      <MetricCard metric={metricCard} bindPrefix="homePage.infrastructureSection.metricCard" />
+      <MetricCard path="homePage.infrastructureSection.metricCard" metric={metricCard} />
     </div>
   </div>
 
   <div class="infra-closing">
-    <span class="infra-closing__tag" set:html={closingTag} />
-    <p class="infra-closing__text" set:html={closingText} />
+    <span class="infra-closing__tag" data-cms-edit={edit('text', 'homePage.infrastructureSection.closingTag')}>{field('homePage.infrastructureSection.closingTag', closingTag)}</span>
+    <p class="infra-closing__text" data-cms-edit={edit('text', 'homePage.infrastructureSection.closingText')}>{field('homePage.infrastructureSection.closingText', closingText)}</p>
   </div>
 </section>
 

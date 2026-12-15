@@ -1,33 +1,32 @@
 ---
+import { edit, field } from '../../lib/cms';
 import Button from '../Button.astro';
 import { defaultContent } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
 
 const { territoryPage } = defaultContent;
 const { hero } = territoryPage;
 
-const title1 = phpBind('territoryPage.hero.titleLines.0', hero.titleLines[0]);
-const title2 = phpBind('territoryPage.hero.titleLines.1', hero.titleLines[1]);
-const subtitle = phpBind('territoryPage.hero.description', hero.description);
-const heroImg = phpBind('territoryPage.hero.illustration.src', hero.illustration.src, 'url');
-const heroAlt = phpBind('territoryPage.hero.illustration.alt', hero.illustration.alt, 'attr');
+const title1 = hero.titleLines[0];
+const title2 = hero.titleLines[1];
+const subtitle = hero.description;
+const heroImg = hero.illustration.src;
+const heroAlt = hero.illustration.alt;
 ---
 
 <section class="hero-territory">
   <div class="hero-territory__spacer" aria-hidden="true"></div>
 
   <div class="hero-territory__content">
-    <h1 class="hero-territory__title">
-      <span class="hero-territory__line" set:html={title1} />
-      <span class="hero-territory__line" set:html={title2} />
+    <h1 data-cms-edit={edit('heading', 'territoryPage.hero.titleLines')} class="hero-territory__title">
+      <span class="hero-territory__line">{field('territoryPage.hero.titleLines.0', title1)}</span>
+      <span class="hero-territory__line">{field('territoryPage.hero.titleLines.1', title2)}</span>
     </h1>
 
-    <p class="hero-territory__subtitle" set:html={subtitle} />
+    <p class="hero-territory__subtitle" data-cms-edit={edit('text', 'territoryPage.hero.description')}>{field('territoryPage.hero.description', subtitle)}</p>
 
     <Button
       variant="dark"
-      label={hero.ctaLabel}
-      bindPath="territoryPage.hero.ctaLabel"
+      labelPath="territoryPage.hero.ctaLabel" label={hero.ctaLabel}
       bookingAction="booking-open"
       class="hero-territory__cta"
     />
@@ -35,10 +34,11 @@ const heroAlt = phpBind('territoryPage.hero.illustration.alt', hero.illustration
 
   <div class="hero-territory__illustration">
     <img
-      src={heroImg}
-      alt={heroAlt}
-      width="1531"
-      height="1027"
+      data-cms-edit={edit('image', 'territoryPage.hero.illustration')}
+      src={field('territoryPage.hero.illustration.src', heroImg)}
+      alt={field('territoryPage.hero.illustration.alt', heroAlt)}
+      width={field('territoryPage.hero.illustration.width', 1531)}
+      height={field('territoryPage.hero.illustration.height', 1027)}
       class="hero-territory__cottage"
       fetchpriority="high"
       loading="eager"

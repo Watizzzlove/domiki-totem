@@ -1,4 +1,5 @@
 ---
+import { field, examples } from '../../lib/cms';
 import DocumentCard from '../DocumentCard.astro';
 import Heading from '../Heading.astro';
 import Pagination from '../Pagination.astro';
@@ -11,8 +12,7 @@ const docs = informationPage.documents;
 <section id="documents" class="documents-section">
   <div class="heading-wrapper">
     <Heading
-      titleLine1={informationPage.documentsHeading}
-      titleLine1Bind="informationPage.documentsHeading"
+      titlePath="informationPage.documentsHeading" titleLine1={field('informationPage.documentsHeading', informationPage.documentsHeading)}
       layout="stack"
       theme="dark"
       titleTone="wood"
@@ -21,14 +21,14 @@ const docs = informationPage.documents;
 
   <div class="documents-carousel" data-carousel>
     <div class="documents-track" data-carousel-track data-documents-fan>
-      {docs.map((doc, idx) => (
+      {examples(docs, docs[0]).map((doc, idx) => (
         <DocumentCard doc={doc} index={idx} total={docs.length} />
       ))}
     </div>
 
     <div class="documents-pagination-wrap">
       <Pagination
-        count={docs.length}
+        documents count={docs.length}
         ariaLabel="Навигация по документам"
         itemLabels={docs.map((d) => d.title)}
       />
@@ -116,6 +116,25 @@ const docs = informationPage.documents;
     .documents-track {
       min-height: 46.4rem;
       padding: 3.2rem 0 3.6rem;
+    }
+  }
+
+  /* Extra documents need a second row on narrower desktops and tablets. */
+  @media (min-width: 640px) {
+    .documents-track:has(> :nth-child(5)) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20.4rem), 1fr));
+      gap: 2rem;
+      justify-items: center;
+    }
+    .documents-track:has(> :nth-child(5)) > :global(.doc-card) {
+      margin: 0;
+      transform: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    .documents-track:has(> :nth-child(5)) {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
     }
   }
 </style>

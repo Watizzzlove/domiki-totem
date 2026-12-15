@@ -2,36 +2,28 @@
 import BookingSearch from '../BookingSearch.astro';
 import Icon from '../Icon.astro';
 import { defaultContent } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
-import { withBase } from '../../lib/base';
+import { edit, field, homeHeroImage } from '../../lib/cms';
 
 const { homePage, site } = defaultContent;
 const { hero } = homePage;
 const { yandex } = site;
 
-const title1 = phpBind('homePage.hero.titleLines.0', hero.titleLines[0]);
-const title2 = phpBind('homePage.hero.titleLines.1', hero.titleLines[1]);
-const title3 = phpBind('homePage.hero.titleLines.2', hero.titleLines[2]);
-const desc1 = phpBind('homePage.hero.descriptionLines.0', hero.descriptionLines[0]);
-const desc2 = phpBind('homePage.hero.descriptionLines.1', hero.descriptionLines[1]);
-const desc3 = phpBind('homePage.hero.descriptionLines.2', hero.descriptionLines[2]);
-const heroImg = phpBind('homePage.hero.backgroundImage.src', hero.backgroundImage.src, 'url');
-const heroSrcset = `${withBase('/assets/photos/hero-main-800.webp')} 800w, ${withBase('/assets/photos/hero-main-1440.webp')} 1440w, ${heroImg} 2560w`;
-const heroAlt = phpBind('homePage.hero.backgroundImage.alt', hero.backgroundImage.alt, 'attr');
-const rating = phpBind('site.yandex.rating', yandex.rating);
-const reviewsCount = phpBind('site.yandex.reviewsCountLabel', yandex.reviewsCountLabel);
-const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
+const image = homeHeroImage(hero.backgroundImage.src);
+const rating = yandex.rating;
+const reviewsCount = yandex.reviewsCountLabel;
+const mapsUrl = yandex.mapsPlaceUrl;
 ---
 
 <section class="hero-home">
   <div class="hero-home__bg skeleton-surface skeleton-surface--dark" aria-hidden="true">
     <img
-      src={heroImg}
-      srcset={heroSrcset}
+      src={image.src}
+      data-cms-edit={edit('image', 'homePage.hero.backgroundImage')}
+      srcset={image.srcset}
       sizes="100vw"
-      alt={heroAlt}
-      width="2560"
-      height="1704"
+      alt={field('hero.backgroundImage.alt', hero.backgroundImage.alt)}
+      width={field('hero.backgroundImage.width', 2560)}
+      height={field('hero.backgroundImage.height', 1704)}
       class="hero-home__img"
       fetchpriority="high"
       loading="eager"
@@ -43,28 +35,28 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
   <div class="hero-home__spacer" aria-hidden="true"></div>
 
   <div class="hero-home__content">
-    <h1 class="hero-home__title">
-      <span class="hero-home__line" set:html={title1} />
-      <span class="hero-home__line" set:html={title2} />
-      <span class="hero-home__line" set:html={title3} />
+    <h1 class="hero-home__title" data-cms-edit={edit('heading', 'homePage.hero.titleLines')}>
+      <span class="hero-home__line">{field('hero.titleLines.0', hero.titleLines[0])}</span>
+      <span class="hero-home__line">{field('hero.titleLines.1', hero.titleLines[1])}</span>
+      <span class="hero-home__line">{field('hero.titleLines.2', hero.titleLines[2])}</span>
     </h1>
 
     <div class="hero-home__meta-row">
-      <p class="hero-home__subtitle">
-        <span class="hero-home__line" set:html={desc1} />
-        <span class="hero-home__line" set:html={desc2} />
-        <span class="hero-home__line" set:html={desc3} />
+      <p class="hero-home__subtitle" data-cms-edit={edit('list', 'homePage.hero.descriptionLines')}>
+        <span class="hero-home__line">{field('hero.descriptionLines.0', hero.descriptionLines[0])}</span>
+        <span class="hero-home__line">{field('hero.descriptionLines.1', hero.descriptionLines[1])}</span>
+        <span class="hero-home__line">{field('hero.descriptionLines.2', hero.descriptionLines[2])}</span>
       </p>
 
       <a
-        href={mapsUrl}
+        href={field('site.yandex.mapsPlaceUrl', mapsUrl)}
         target="_blank"
         rel="noopener noreferrer"
         class="yandex-rating glass-uniform-16"
-        aria-label={`Рейтинг на Яндекс.Картах: ${yandex.rating}, ${yandex.reviewsCountLabel}`}
+        aria-label={`Рейтинг на Яндекс.Картах: ${field('site.yandex.rating', rating)}, ${field('site.yandex.reviewsCountLabel', reviewsCount)}`}
       >
         <Icon name="yandex-maps-badge" size={24} class="yandex-rating__logo" />
-        <span class="yandex-rating__score" set:html={rating} />
+        <span class="yandex-rating__score" data-cms-edit={edit('text', 'site.yandex.rating')}>{field('site.yandex.rating', rating)}</span>
         <span class="yandex-rating__reviews">
           <span class="yandex-rating__stars" aria-hidden="true">
             <Icon name="star_fill" theme="external" size={18} class="yandex-rating__star" />
@@ -73,7 +65,7 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
             <Icon name="star_fill" theme="external" size={18} class="yandex-rating__star" />
             <Icon name="star_fill" theme="external" size={18} class="yandex-rating__star" />
           </span>
-          <span class="yandex-rating__count" set:html={reviewsCount} />
+          <span class="yandex-rating__count" data-cms-edit={edit('text', 'site.yandex.reviewsCountLabel')}>{field('site.yandex.reviewsCountLabel', reviewsCount)}</span>
         </span>
       </a>
     </div>

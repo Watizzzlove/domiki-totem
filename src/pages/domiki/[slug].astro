@@ -10,18 +10,17 @@ import Footer from '../../components/Footer.astro';
 import { defaultContent, type CabinItem } from '../../lib/content';
 
 export function getStaticPaths() {
-  return defaultContent.cabins.map((cabin, idx) => ({
+  return defaultContent.cabins.map((cabin) => ({
     params: { slug: cabin.slug },
-    props: { cabin, cabinIdx: idx },
+    props: { cabin },
   }));
 }
 
 interface Props {
   cabin: CabinItem;
-  cabinIdx: number;
 }
 
-const { cabin, cabinIdx } = Astro.props;
+const { cabin } = Astro.props;
 const { seo } = cabin;
 ---
 
@@ -34,18 +33,14 @@ const { seo } = cabin;
   ogImage={cabin.heroImage.src}
   heroPreload={cabin.heroImage.src}
   canonicalPath={`/domiki/${cabin.slug}/`}
-  titleBind={`cabins.${cabinIdx}.seo.title`}
-  descriptionBind={`cabins.${cabinIdx}.seo.description`}
-  ogTitleBind={`cabins.${cabinIdx}.seo.ogTitle`}
-  ogDescriptionBind={`cabins.${cabinIdx}.seo.ogDescription`}
 >
   <Navigation activePage="cabins" />
   <main>
-    <HeroCabin cabin={cabin} cabinIdx={cabinIdx} />
-    <CabinAmenities cabin={cabin} cabinIdx={cabinIdx} />
-    <CabinRooms cabin={cabin} cabinIdx={cabinIdx} />
+    <HeroCabin cabin={cabin} />
+    <CabinAmenities cabin={cabin} />
+    <CabinRooms cabin={cabin} />
     <CultureAndRules />
-    <RelatedCabins currentCabin={cabin} currentIdx={cabinIdx} />
+    <RelatedCabins currentCabin={cabin} />
   </main>
   <Footer activePage="cabins" />
 </BaseLayout>

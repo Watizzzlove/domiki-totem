@@ -1,4 +1,5 @@
 ---
+import { field } from '../../lib/cms';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navigation from '../../components/Navigation.astro';
 import HeroTerritory from '../../components/territory/HeroTerritory.astro';
@@ -18,12 +19,8 @@ const { seo, hero } = defaultContent.territoryPage;
   description={seo.description}
   ogTitle={seo.ogTitle}
   ogDescription={seo.ogDescription}
-  heroPreload={hero.illustration.src}
+  heroPreload={field('territoryPage.hero.illustration.src', hero.illustration.src)}
   canonicalPath="/territory/"
-  titleBind="territoryPage.seo.title"
-  descriptionBind="territoryPage.seo.description"
-  ogTitleBind="territoryPage.seo.ogTitle"
-  ogDescriptionBind="territoryPage.seo.ogDescription"
 >
   <Navigation activePage="territory" />
   <main>

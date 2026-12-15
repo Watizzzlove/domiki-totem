@@ -3,7 +3,7 @@ import '../styles/tokens.css';
 import '../styles/reset.css';
 import '../styles/animations.css';
 import { defaultContent } from '../lib/content';
-import { phpBind, phpBindJson, isPhpBuild } from '../lib/php-bridge';
+import { field, jsonField } from '../lib/cms';
 import { withBase } from '../lib/base';
 
 export interface Props {
@@ -17,10 +17,6 @@ export interface Props {
   heroPreloadSrcset?: string;
   heroPreloadSizes?: string;
   canonicalPath: string;
-  titleBind?: string;
-  descriptionBind?: string;
-  ogTitleBind?: string;
-  ogDescriptionBind?: string;
 }
 
 const {
@@ -34,17 +30,9 @@ const {
   heroPreloadSrcset,
   heroPreloadSizes,
   canonicalPath,
-  titleBind,
-  descriptionBind,
-  ogTitleBind,
-  ogDescriptionBind,
 } = Astro.props;
 
 const { site, cultureAndRules, cabins, homePage } = defaultContent;
-const metaTitle = titleBind ? phpBind(titleBind, title) : title;
-const metaDesc = descriptionBind ? phpBind(descriptionBind, description) : description;
-const metaOgTitle = ogTitleBind ? phpBind(ogTitleBind, ogTitle) : ogTitle;
-const metaOgDesc = ogDescriptionBind ? phpBind(ogDescriptionBind, ogDescription) : ogDescription;
 
 const lodgingJsonLd = {
   '@context': 'https://schema.org',
@@ -53,7 +41,7 @@ const lodgingJsonLd = {
   description: homePage.seo.description,
   telephone: site.phoneDisplay,
   email: site.email,
-  priceRange: '5000-15000 RUB',
+  priceRange: 'от ' + Math.min(...cabins.map(c => c.priceFromRub)) + ' RUB',
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.addressShort,
@@ -85,15 +73,14 @@ const faqJsonLd = {
   })),
 };
 
-const runtimeJsonToken = phpBindJson('__ROOT__', defaultContent);
-const jsonLdEnabledStart = isPhpBuild() ? '<?php if (!empty($TOTEM_DATA["site"]["seoDefaults"]["enableJsonLd"])): ?>' : '';
-const jsonLdEnabledEnd = isPhpBuild() ? '<?php endif; ?>' : '';
-const dynamicLodgingLd = isPhpBuild()
-  ? '<?php echo totem_lodging_jsonld($TOTEM_DATA); ?>'
-  : JSON.stringify(lodgingJsonLd);
-const dynamicFaqLd = isPhpBuild()
-  ? '<?php echo totem_faq_jsonld($TOTEM_DATA); ?>'
-  : JSON.stringify(faqJsonLd);
+const { booking, territoryMap } = defaultContent;
+const runtime = {
+  booking,
+  ...(page === 'main' || page === 'territory'
+    ? { territoryMap: { legendItems: territoryMap.legendItems, pins: territoryMap.pins } }
+    : {}),
+};
+const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
@@ -101,16 +88,16 @@ const dynamicFaqLd = isPhpBuild()
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title set:html={metaTitle} />
-    <meta name="description" content={metaDesc} />
-    <link rel="canonical" href={withBase(canonicalPath)} />
+    <title>{field('page.seo.title', title)}</title>
+    <meta name="description" content={field('page.seo.description', description)} />
+    <link rel="canonical" href={field('page.canonical', absolute(withBase(canonicalPath)))} />
     <meta name="theme-color" content="#19271E" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
-    <meta property="og:title" content={metaOgTitle} />
-    <meta property="og:description" content={metaOgDesc} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:title" content={field('page.seo.ogTitle', ogTitle)} />
+    <meta property="og:description" content={field('page.seo.ogDescription', ogDescription)} />
+    <meta property="og:image" content={field('page.ogImage', absolute(ogImage))} />
 
     <link rel="icon" type="image/svg+xml" href={withBase('/assets/brand/logo-dark.svg')} />
     <link rel="preload" href={withBase('/fonts/futura-pt-book.woff2')} as="font" type="font/woff2" crossorigin />
@@ -119,24 +106,24 @@ const dynamicFaqLd = isPhpBuild()
       <link
         rel="preload"
         as="image"
-        href={heroPreload}
+        href={page === 'cabin' ? field('cabin.heroImage.src', heroPreload) : heroPreload}
         imagesrcset={heroPreloadSrcset}
         imagesizes={heroPreloadSizes}
         fetchpriority="high"
       />
     )}
 
-    {jsonLdEnabledStart && <Fragment set:html={jsonLdEnabledStart} />}
-    <script type="application/ld+json" set:html={dynamicLodgingLd} />
-    {(page === 'territory' || page === 'cabin') && <script type="application/ld+json" set:html={dynamicFaqLd} />}
-    {jsonLdEnabledEnd && <Fragment set:html={jsonLdEnabledEnd} />}
+    {site.seoDefaults.enableJsonLd && <script type="application/ld+json" set:html={jsonField('lodging', lodgingJsonLd)} />}
+    {site.seoDefaults.enableJsonLd && (page === 'territory' || page === 'cabin') && (
+      <script type="application/ld+json" set:html={jsonField('faq', faqJsonLd)} />
+    )}
   </head>
   <body>
     <div class="site-canvas">
       <slot />
     </div>
 
-    <script id="totem-runtime-data" type="application/json" set:html={runtimeJsonToken} />
+    <script id="totem-runtime-data" type="application/json" set:html={jsonField('runtime', runtime)} />
 
     <script>
       import { initSmoothScroll } from '../scripts/smooth-scroll';

@@ -1,33 +1,27 @@
 ---
 import Icon from '../Icon.astro';
 import type { CabinItem } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
+import { edit, field, exporting, examples } from '../../lib/cms';
 
 export interface Props {
   cabin: CabinItem;
-  cabinIdx: number;
 }
 
-const { cabin, cabinIdx } = Astro.props;
+const path = 'cabins.' + field('cabin.id', '');
+const { cabin } = Astro.props;
 const amenities = cabin.amenities ?? [];
 const heading = cabin.amenitiesHeading || 'ЧТО ЕСТЬ В ДОМИКЕ';
 ---
 
-{amenities.length > 0 && (
-  <section id="amenities" class="amenities-section">
-    <h2
-      class="amenities-section__title"
-      set:html={phpBind(`cabins.${cabinIdx}.amenitiesHeading`, heading)}
-    />
+{(exporting || amenities.length > 0) && (
+  <section id="amenities" class="amenities-section" data-cms-if={exporting ? 'cabin.amenities' : undefined}>
+    <h2 class="amenities-section__title" data-cms-edit={edit('text', path + '.amenitiesHeading')}>{field('cabin.amenitiesHeading', heading)}</h2>
 
-    <ul class="amenities-grid" data-count={amenities.length}>
-      {amenities.map((item, idx) => (
-        <li class="amenity-item">
-          <Icon name={item.icon} theme="dark" size={36} class="amenity-item__icon" />
-          <span
-            class="amenity-item__label"
-            set:html={phpBind(`cabins.${cabinIdx}.amenities.${idx}.label`, item.label)}
-          />
+    <ul class="amenities-grid" data-count={field('cabin.amenityCount', amenities.length)}>
+      {examples(amenities, { icon: 'bedroom', label: '' }).map((item) => (
+        <li class="amenity-item" data-cms-each={exporting ? 'amenity:cabin.amenities' : undefined}>
+          <Icon name={item.icon} source={exporting ? field('amenity.src', '') : undefined} theme="dark" size={36} class="amenity-item__icon" />
+          <span class="amenity-item__label" data-cms-edit={edit('text', path + '.amenities.' + field('loop.index0', 0) + '.label')}>{field('amenity.label', item.label)}</span>
         </li>
       ))}
     </ul>

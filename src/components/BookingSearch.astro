@@ -1,8 +1,8 @@
 ---
+import { edit, field } from '../lib/cms';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import { defaultContent } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
 import { pluralizeRu } from '../scripts/runtime';
 
 export interface Props {
@@ -12,9 +12,9 @@ export interface Props {
 const { class: extraClass = '' } = Astro.props;
 const { booking } = defaultContent;
 
-const datesLabel = phpBind('booking.labels.datesLabel', booking.labels.datesLabel);
-const datesPlaceholder = phpBind('booking.labels.datesPlaceholder', booking.labels.datesPlaceholder);
-const guestsLabel = phpBind('booking.labels.guestsLabel', booking.labels.guestsLabel);
+const datesLabel = booking.labels.datesLabel;
+const datesPlaceholder = booking.labels.datesPlaceholder;
+const guestsLabel = booking.labels.guestsLabel;
 const defaultAdults = booking.limits.defaultAdults || 2;
 const defaultGuestsDisplay = `${defaultAdults} ${pluralizeRu(defaultAdults, 'взрослый', 'взрослых', 'взрослых')}`;
 ---
@@ -31,9 +31,9 @@ const defaultGuestsDisplay = `${defaultAdults} ${pluralizeRu(defaultAdults, 'в�
           aria-expanded="false"
           aria-haspopup="dialog"
         >
-          <span class="booking-field__label" set:html={datesLabel} />
+          <span class="booking-field__label" data-cms-edit={edit('text', 'booking.labels.datesLabel')}>{field('booking.labels.datesLabel', datesLabel)}</span>
           <span class="booking-field__value-row">
-            <span class="booking-field__value" data-booking-dates-value set:html={datesPlaceholder} />
+            <span class="booking-field__value" data-booking-dates-value data-cms-edit={edit('text', 'booking.labels.datesPlaceholder')}>{field('booking.labels.datesPlaceholder', datesPlaceholder)}</span>
             <span class="booking-field__chevron" aria-hidden="true">
               <Icon name="chevron_down" theme="dark" size={16} class="booking-field__chevron-down" />
               <Icon name="chevron_up" theme="light" size={16} class="booking-field__chevron-up" />
@@ -125,9 +125,9 @@ const defaultGuestsDisplay = `${defaultAdults} ${pluralizeRu(defaultAdults, 'в�
           aria-expanded="false"
           aria-haspopup="dialog"
         >
-          <span class="booking-field__label" set:html={guestsLabel} />
+          <span class="booking-field__label" data-cms-edit={edit('text', 'booking.labels.guestsLabel')}>{field('booking.labels.guestsLabel', guestsLabel)}</span>
           <span class="booking-field__value-row">
-            <span class="booking-field__value" data-booking-guests-value>{defaultGuestsDisplay}</span>
+            <span class="booking-field__value" data-booking-guests-value>{field('defaultGuests', defaultGuestsDisplay)}</span>
             <span class="booking-field__chevron" aria-hidden="true">
               <Icon name="chevron_down" theme="dark" size={16} class="booking-field__chevron-down" />
               <Icon name="chevron_up" theme="light" size={16} class="booking-field__chevron-up" />
@@ -147,7 +147,7 @@ const defaultGuestsDisplay = `${defaultAdults} ${pluralizeRu(defaultAdults, 'в�
           <div class="guests-row">
             <div class="guests-meta">
               <span class="guests-title">Взрослые</span>
-              <span class="guests-subtitle">От 18 лет</span>
+              <span class="guests-subtitle">{field('adultAgeHint', 'От 18 лет')}</span>
             </div>
             <div class="guests-stepper">
               <button
@@ -158,7 +158,7 @@ const defaultGuestsDisplay = `${defaultAdults} ${pluralizeRu(defaultAdults, 'в�
               >
                 −
               </button>
-              <span class="guests-step-val" data-adults-val>{defaultAdults}</span>
+              <span class="guests-step-val" data-adults-val>{field('booking.limits.defaultAdults', defaultAdults)}</span>
               <button
                 type="button"
                 class="guests-step-btn"
@@ -175,7 +175,7 @@ const defaultGuestsDisplay = `${defaultAdults} ${pluralizeRu(defaultAdults, 'в�
           <div class="guests-row">
             <div class="guests-meta">
               <span class="guests-title">Дети</span>
-              <span class="guests-subtitle">До 17 лет</span>
+              <span class="guests-subtitle">{field('childAgeHint', 'До 17 лет')}</span>
             </div>
             <div class="guests-stepper">
               <button
@@ -208,8 +208,7 @@ const defaultGuestsDisplay = `${defaultAdults} ${pluralizeRu(defaultAdults, 'в�
     <Button
       variant="accent-2"
       type="submit"
-      label={booking.labels.submitButton}
-      bindPath="booking.labels.submitButton"
+      labelPath="booking.labels.submitButton" label={booking.labels.submitButton}
       class="booking-search__submit"
     />
   </form>

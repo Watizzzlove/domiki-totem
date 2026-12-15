@@ -1,7 +1,7 @@
 ---
+import { edit, field } from '../lib/cms';
 import Button from './Button.astro';
 import { defaultContent } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
 import { withBase } from '../lib/base';
 
 export interface Props {
@@ -11,23 +11,23 @@ export interface Props {
 const { activePage } = Astro.props;
 const { site } = defaultContent;
 
-const ctaTitle = phpBind('site.footerCta.title', site.footerCta.title);
-const phoneDisplay = phpBind('site.phoneDisplay', site.phoneDisplay);
-const phoneHref = phpBind('site.phoneHref', site.phoneHref, 'url');
-const email = phpBind('site.email', site.email);
-const workingHoursFooterLabel = phpBind('site.workingHoursFooterLabel', site.workingHoursFooterLabel);
-const workingHoursFooter = phpBind('site.workingHoursFooter', site.workingHoursFooter);
-const orgDataLabel = phpBind('site.orgDataLabel', site.orgDataLabel);
-const owner = phpBind('site.legal.owner', site.legal.owner);
-const inn = phpBind('site.legal.inn', site.legal.inn);
-const copyright = phpBind('site.legal.copyright', site.legal.copyright);
-const studioCredit = phpBind('site.legal.studioCredit', site.legal.studioCredit);
-const privacyPolicyLabel = phpBind('site.legal.privacyPolicyLabel', site.legal.privacyPolicyLabel);
-const privacyPolicyUrl = phpBind('site.legal.privacyPolicyUrl', site.legal.privacyPolicyUrl, 'url');
-const brandWordmark = phpBind('site.brand', site.brand);
-const pineSrc = phpBind('site.decorImages.pineBranchFooter.src', site.decorImages.pineBranchFooter.src, 'url');
+const ctaTitle = site.footerCta.title;
+const phoneDisplay = site.phoneDisplay;
+const phoneHref = site.phoneHref;
+const email = site.email;
+const workingHoursFooterLabel = site.workingHoursFooterLabel;
+const workingHoursFooter = site.workingHoursFooter;
+const orgDataLabel = site.orgDataLabel;
+const owner = site.legal.owner;
+const inn = site.legal.inn;
+const copyright = site.legal.copyright;
+const studioCredit = site.legal.studioCredit;
+const privacyPolicyLabel = site.legal.privacyPolicyLabel;
+const privacyPolicyUrl = site.legal.privacyPolicyUrl;
+const brandWordmark = site.brand;
+const pineSrc = site.decorImages.pineBranchFooter.src;
 
-const footerLinks = site.footerLinks.map((link, idx) => {
+const footerLinks = site.footerLinks.map((link) => {
   const resolved =
     link.href === '/#cabins' && activePage === 'home'
       ? '#cabins'
@@ -36,7 +36,6 @@ const footerLinks = site.footerLinks.map((link, idx) => {
         : withBase(link.href);
   return {
     ...link,
-    idx,
     href: resolved,
   };
 });
@@ -45,11 +44,10 @@ const footerLinks = site.footerLinks.map((link, idx) => {
 <footer id="footer" class="site-footer" data-reveal-footer>
   <div class="site-footer__card">
     <div class="site-footer__cta">
-      <p class="site-footer__cta-title" set:html={ctaTitle} />
+      <p class="site-footer__cta-title" data-cms-edit={edit('text', 'site.footerCta.title')}>{field('site.footerCta.title', ctaTitle)}</p>
       <Button
         variant="dark"
-        label={site.footerCta.buttonLabel}
-        bindPath="site.footerCta.buttonLabel"
+        labelPath="site.footerCta.buttonLabel" label={site.footerCta.buttonLabel}
         href={activePage === 'home' ? '#cabins' : withBase('/#cabins')}
         class="site-footer__cta-btn"
       />
@@ -62,31 +60,29 @@ const footerLinks = site.footerLinks.map((link, idx) => {
         </a>
 
         <div class="site-footer__contacts">
-          <a href={phoneHref} class="site-footer__phone" set:html={phoneDisplay} />
-          <a href={`mailto:${site.email}`} class="site-footer__email" set:html={email} />
+          <a href={field('site.phoneHref', phoneHref)} class="site-footer__phone" data-cms-edit={edit('text', 'site.phoneDisplay')}>{field('site.phoneDisplay', phoneDisplay)}</a>
+          <a href={`mailto:${field('site.email', site.email)}`} class="site-footer__email" data-cms-edit={edit('text', 'site.email')}>{field('site.email', email)}</a>
         </div>
 
         <div class="site-footer__meta">
           <div class="site-footer__meta-group">
-            <span class="site-footer__meta-label" set:html={workingHoursFooterLabel} />
-            <span class="site-footer__meta-value" set:html={workingHoursFooter} />
+            <span class="site-footer__meta-label" data-cms-edit={edit('text', 'site.workingHoursFooterLabel')}>{field('site.workingHoursFooterLabel', workingHoursFooterLabel)}</span>
+            <span class="site-footer__meta-value" data-cms-edit={edit('text', 'site.workingHoursFooter')}>{field('site.workingHoursFooter', workingHoursFooter)}</span>
           </div>
           <div class="site-footer__meta-group">
-            <span class="site-footer__meta-label" set:html={orgDataLabel} />
-            <span class="site-footer__meta-value" set:html={owner} />
-            <span class="site-footer__meta-value">ИНН: <span set:html={inn} /></span>
+            <span class="site-footer__meta-label" data-cms-edit={edit('text', 'site.orgDataLabel')}>{field('site.orgDataLabel', orgDataLabel)}</span>
+            <span class="site-footer__meta-value" data-cms-edit={edit('text', 'site.legal.owner')}>{field('site.legal.owner', owner)}</span>
+            <span class="site-footer__meta-value">ИНН: <span data-cms-edit={edit('text', 'site.legal.inn')}>{field('site.legal.inn', inn)}</span></span>
           </div>
         </div>
       </div>
 
       <div class="site-footer__nav-row">
         <nav class="site-footer__nav" aria-label="Навигация в подвале">
-          {footerLinks.map((link) => (
+          {footerLinks.map((link, idx) => (
             <a
               href={link.href}
-              class="site-footer__nav-link"
-              set:html={phpBind(`site.footerLinks.${link.idx}.label`, link.label)}
-            />
+              class="site-footer__nav-link" data-cms-edit={edit('text', 'site.footerLinks.' + idx + '.label')}>{field('site.footerLinks.' + idx + '.label', link.label)}</a>
           ))}
         </nav>
       </div>
@@ -105,20 +101,18 @@ const footerLinks = site.footerLinks.map((link, idx) => {
   </div>
 
   <div class="site-footer__bottom" data-footer-bottom>
-    <p class="site-footer__wordmark" aria-hidden="true" set:html={brandWordmark} />
+    <p class="site-footer__wordmark" aria-hidden="true" data-cms-edit={edit('text', 'site.brand')}>{field('site.brand', brandWordmark)}</p>
 
     <div class="site-footer__legal-bar">
       <div class="site-footer__legal-inner">
-        <span class="site-footer__legal-text" set:html={copyright} />
+        <span class="site-footer__legal-text" data-cms-edit={edit('text', 'site.legal.copyright')}>{field('site.legal.copyright', copyright)}</span>
         <a
-          href={privacyPolicyUrl}
+          href={field('site.legal.privacyPolicyUrl', privacyPolicyUrl)}
           target="_blank"
           rel="noopener noreferrer"
-          class="site-footer__legal-link"
-          set:html={privacyPolicyLabel}
-        />
+          class="site-footer__legal-link" data-cms-edit={edit('text', 'site.legal.privacyPolicyLabel')}>{field('site.legal.privacyPolicyLabel', privacyPolicyLabel)}</a>
         <div class="site-footer__credit">
-          <span class="site-footer__legal-text" set:html={studioCredit} />
+          <span class="site-footer__legal-text" data-cms-edit={edit('text', 'site.legal.studioCredit')}>{field('site.legal.studioCredit', studioCredit)}</span>
           <img
             src={withBase('/assets/brand/developer-logo.svg')}
             alt="KUPTSOFT ATELIER"

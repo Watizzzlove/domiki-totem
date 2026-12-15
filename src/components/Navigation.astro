@@ -1,8 +1,8 @@
 ---
+import { edit, field } from '../lib/cms';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import { defaultContent } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
 import { withBase } from '../lib/base';
 
 export interface Props {
@@ -12,13 +12,13 @@ export interface Props {
 const { activePage } = Astro.props;
 const { site, booking } = defaultContent;
 
-const brandTag = phpBind('site.brandLocationTag', site.brandLocationTag);
-const phoneDisplay = phpBind('site.phoneDisplay', site.phoneDisplay);
-const phoneHref = phpBind('site.phoneHref', site.phoneHref, 'url');
-const addressShort = phpBind('site.addressShort', site.addressShort);
-const receptionShort = phpBind('site.receptionShort', site.receptionShort);
+const brandTag = site.brandLocationTag;
+const phoneDisplay = site.phoneDisplay;
+const phoneHref = site.phoneHref;
+const addressShort = site.addressShort;
+const receptionShort = site.receptionShort;
 
-const navItems = site.navigation.map((item, idx) => {
+const navItems = site.navigation.map((item) => {
   const resolvedHref =
     item.id === 'cabins' && activePage === 'home' ? '#cabins' : withBase(item.href);
   const isActive =
@@ -27,7 +27,6 @@ const navItems = site.navigation.map((item, idx) => {
     (item.id === 'information' && activePage === 'information');
   return {
     ...item,
-    idx,
     href: resolvedHref,
     isActive,
   };
@@ -50,21 +49,18 @@ const navItems = site.navigation.map((item, idx) => {
       </a>
 
       <nav class="site-nav__links" aria-label="Основная навигация">
-        {navItems.map((item) => (
+        {navItems.map((item, idx) => (
           <a
             href={item.href}
             class:list={['site-nav__link', { 'is-active': item.isActive }]}
-            aria-current={item.isActive ? 'page' : undefined}
-            set:html={phpBind(`site.navigation.${item.idx}.label`, item.label)}
-          />
+            aria-current={item.isActive ? 'page' : undefined} data-cms-edit={edit('text', 'site.navigation.' + idx + '.label')}>{field('site.navigation.' + idx + '.label', item.label)}</a>
         ))}
       </nav>
 
       <div class="site-nav__actions">
         <Button
           variant="light"
-          label={booking.labels.cabinBookButton}
-          bindPath="booking.labels.cabinBookButton"
+          labelPath="booking.labels.cabinBookButton" label={booking.labels.cabinBookButton}
           bookingAction="booking-open"
           class="site-nav__book-btn"
         />
@@ -115,7 +111,7 @@ const navItems = site.navigation.map((item, idx) => {
   <div class="burger-overlay__drawer" data-burger-drawer data-lenis-prevent>
     <div class="burger-overlay__top">
       <div class="burger-overlay__header">
-        <span class="burger-overlay__brand" set:html={brandTag} />
+        <span class="burger-overlay__brand" data-cms-edit={edit('text', 'site.brandLocationTag')}>{field('site.brandLocationTag', brandTag)}</span>
         <button
           type="button"
           class="burger-overlay__close"
@@ -132,17 +128,14 @@ const navItems = site.navigation.map((item, idx) => {
             href={item.href}
             class:list={['burger-overlay__link', { 'is-active': item.isActive }]}
             data-burger-link
-            style={`--stagger: ${idx}`}
-            set:html={phpBind(`site.navigation.${item.idx}.label`, item.label)}
-          />
+            style={`--stagger: ${idx}`} data-cms-edit={edit('text', 'site.navigation.' + idx + '.label')}>{field('site.navigation.' + idx + '.label', item.label)}</a>
         ))}
       </nav>
 
       <div class="burger-overlay__cta" style="--stagger: 3">
         <Button
           variant="dark"
-          label={booking.labels.cabinBookButton}
-          bindPath="booking.labels.cabinBookButton"
+          labelPath="booking.labels.cabinBookButton" label={booking.labels.cabinBookButton}
           bookingAction="booking-open"
           class="burger-overlay__book-btn"
         />
@@ -150,9 +143,9 @@ const navItems = site.navigation.map((item, idx) => {
     </div>
 
     <div class="burger-overlay__footer">
-      <a href={phoneHref} class="burger-overlay__phone" set:html={phoneDisplay} />
-      <p class="burger-overlay__address" set:html={addressShort} />
-      <p class="burger-overlay__hours" set:html={receptionShort} />
+      <a href={field('site.phoneHref', phoneHref)} class="burger-overlay__phone" data-cms-edit={edit('text', 'site.phoneDisplay')}>{field('site.phoneDisplay', phoneDisplay)}</a>
+      <p class="burger-overlay__address" data-cms-edit={edit('text', 'site.addressShort')}>{field('site.addressShort', addressShort)}</p>
+      <p class="burger-overlay__hours" data-cms-edit={edit('text', 'site.receptionShort')}>{field('site.receptionShort', receptionShort)}</p>
     </div>
   </div>
 </div>

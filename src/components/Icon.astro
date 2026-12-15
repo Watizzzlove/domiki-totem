@@ -7,6 +7,7 @@ export type IconTheme = 'light' | 'dark' | 'brand' | 'external';
 export type ExtraIconName = 'telegram-brand' | 'whatsapp-brand' | 'yandex-maps-badge' | 'yandex-map-placeholder' | 'yandex-reviews-placeholder';
 
 export interface Props {
+  source?: string;
   name: IconType | ExtraIconName | string;
   theme?: IconTheme;
   size?: number;
@@ -67,7 +68,7 @@ if (STANDALONE_ICONS.has(normalized)) {
   filename = `${normalized}-${resolved}.svg`;
 }
 
-const src = withBase(`/assets/icons/${filename}`);
+const src = Astro.props.source ?? withBase(`/assets/icons/${filename}`);
 ---
 
 <img

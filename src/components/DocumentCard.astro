@@ -1,7 +1,7 @@
 ---
+import { edit, field, exporting } from '../lib/cms';
 import Icon from './Icon.astro';
 import type { DocumentItem } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
 
 export interface Props {
   doc: DocumentItem;
@@ -17,23 +17,25 @@ const rotDesktop = +(norm * 4).toFixed(2); // -6, -2, +2, +6 deg
 const rotTablet = +(norm * 3.33).toFixed(2); // -5, -1.67, +1.67, +5 deg
 const yDesktop = Math.round(Math.abs(norm) > 1 ? 14 : 0);
 const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
-const imgSrc = phpBind(`informationPage.documents.${index}.previewImage.src`, doc.previewImage.src, 'url');
-const imgAlt = phpBind(`informationPage.documents.${index}.previewImage.alt`, doc.previewImage.alt, 'attr');
+const imgSrc = doc.previewImage.src;
+const imgAlt = doc.previewImage.alt;
 ---
 
 <a
-  href={phpBind(`informationPage.documents.${index}.fileUrl`, doc.fileUrl, 'url')}
+  data-cms-each={exporting ? 'doc:informationPage.documents' : undefined}
+  data-cms-edit={edit('documents', 'informationPage.documents')}
+  href={field('doc.fileUrl', doc.fileUrl)}
   target="_blank"
   rel="noopener noreferrer"
   class="doc-card"
   data-doc-card
   data-carousel-card
-  data-doc-index={index}
-  style={`--fan-rot-d: ${rotDesktop}deg; --fan-rot-t: ${rotTablet}deg; --fan-y-d: ${yDesktop}px; --fan-y-t: ${yTablet}px; --fan-norm: ${norm};`}
+  data-doc-index={field('loop.index0', index)}
+  style={field('doc.style', `--fan-rot-d: ${rotDesktop}deg; --fan-rot-t: ${rotTablet}deg; --fan-y-d: ${yDesktop}px; --fan-y-t: ${yTablet}px; --fan-norm: ${norm};`)}
 >
   <img
-    src={imgSrc}
-    alt={imgAlt}
+    src={field('doc.previewImage.src', imgSrc)}
+    alt={field('doc.previewImage.alt', imgAlt)}
     width="560"
     height="792"
     class="doc-card__bg"
@@ -42,7 +44,7 @@ const imgAlt = phpBind(`informationPage.documents.${index}.previewImage.alt`, do
   />
   <!-- Rotation-safe optical progressive blur (zero Chromium rotated backdrop-filter seam in default, dimmed, and hover states) -->
   <img
-    src={imgSrc}
+    src={field('doc.previewImage.src', imgSrc)}
     alt=""
     width="560"
     height="792"
@@ -52,7 +54,7 @@ const imgAlt = phpBind(`informationPage.documents.${index}.previewImage.alt`, do
     decoding="async"
   />
   <img
-    src={imgSrc}
+    src={field('doc.previewImage.src', imgSrc)}
     alt=""
     width="560"
     height="792"
@@ -65,10 +67,10 @@ const imgAlt = phpBind(`informationPage.documents.${index}.previewImage.alt`, do
   <div class="doc-card__dimmer" aria-hidden="true"></div>
 
   <div class="doc-card__content">
-    <h3 class="doc-card__title" set:html={phpBind(`informationPage.documents.${index}.title`, doc.title)} />
-    <p class="doc-card__meta" set:html={phpBind(`informationPage.documents.${index}.meta`, doc.meta)} />
+    <h3 class="doc-card__title">{field('doc.title', doc.title)}</h3>
+    <p class="doc-card__meta">{field('doc.meta', doc.meta)}</p>
     <div class="doc-card__footer">
-      <span class="doc-card__pages" set:html={phpBind(`informationPage.documents.${index}.pagesLabel`, doc.pagesLabel)} />
+      <span class="doc-card__pages">{field('doc.pagesLabel', doc.pagesLabel)}</span>
       <span class="doc-card__btn" aria-hidden="true">
         <span class="doc-card__arrow-wrap doc-card__arrow-wrap--curved">
           <Icon name="arrow_curved" theme="light" size={22} class="doc-card__arrow" />

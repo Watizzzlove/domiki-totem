@@ -1,10 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import type { IconType, MediaAsset } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
+import { edit, field, exporting, examples } from '../lib/cms';
 
 export interface Props {
   id?: string;
+  elementPath?: string;
   theme: 'dark' | 'light';
   title: string;
   description?: string;
@@ -15,12 +16,11 @@ export interface Props {
   termsIcon?: IconType;
   termsBody?: string;
   features?: Array<{ icon: IconType; text: string }>;
-  bindPrefix?: string;
   class?: string;
 }
 
 const {
-  id,
+  id, elementPath,
   theme,
   title,
   description,
@@ -31,25 +31,35 @@ const {
   termsIcon,
   termsBody,
   features = [],
-  bindPrefix,
   class: extraClass = '',
 } = Astro.props;
 
 const hasSlider = photos.length > 1;
 const hasMetrics = theme === 'dark' && metrics.length > 0;
+const room = exporting && theme === 'light';
+const frames = examples(photos, { src: '', alt: '' });
+const model = elementPath ?? 'room';
+const path = elementPath ?? 'cabins.' + field('cabin.id', '') + '.rooms.' + field('room.id', '');
 ---
 
-<article id={id} class:list={['base-el', `base-el--${theme}`, extraClass]}>
-  <div class="base-el__photo-box" data-photo-slider={hasSlider ? '' : undefined}>
-    {photos.length > 0 ? (
-      <div class="base-el__track" data-photo-track>
-        {photos.map((photo, pIdx) => (
-          <div class="base-el__slide skeleton-surface" data-photo-slide>
+<article id={id} class:list={['base-el', `base-el--${theme}`, extraClass]} data-cms-each={room ? 'room:cabin.rooms' : undefined}>
+  <div
+    class="base-el__photo-box"
+    data-photo-slider={!exporting && hasSlider ? '' : undefined}
+    data-cms-slider={exporting ? model + '.hasSlider' : undefined}
+    data-cms-edit={edit('gallery', path + '.photos')}
+  >
+    {(exporting || photos.length > 0) && (
+      <div class="base-el__track" data-photo-track data-cms-if={exporting ? model + '.photos' : undefined}>
+        {frames.map((photo) => (
+          <div class="base-el__slide skeleton-surface" data-photo-slide data-cms-each={exporting ? 'photo:' + model + '.photos' : undefined}>
             <img
-              src={bindPrefix ? phpBind(`${bindPrefix}.photos.${pIdx}.src`, photo.src, 'url') : photo.src}
-              alt={bindPrefix ? phpBind(`${bindPrefix}.photos.${pIdx}.alt`, photo.alt, 'attr') : photo.alt}
-              width="1280"
-              height="960"
+              src={field('photo.src', photo.src)}
+              alt={field('photo.alt', photo.alt)}
+              srcset={exporting ? field('photo.srcset', '') : undefined}
+              sizes={exporting ? '(min-width: 1024px) 55vw, 100vw' : undefined}
+              width={field('photo.width', 1280)}
+              height={field('photo.height', 960)}
               class="base-el__img"
               loading="lazy"
               decoding="async"
@@ -57,15 +67,16 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
           </div>
         ))}
       </div>
-    ) : (
-      <div class="base-el__empty">
-        <p class="base-el__empty-text">{emptyPhotoText}</p>
+    )}
+    {(exporting || !photos.length) && (
+      <div class="base-el__empty" data-cms-if={exporting ? model + '.empty' : undefined}>
+        <p class="base-el__empty-text" data-cms-edit={edit('text', path + '.emptyPhotoText')}>{field(model + '.emptyPhotoText', emptyPhotoText)}</p>
       </div>
     )}
 
-    {hasSlider && (
+    {(exporting || hasSlider) && (
       <>
-        <div class="base-el__arrows">
+        <div class="base-el__arrows" data-cms-if={exporting ? model + '.hasSlider' : undefined}>
           <button
             type="button"
             class="base-el__arrow base-el__arrow--prev glass-uniform-16"
@@ -84,24 +95,18 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
           </button>
         </div>
 
-        <div class="base-el__counter glass-uniform-16" data-photo-counter aria-live="polite">
-          1 / {photos.length}
+        <div class="base-el__counter glass-uniform-16" data-photo-counter aria-live="polite" data-cms-if={exporting ? model + '.hasSlider' : undefined}>
+          1 / {field(model + '.count', photos.length)}
         </div>
       </>
     )}
 
     {hasMetrics && (
       <div class="base-el__metrics">
-        {metrics.slice(0, 2).map((metric, mIdx) => (
+        {metrics.slice(0, 2).map((metric, i) => (
           <div class="base-el__metric glass-uniform-16">
-            <p
-              class="base-el__metric-val"
-              set:html={bindPrefix ? phpBind(`${bindPrefix}.metrics.${mIdx}.value`, metric.value) : metric.value}
-            />
-            <p
-              class="base-el__metric-lbl"
-              set:html={bindPrefix ? phpBind(`${bindPrefix}.metrics.${mIdx}.label`, metric.label) : metric.label}
-            />
+            <p class="base-el__metric-val" data-cms-edit={edit('text', path + '.metrics.' + i + '.value')}>{field(path + '.metrics.' + i + '.value', metric.value)}</p>
+            <p class="base-el__metric-lbl" data-cms-edit={edit('text', path + '.metrics.' + i + '.label')}>{field(path + '.metrics.' + i + '.label', metric.label)}</p>
           </div>
         ))}
       </div>
@@ -111,15 +116,9 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
   {theme === 'dark' ? (
     <div class="base-el__copy base-el__copy--dark">
       <div class="base-el__head">
-        <h3
-          class="base-el__title base-el__title--dark"
-          set:html={bindPrefix ? phpBind(`${bindPrefix}.title`, title) : title}
-        />
+        <h3 class="base-el__title base-el__title--dark" data-cms-edit={edit('text', path + '.title')}>{field(path + '.title', title)}</h3>
         {description && (
-          <p
-            class="base-el__desc"
-            set:html={bindPrefix ? phpBind(`${bindPrefix}.description`, description) : description}
-          />
+          <p class="base-el__desc" data-cms-edit={edit('text', path + '.description')}>{field(path + '.description', description)}</p>
         )}
       </div>
 
@@ -128,37 +127,25 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
           <div class="base-el__terms-head">
             {termsIcon && <Icon name={termsIcon} theme="light" size={28} class="base-el__terms-icon" />}
             {termsTitle && (
-              <span
-                class="base-el__terms-title"
-                set:html={bindPrefix ? phpBind(`${bindPrefix}.termsTitle`, termsTitle) : termsTitle}
-              />
+              <span class="base-el__terms-title" data-cms-edit={edit('text', path + '.termsTitle')}>{field(path + '.termsTitle', termsTitle)}</span>
             )}
           </div>
-          <p
-            class="base-el__terms-body"
-            set:html={bindPrefix ? phpBind(`${bindPrefix}.termsBody`, termsBody) : termsBody}
-          />
+          <p class="base-el__terms-body" data-cms-edit={edit('text', path + '.termsBody')}>{field(path + '.termsBody', termsBody)}</p>
         </div>
       )}
     </div>
   ) : (
     <div class="base-el__copy base-el__copy--light">
       <div class="base-el__room-title-row">
-        <h3
-          class="base-el__title base-el__title--light"
-          set:html={bindPrefix ? phpBind(`${bindPrefix}.title`, title) : title}
-        />
+        <h3 class="base-el__title base-el__title--light" data-cms-edit={edit('text', path + '.title')}>{title}</h3>
       </div>
 
-      {features.length > 0 && (
-        <ul class="base-el__features">
-          {features.map((feat, fIdx) => (
-            <li class="base-el__feature">
-              <Icon name={feat.icon} theme="dark" size={36} class="base-el__feature-icon" />
-              <span
-                class="base-el__feature-text"
-                set:html={bindPrefix ? phpBind(`${bindPrefix}.features.${fIdx}.text`, feat.text) : feat.text}
-              />
+      {(room || features.length > 0) && (
+        <ul class="base-el__features" data-cms-if={room ? 'room.features' : undefined}>
+          {examples(features, { icon: 'bedroom', text: '' }).map((feat) => (
+            <li class="base-el__feature" data-cms-each={room ? 'feature:room.features' : undefined}>
+              <Icon name={feat.icon} source={room ? field('feature.src', '') : undefined} theme="dark" size={36} class="base-el__feature-icon" />
+              <span class="base-el__feature-text" data-cms-edit={edit('text', path + '.features.' + field('loop.index0', 0) + '.text')}>{field('feature.text', feat.text)}</span>
             </li>
           ))}
         </ul>

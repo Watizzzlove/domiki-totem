@@ -107,12 +107,8 @@ export interface CabinItem {
   countOnSite: number;
   specsParts: string[];
   priceFromRub: number;
-  priceLabel: string;
   cardImage: MediaAsset;
   heroImage: MediaAsset;
-  mapListTitle: string;
-  mapListSubtitle: string;
-  mapPopupSummary: string;
   mapObjectIds: string[];
   amenities?: CabinAmenity[];
   amenitiesHeading?: string;
@@ -346,11 +342,32 @@ export interface SiteContent {
 import rawContent from '../data/site-content.json';
 import { prefixAssetPathsDeep } from './base';
 
-export const defaultContent: SiteContent = prefixAssetPathsDeep(rawContent as SiteContent);
-
-export function getCabinBySlug(slug: string): CabinItem | undefined {
-  return defaultContent.cabins.find((c) => c.slug === slug);
+export function money(value: number): string {
+  return value.toLocaleString('ru-RU').replaceAll('\u00a0', ' ') + ' ₽';
 }
+
+export function priceLabel(cabin: CabinItem): string {
+  return 'ОТ ' + money(cabin.priceFromRub) + ' / НОЧЬ';
+}
+
+function prepareContent(input: SiteContent): SiteContent {
+  const data = prefixAssetPathsDeep(input);
+  const minimum = money(Math.min(...data.cabins.map(c => c.priceFromRub)));
+  data.homePage.seo.description = data.homePage.seo.description.replaceAll('[minPrice]', minimum);
+  data.homePage.hero.descriptionLines[1] = data.homePage.hero.descriptionLines[1].replaceAll('[minPrice]', minimum);
+  for (const cabin of data.cabins) {
+    const price = money(cabin.priceFromRub);
+    cabin.seo.description = cabin.seo.description.replaceAll('[price]', price);
+    cabin.seo.ogDescription = cabin.seo.ogDescription?.replaceAll('[price]', price);
+    const legend = data.territoryMap.legendItems.find(item => item.id === cabin.id);
+    if (!legend) throw new Error('Missing map legend for ' + cabin.id);
+    legend.subtitle = legend.subtitle.replaceAll('[price]', price);
+    legend.popupPrice = priceLabel(cabin);
+  }
+  return data;
+}
+
+export const defaultContent = prepareContent(rawContent as SiteContent);
 
 export function getRelatedCabins(currentCabinId: string): CabinItem[] {
   return defaultContent.cabins.filter((c) => c.id !== currentCabinId);

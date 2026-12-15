@@ -1,26 +1,26 @@
 ---
 import Button from '../Button.astro';
 import ProgressiveBlur from '../ProgressiveBlur.astro';
-import { defaultContent, type CabinItem } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
+import { edit, field } from '../../lib/cms';
+import { defaultContent, priceLabel, type CabinItem } from '../../lib/content';
 
 export interface Props {
   cabin: CabinItem;
-  cabinIdx: number;
 }
 
-const { cabin, cabinIdx } = Astro.props;
+const path = 'cabins.' + field('cabin.id', '');
+const { cabin } = Astro.props;
 const { booking } = defaultContent;
 ---
 
 <section class="hero-cabin">
   <div class="hero-cabin__bg skeleton-surface skeleton-surface--dark" aria-hidden="true">
     <img
-      src={phpBind(`cabins.${cabinIdx}.heroImage.src`, cabin.heroImage.src, 'url')}
-      alt={phpBind(`cabins.${cabinIdx}.heroImage.alt`, cabin.heroImage.alt, 'attr')}
-      width="1280"
-      height="853"
-      class="hero-cabin__img"
+      src={field('cabin.heroImage.src', cabin.heroImage.src)}
+      alt={field('cabin.heroImage.alt', cabin.heroImage.alt)}
+      width={field('cabin.heroImage.width', 1280)}
+      height={field('cabin.heroImage.height', 853)}
+      class="hero-cabin__img" data-cms-edit={edit('image', path + '.heroImage')}
       fetchpriority="high"
       loading="eager"
       decoding="async"
@@ -33,19 +33,18 @@ const { booking } = defaultContent;
   <div class="hero-cabin__info">
     <ProgressiveBlur />
     <div class="hero-cabin__intro">
-      <h1 class="hero-cabin__title" set:html={phpBind(`cabins.${cabinIdx}.title`, cabin.title)} />
-      <p class="hero-cabin__capacity" set:html={phpBind(`cabins.${cabinIdx}.capacityLabel`, cabin.capacityLabel)} />
+      <h1 class="hero-cabin__title" data-cms-edit={edit('text', path + '.title')}>{field('cabin.title', cabin.title)}</h1>
+      <p class="hero-cabin__capacity" data-cms-edit={edit('text', path + '.capacityLabel')}>{field('cabin.capacityLabel', cabin.capacityLabel)}</p>
     </div>
 
     <div class="hero-cabin__summary">
-      <p class="hero-cabin__price" set:html={phpBind(`cabins.${cabinIdx}.priceLabel`, cabin.priceLabel)} />
+      <p class="hero-cabin__price" data-cms-edit={edit('price', path + '.priceFromRub')}>{field('cabin.priceLabel', priceLabel(cabin))}</p>
       <Button
         variant="light"
-        label={booking.labels.cabinBookButton}
-        bindPath="booking.labels.cabinBookButton"
+        labelPath="booking.labels.cabinBookButton" label={booking.labels.cabinBookButton}
         bookingAction="cabin-direct"
-        bnovoRoomId={cabin.bnovoRoomId}
-        cabinId={cabin.id}
+        bnovoRoomId={field('cabin.bnovoRoomId', cabin.bnovoRoomId)}
+        cabinId={field('cabin.id', cabin.id)}
         class="hero-cabin__cta"
       />
     </div>

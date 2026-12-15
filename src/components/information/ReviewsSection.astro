@@ -1,19 +1,18 @@
 ---
+import { edit, field } from '../../lib/cms';
 import Heading from '../Heading.astro';
 import Icon from '../Icon.astro';
 import { defaultContent } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
 
 const { site, informationPage } = defaultContent;
 const reviewsEmbedUrl = site.yandex.reviewsEmbedUrl?.trim();
-const placeholderText = phpBind('site.yandex.reviewsPlaceholderText', site.yandex.reviewsPlaceholderText);
+const placeholderText = site.yandex.reviewsPlaceholderText;
 ---
 
 <section id="reviews" class="reviews-section">
   <div class="reviews-section__head">
     <Heading
-      titleLine1={informationPage.reviewsHeading}
-      titleLine1Bind="informationPage.reviewsHeading"
+      titlePath="informationPage.reviewsHeading" titleLine1={field('informationPage.reviewsHeading', informationPage.reviewsHeading)}
       layout="stack"
       theme="dark"
       titleTone="wood"
@@ -23,7 +22,7 @@ const placeholderText = phpBind('site.yandex.reviewsPlaceholderText', site.yande
   <div class:list={['reviews-embed', { 'reviews-embed--live': Boolean(reviewsEmbedUrl) }]}>
     {reviewsEmbedUrl ? (
       <iframe
-        src={reviewsEmbedUrl}
+        src={field('site.yandex.reviewsEmbedUrl', reviewsEmbedUrl)} data-cms-edit={edit('text', 'site.yandex.reviewsEmbedUrl')}
         title="Отзывы о базе отдыха «ТОТЕМ» на Яндекс.Картах"
         class="reviews-embed__iframe"
         referrerpolicy="no-referrer-when-downgrade"
@@ -31,7 +30,7 @@ const placeholderText = phpBind('site.yandex.reviewsPlaceholderText', site.yande
     ) : (
       <div class="reviews-embed__fallback">
         <Icon name="yandex-reviews-placeholder" size={72} class="reviews-embed__icon" />
-        <p class="reviews-embed__placeholder-text" set:html={placeholderText} />
+        <p class="reviews-embed__placeholder-text">{placeholderText}</p>
       </div>
     )}
   </div>

@@ -1,0 +1,22 @@
+html {scroll-behavior:auto!important}
+[data-edit-path] {cursor:pointer!important;pointer-events:auto!important}
+[data-edit-path]:is(.editing-target,:focus-visible) {
+  outline:2px solid #fff!important; outline-offset:3px; box-shadow:0 0 0 6px #2f4a3a!important; border-radius:4px;
+}
+[data-edit-type=image], [data-edit-type=gallery] {outline-offset:-6px!important}
+[data-rule-body] {grid-template-rows:1fr!important}
+iframe[data-edit-path] {opacity:0;pointer-events:none!important}
+.cms-embed {background:#dce7df!important;position:relative}
+.cms-embed::after {content:attr(data-caption);position:absolute;inset:0;display:grid;place-items:center;
+  text-align:center;font:500 17px/1.5 "Segoe UI",sans-serif;color:#2f4a3a;pointer-events:none}
+.cms-pencil {
+  position:fixed; z-index:2147483645; border:1px solid #d5e0d9;
+  background:#fff; color:#2f4a3a; box-shadow:0 3px 14px #102e1e35;
+  border-radius:22px; display:flex; align-items:center; gap:7px; height:36px; padding:0 10px;
+  font:600 14px/1 "Segoe UI",Arial,sans-serif; cursor:pointer; white-space:nowrap;
+}
+.cms-pencil[hidden] {display:none!important}
+.cms-pencil:hover,.cms-pencil:focus-visible {background:#2f4a3a;color:white}
+.cms-pencil svg {width:16px;height:16px}
+.cms-pencil.media {padding:0 14px}
+@media (pointer:coarse) {.cms-pencil {height:42px; min-width:42px; justify-content:center}}

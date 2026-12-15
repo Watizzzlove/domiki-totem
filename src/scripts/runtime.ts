@@ -1,23 +1,21 @@
-import type { CabinItem, SiteContent } from '../lib/content';
+import type { SiteContent } from '../lib/content';
 
-let cachedRuntime: SiteContent | null = null;
+type Runtime = {
+  booking: Pick<SiteContent['booking'], 'bnovo' | 'limits' | 'labels'>;
+  territoryMap?: Pick<SiteContent['territoryMap'], 'legendItems' | 'pins'>;
+};
+let cachedRuntime: Runtime | null = null;
 
-export function getRuntimeContent(): SiteContent | null {
+export function getRuntimeContent(): Runtime | null {
   if (cachedRuntime) return cachedRuntime;
   const el = document.getElementById('totem-runtime-data');
   if (!el?.textContent) return null;
   try {
-    cachedRuntime = JSON.parse(el.textContent) as SiteContent;
+    cachedRuntime = JSON.parse(el.textContent) as Runtime;
     return cachedRuntime;
   } catch {
     return null;
   }
-}
-
-export function findCabinById(cabinId: string | null | undefined): CabinItem | null {
-  if (!cabinId) return null;
-  const data = getRuntimeContent();
-  return data?.cabins.find((c) => c.id === cabinId) ?? null;
 }
 
 export function pluralizeRu(n: number, one: string, few: string, many: string): string {

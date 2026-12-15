@@ -1,11 +1,11 @@
 ---
+import { edit, field } from '../lib/cms';
 import Icon from './Icon.astro';
-import { phpBind } from '../lib/php-bridge';
 
 export interface Props {
   variant?: 'light' | 'dark' | 'accent' | 'accent-2';
   label: string;
-  bindPath?: string;
+  labelPath: string;
   href?: string;
   target?: string;
   rel?: string;
@@ -21,8 +21,7 @@ export interface Props {
 
 const {
   variant = 'light',
-  label,
-  bindPath,
+  label, labelPath,
   href,
   target,
   rel,
@@ -36,12 +35,12 @@ const {
   cabinId,
 } = Astro.props;
 
-const displayLabel = bindPath ? phpBind(bindPath, label) : label;
 const Tag = asSpan ? 'span' : href ? 'a' : 'button';
 const hasDarkDefault = variant === 'dark' || variant === 'accent-2';
 ---
 
 <Tag
+  data-cms-edit={edit('text', labelPath)}
   id={id}
   href={!asSpan ? href : undefined}
   target={!asSpan && href ? target : undefined}
@@ -54,7 +53,7 @@ const hasDarkDefault = variant === 'dark' || variant === 'accent-2';
   data-bnovo-room-id={!asSpan && bnovoRoomId !== undefined ? bnovoRoomId : undefined}
   data-cabin-id={!asSpan ? cabinId : undefined}
 >
-  <span class="totem-btn__label" set:html={displayLabel} />
+  <span class="totem-btn__label">{field(labelPath, label)}</span>
   <span class="totem-btn__arrow" aria-hidden="true">
     {hasDarkDefault ? (
       <>

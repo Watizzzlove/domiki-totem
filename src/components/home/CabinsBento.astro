@@ -1,17 +1,17 @@
 ---
+import { edit, field } from '../../lib/cms';
 import CabinCard from '../CabinCard.astro';
 import Heading from '../Heading.astro';
 import { defaultContent } from '../../lib/content';
-import { phpBind } from '../../lib/php-bridge';
 
 const { homePage, cabins, site } = defaultContent;
 const { cabinsSection } = homePage;
 
-const countNumber = phpBind('homePage.cabinsSection.counterNumber', cabinsSection.counterNumber);
-const countLabel1 = phpBind('homePage.cabinsSection.counterLabelLines.0', cabinsSection.counterLabelLines[0]);
-const countLabel2 = phpBind('homePage.cabinsSection.counterLabelLines.1', cabinsSection.counterLabelLines[1]);
-const countText = phpBind('homePage.cabinsSection.counterText', cabinsSection.counterText);
-const pineSrc = phpBind('site.decorImages.pineBranchCabins.src', site.decorImages.pineBranchCabins.src, 'url');
+const countNumber = cabinsSection.counterNumber;
+const countLabel1 = cabinsSection.counterLabelLines[0];
+const countLabel2 = cabinsSection.counterLabelLines[1];
+const countText = cabinsSection.counterText;
+const pineSrc = site.decorImages.pineBranchCabins.src;
 
 const layoutClassById: Record<string, string> = {
   'cabin-50': 'cabins-bento__card--50',
@@ -23,12 +23,11 @@ const layoutClassById: Record<string, string> = {
 
 <section id="cabins" class="cabins-section">
   <Heading
-    titleLine1={cabinsSection.headingLines[0]}
-    titleLine2={cabinsSection.headingLines[1]}
-    description={cabinsSection.description}
-    titleLine1Bind="homePage.cabinsSection.headingLines.0"
-    titleLine2Bind="homePage.cabinsSection.headingLines.1"
-    descriptionBind="homePage.cabinsSection.description"
+    titlePath="homePage.cabinsSection.headingLines"
+    descriptionPath="homePage.cabinsSection.description"
+    titleLine1={field('homePage.cabinsSection.headingLines.0', cabinsSection.headingLines[0])}
+    titleLine2={field('homePage.cabinsSection.headingLines.1', cabinsSection.headingLines[1])}
+    description={field('homePage.cabinsSection.description', cabinsSection.description)}
     layout="split"
     theme="dark"
     titleTone="coniferous"
@@ -37,20 +36,20 @@ const layoutClassById: Record<string, string> = {
   <div class="cabins-bento">
     <div class="cabins-count">
       <div class="cabins-count__top">
-        <p class="cabins-count__num" set:html={countNumber} />
+        <p class="cabins-count__num" data-cms-edit={edit('text', 'homePage.cabinsSection.counterNumber')}>{field('homePage.cabinsSection.counterNumber', countNumber)}</p>
         <div class="cabins-count__labels">
-          <p set:html={countLabel1} />
-          <p set:html={countLabel2} />
+          <p data-cms-edit={edit('text', 'homePage.cabinsSection.counterLabelLines.0')}>{field('homePage.cabinsSection.counterLabelLines.0', countLabel1)}</p>
+          <p data-cms-edit={edit('text', 'homePage.cabinsSection.counterLabelLines.1')}>{field('homePage.cabinsSection.counterLabelLines.1', countLabel2)}</p>
         </div>
       </div>
-      <p class="cabins-count__desc" set:html={countText} />
+      <p class="cabins-count__desc" data-cms-edit={edit('text', 'homePage.cabinsSection.counterText')}>{field('homePage.cabinsSection.counterText', countText)}</p>
     </div>
 
-    {cabins.map((cabin, idx) => (
+    {cabins.map((cabin) => (
       <div class:list={['cabins-bento__slot', layoutClassById[cabin.id] || '']}>
         <CabinCard
           cabin={cabin}
-          cabinIdx={idx}
+
           compactGlass={cabin.id === 'cabin-30'}
         />
       </div>

@@ -7,6 +7,11 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "build:static": "astro check && astro build",
+    "build:cms": "astro check && node scripts/export-cms.mjs",
+    "cms": "php cms/cli.php init && php -d upload_max_filesize=20M -d post_max_size=24M -d memory_limit=384M -S 127.0.0.1:8787 -t cms/public cms/router.php",
+    "build:prototype": "astro check && node scripts/export-cms.mjs",
+    "test:cms": "php cms/tests/site.php",
+    "test:prototype": "php cms/tests/prototype.php",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -15,6 +20,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
+    "parse5": "^8.1.1",
     "typescript": "^5.9.3"
   }
 }

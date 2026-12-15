@@ -1,0 +1,157 @@
+:root {
+  --ink:#19271e; --green:#2f4a3a; --muted:#607067; --line:#dfe6e1; --tint:#e7f0e9;
+  --canvas:#f1f4f1; --warn:#a33623; --drawer:270px; --head:72px;
+  color:var(--ink); background:#fff; font:15px/1.45 "Segoe UI",Arial,sans-serif;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p {margin:0}
+svg {width:20px; height:20px; flex:none}
+h1 {font-size:23px; line-height:1.2; letter-spacing:-.6px}
+h2 {font-size:12px; letter-spacing:1.15px; text-transform:uppercase; font-weight:600; color:var(--muted); margin:0 12px 10px}
+h3 {font-size:16px; margin:10px 0 0}
+p,small {color:var(--muted); overflow-wrap:anywhere}
+small {font-size:13px;font-weight:400}
+a,button {font:inherit; font-weight:500; text-decoration:none; color:var(--green); display:inline-flex; align-items:center;
+  gap:10px; justify-content:center; border:0; border-radius:9px; background:transparent; min-height:40px;
+  padding:0 12px; cursor:pointer; transition:background .15s, color .15s}
+a:hover,button:hover {background:#f1f5f2}
+button:disabled {opacity:.55; cursor:default}
+.primary {background:var(--green); color:white; padding:0 20px; min-height:46px; font-weight:600}
+.primary:hover:not(:disabled) {background:#1b3526}
+.primary:disabled {opacity:1; background:#4d6859; color:#fff}
+:focus-visible {outline:3px solid #639578; outline-offset:2px}
+label {display:grid; gap:6px; font-weight:550; font-size:14px; min-width:0}
+input,textarea,select {border:1px solid #c6d1c9; border-radius:9px; padding:11px 12px; font:400 16px/1.4 "Segoe UI",Arial,sans-serif;
+  color:var(--ink); background:white; width:100%; min-width:0}
+textarea {resize:vertical; min-height:76px}
+input:focus,textarea:focus,select:focus {border-color:var(--green); outline:3px solid var(--tint)}
+input[type=checkbox] {width:20px; height:20px; accent-color:var(--green); margin:0}
+label:has([type=checkbox]) {display:flex; align-items:center; gap:10px; min-height:36px}
+[role=alert],.danger {color:var(--warn)}
+.login {background:var(--canvas); display:grid; min-height:100dvh; place-items:center; padding:20px}
+.login main {display:grid;grid-template-columns:1fr 1.08fr; overflow:hidden; width:min(940px,100%); background:white; border-radius:24px;
+  box-shadow:0 18px 64px #162e2012}
+.login form {padding:56px;display:grid;gap:18px}
+.login h1 {margin-top:24px;font-size:28px}
+.login p {margin-top:-6px}
+.login .primary {margin-top:8px}
+.landscape {background:url(/assets/photos/hero-main-1440.webp) 60% center/cover}
+.admin {height:100dvh; display:grid; grid-template:var(--head) minmax(0,1fr) / var(--drawer) minmax(0,1fr); overflow:hidden}
+.admin.folded {grid-template-columns:0 minmax(0,1fr)}
+header,.identity,.utilities,#bar,.segment,.modal-head,.modal-foot,.row {display:flex; align-items:center}
+header {grid-column:1/-1; justify-content:space-between; border-bottom:1px solid var(--line); padding:0 22px 0 16px; position:relative; z-index:4}
+.identity {gap:14px}
+.identity strong {font-weight:600; letter-spacing:-.25px; font-size:17px}
+.utilities {gap:10px}
+.utilities a {font-size:14px; flex-direction:row-reverse}
+.utilities a svg {width:17px}
+.utilities button {border-left:1px solid var(--line); border-radius:0; padding-right:6px}
+.segment {padding:4px; background:var(--canvas); border-radius:12px; gap:3px}
+#modes {position:absolute; left:50%; transform:translateX(-50%)}
+.segment button {font-size:14px; gap:8px; min-height:36px; padding:0 16px; color:var(--muted); flex:1}
+.segment [aria-pressed=true] {background:white; color:var(--green); font-weight:600; box-shadow:0 1px 5px #1f38241c}
+aside {width:var(--drawer); grid-row:2; display:flex; flex-direction:column; border-right:1px solid var(--line); min-height:0;
+  background:white; z-index:3; transition:transform .18s ease-out}
+.folded aside {transform:translateX(-100%);visibility:hidden}
+.scroll {overflow:auto; flex:1; padding:24px 14px; scrollbar-width:thin}
+nav {display:grid;gap:2px}
+nav button,summary {min-height:42px; justify-content:flex-start; text-align:left; gap:13px; color:#304238}
+nav button[aria-current=page] {background:var(--tint); color:var(--green); font-weight:600}
+nav button[aria-current=page]::after {content:""; width:6px; height:6px; border-radius:50%; margin-left:auto; background:var(--green)}
+summary {display:flex; align-items:center; padding:0 12px; cursor:pointer; font-weight:500; list-style:none; border-radius:8px}
+summary:hover {background:var(--canvas)}
+summary svg:last-child {margin-left:auto; width:16px}
+details[open] summary svg:last-child {transform:rotate(180deg)}
+details button {width:100%; padding-left:45px; font-size:14px; min-height:36px; position:relative}
+details button:before {content:""; position:absolute; left:21px; height:100%; width:1px; background:var(--line)}
+hr {border:0; border-top:1px solid var(--line); margin:18px 10px 22px}
+.devices {padding:17px 16px 21px; border-top:1px solid var(--line)}
+.devices button {padding:0 8px;min-height:38px}
+#stage {grid-column:2; grid-row:2; background:var(--canvas); position:relative; padding:20px 20px 87px; display:flex;
+  justify-content:center; min-height:0; overflow:hidden}
+#canvas {position:relative; border-radius:14px; background:#fff; overflow:hidden; box-shadow:0 2px 9px #102e1e12,0 0 0 1px #17281914}
+#site {display:block; border:0; transform-origin:top left}
+#bar {position:absolute; bottom:13px; left:50%; transform:translateX(-50%); padding:7px; background:white;
+  border-radius:16px; white-space:nowrap; box-shadow:0 5px 28px #10291d35,0 0 0 1px #182f2114; gap:6px}
+#changes {color:var(--muted); font-size:14px; gap:8px}
+#changes svg {color:var(--green)}
+#publish {padding-right:13px; gap:14px}
+#publish b {background:#ffffff2b; border-radius:7px; min-width:26px; padding:3px 6px; font-size:14px}
+dialog {padding:0; width:min(540px,94vw); color:inherit; border:0; border-radius:19px; max-height:94dvh;
+  box-shadow:0 16px 70px #11251830,0 0 0 1px #1f332515}
+dialog::backdrop {background:#0b21174f; backdrop-filter:blur(3px)}
+dialog.inline {width:min(410px,94vw); margin:0; border-radius:14px}
+dialog.inline::backdrop {background:#11281d1a; backdrop-filter:none}
+dialog.inline h1 {font-size:18px}
+dialog.wide {width:min(830px,96vw)}
+#form {display:flex; flex-direction:column; max-height:94dvh}
+.modal-head {justify-content:space-between; padding:17px 18px 14px 24px; border-bottom:1px solid var(--line)}
+#fields {padding:20px 24px; display:grid; grid-template-columns:minmax(0,1fr); gap:16px; overflow:auto; overscroll-behavior:contain}
+.modal-foot {gap:8px; justify-content:flex-end; padding:15px 24px; border-top:1px solid var(--line)}
+#error {padding:10px 24px; background:#fff3ec; max-height:104px; overflow:auto}
+#toast {position:fixed; z-index:6; bottom:110px; left:50%; transform:translateX(-50%); color:white; background:var(--green);
+  padding:13px 20px; border-radius:12px; max-width:90%; box-shadow:0 4px 14px #0002}
+.row {justify-content:space-between; gap:10px; flex-wrap:wrap}
+.row button,.row a,.outline {border:1px solid var(--line)}
+.row strong {overflow-wrap:anywhere; flex:1}
+.box {border:1px solid var(--line); padding:16px; display:grid; gap:12px; border-radius:13px; min-width:0}
+.grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.photo {padding:12px; position:relative}
+.photo img {width:100%; height:170px; object-fit:cover; border-radius:9px; background:var(--canvas)}
+.photo:only-child {grid-column:1/-1}
+.photo:only-child img {height:clamp(150px,30vh,330px); object-fit:contain}
+.photo button {padding:0 9px}
+.photo .row {gap:5px}
+.photo.drag {opacity:.55}
+.drop {min-height:65px; border:1px dashed #8ca497; background:#f6faf6; color:var(--green); padding:10px; width:100%}
+.drop.over {background:#d7e9dd}
+.code {font-family:Consolas,monospace; font-size:14px; min-height:180px}
+.diff {display:grid;gap:5px;border-bottom:1px solid var(--line); padding-bottom:12px; overflow-wrap:anywhere}
+.diff del {color:#92584c}
+.diff ins {color:var(--green); text-decoration:none; font-weight:500}
+@media (max-height:820px) {
+  .scroll {padding-block:14px} nav button,summary {min-height:38px} details button {min-height:33px}
+  .devices {padding:12px 16px} hr {margin:12px 10px 15px}
+}
+@media (max-width:980px) {
+  :root {--head:62px}
+  .admin {grid-template-columns:0 minmax(0,1fr)}
+  .identity strong,.utilities a span {display:none}
+  .identity img {width:40px}
+  .utilities {gap:0}
+  header {padding:0 12px}
+  aside {position:fixed;top:var(--head);bottom:0; width:min(310px,88vw)}
+  #shade {background:#0d281d52;position:fixed;inset:var(--head) 0 0;border-radius:0;z-index:2}
+  #stage {padding:12px 12px 82px}
+  #bar {bottom:10px}
+  nav button,summary,details button {min-height:44px}
+}
+@media (max-width:640px) {
+  .login form {padding:28px}
+  .login main {grid-template-columns:1fr}
+  .landscape,.identity img,.utilities a {display:none}
+  header {padding:0 5px}
+  #modes button {font-size:14px; padding:0 9px;gap:6px}
+  #modes svg {width:17px}
+  #stage {padding:0 0 calc(68px + env(safe-area-inset-bottom))}
+  #canvas {border-radius:0}
+  #bar {width:100%; justify-content:center; bottom:0; padding:10px 6px calc(10px + env(safe-area-inset-bottom)); border-radius:0; gap:2px}
+  #changes span {display:none}
+  #changes {padding:0 8px}
+  #publish {font-size:14px; padding:0 10px;gap:8px}
+  dialog:not(.inline),dialog.wide {width:100%; height:100dvh; max-width:100%; max-height:100dvh; border-radius:0}
+  dialog:not(.inline) form {height:100dvh; max-height:100dvh!important}
+  dialog:not(.inline) #fields {flex:1; align-content:start}
+  #fields {padding:16px}
+  .modal-head,.modal-foot {padding:12px 16px}
+  .modal-head h1 {font-size:20px}
+  .modal-foot {padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  #changes {min-width:36px}
+  .grid {grid-template-columns:minmax(0,1fr)}
+  .row button,.row a {min-height:44px}
+  .box {padding:12px}
+  .photo button {min-width:42px}
+}
+
+.diff img {width:100%;height:100px;object-fit:cover;border-radius:8px}

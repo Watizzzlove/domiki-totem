@@ -1,4 +1,5 @@
 ---
+import { field } from '../../lib/cms';
 import BaseElementCard from '../BaseElementCard.astro';
 import Button from '../Button.astro';
 import Heading from '../Heading.astro';
@@ -11,12 +12,11 @@ const { elements } = elementsSection;
 <section id="elements" class="elements-section">
   <div class="heading-wrapper">
     <Heading
-      titleLine1={elementsSection.headingLines[0]}
-      titleLine2={elementsSection.headingLines[1]}
-      description={elementsSection.description}
-      titleLine1Bind="territoryPage.elementsSection.headingLines.0"
-      titleLine2Bind="territoryPage.elementsSection.headingLines.1"
-      descriptionBind="territoryPage.elementsSection.description"
+      titlePath="territoryPage.elementsSection.headingLines"
+      descriptionPath="territoryPage.elementsSection.description"
+      titleLine1={field('territoryPage.elementsSection.headingLines.0', elementsSection.headingLines[0])}
+      titleLine2={field('territoryPage.elementsSection.headingLines.1', elementsSection.headingLines[1])}
+      description={field('territoryPage.elementsSection.description', elementsSection.description)}
       layout="split"
       theme="dark"
       titleTone="coniferous"
@@ -29,6 +29,7 @@ const { elements } = elementsSection;
         <BaseElementCard
           id={`element-${el.id}`}
           theme="dark"
+          elementPath={'territoryPage.elementsSection.elements.' + idx}
           title={el.title}
           description={el.description}
           photos={el.photos}
@@ -37,15 +38,13 @@ const { elements } = elementsSection;
           termsTitle={el.termsTitle}
           termsIcon={el.termsIcon}
           termsBody={el.termsBody}
-          bindPrefix={`territoryPage.elementsSection.elements.${idx}`}
         />
 
         {idx === 2 && (
           <div class="elements-cta-wrap">
             <Button
               variant="dark"
-              label={elementsSection.ctaMidLabel}
-              bindPath="territoryPage.elementsSection.ctaMidLabel"
+              labelPath="territoryPage.elementsSection.ctaMidLabel" label={elementsSection.ctaMidLabel}
               bookingAction="booking-open"
               class="elements-cta"
             />
@@ -58,8 +57,7 @@ const { elements } = elementsSection;
   <div class="elements-cta-wrap">
     <Button
       variant="dark"
-      label={elementsSection.ctaEndLabel}
-      bindPath="territoryPage.elementsSection.ctaEndLabel"
+      labelPath="territoryPage.elementsSection.ctaEndLabel" label={elementsSection.ctaEndLabel}
       bookingAction="booking-open"
       class="elements-cta"
     />

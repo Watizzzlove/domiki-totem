@@ -3,7 +3,7 @@ import Button from './Button.astro';
 import Heading from './Heading.astro';
 import Icon from './Icon.astro';
 import { defaultContent } from '../lib/content';
-import { phpBind } from '../lib/php-bridge';
+import { edit, field } from '../lib/cms';
 import { mapObjects, mapRoadsLayer, type MapInsetStyle } from '../data/map-layers';
 import { withBase } from '../lib/base';
 
@@ -33,12 +33,11 @@ function pinVars(pin: (typeof pins)[number]): string {
 <section id="territory-map" class="map-section">
   <div class="heading-wrapper">
     <Heading
-      titleLine1={territoryMap.headingLines[0]}
-      titleLine2={territoryMap.headingLines[1]}
-      description={territoryMap.description}
-      titleLine1Bind="territoryMap.headingLines.0"
-      titleLine2Bind="territoryMap.headingLines.1"
-      descriptionBind="territoryMap.description"
+      titlePath="territoryMap.headingLines"
+      descriptionPath="territoryMap.description"
+      titleLine1={field('territoryMap.headingLines.0', territoryMap.headingLines[0])}
+      titleLine2={field('territoryMap.headingLines.1', territoryMap.headingLines[1])}
+      description={field('territoryMap.description', territoryMap.description)}
       layout="split"
       theme="light"
     />
@@ -50,7 +49,7 @@ function pinVars(pin: (typeof pins)[number]): string {
         {legendItems.map((item, idx) => (
           <button
             type="button"
-            class="map-legend__item"
+            class="map-legend__item" data-cms-edit={edit('map', 'territoryMap.legendItems.' + idx)}
             data-map-legend={item.id}
             data-map-ids={item.mapObjectIds.join(',')}
             aria-pressed="false"
@@ -59,16 +58,16 @@ function pinVars(pin: (typeof pins)[number]): string {
               {item.badgeIcon ? (
                 <Icon name={item.badgeIcon} theme="light" size={20} class="map-marker-badge__img" />
               ) : (
-                <span>{item.badgeLabel}</span>
+                <span>{field('territoryMap.legendItems.' + idx + '.badgeLabel', item.badgeLabel!)}</span>
               )}
             </span>
             <span class="map-legend__content">
-              <span class="map-legend__title" set:html={phpBind(`territoryMap.legendItems.${idx}.title`, item.title)} />
-              <span class="map-legend__subtitle" set:html={phpBind(`territoryMap.legendItems.${idx}.subtitle`, item.subtitle)} />
+              <span class="map-legend__title">{field('territoryMap.legendItems.' + idx + '.title', item.title)}</span>
+              <span class="map-legend__subtitle">{field('territoryMap.legendItems.' + idx + '.subtitle', item.subtitle)}</span>
             </span>
             <span class="map-legend__status" aria-hidden="true">
               <span class="map-legend__arrow">→</span>
-              <span class="map-legend__selected" set:html={phpBind('territoryMap.selectedBadgeLabel', territoryMap.selectedBadgeLabel)} />
+              <span class="map-legend__selected" data-cms-edit={edit('text', 'territoryMap.selectedBadgeLabel')}>{field('territoryMap.selectedBadgeLabel', territoryMap.selectedBadgeLabel)}</span>
             </span>
           </button>
         ))}
@@ -76,8 +75,7 @@ function pinVars(pin: (typeof pins)[number]): string {
 
       <Button
         variant="light"
-        label={territoryMap.ctaLabel}
-        bindPath="territoryMap.ctaLabel"
+        labelPath="territoryMap.ctaLabel" label={territoryMap.ctaLabel}
         bookingAction="booking-open"
         class="map-section__cta"
       />
@@ -101,7 +99,7 @@ function pinVars(pin: (typeof pins)[number]): string {
               data-map-object={obj.id}
               data-map-group={legend?.id || ''}
               data-map-group-ids={legend?.mapObjectIds.join(',') || obj.id}
-              aria-label={legend ? `${legend.title} на карте территории` : obj.id}
+              aria-label={legend ? `${field('legends.' + legend.id + '.title', legend.title)} на карте территории` : obj.id}
               aria-pressed="false"
             >
               <span class="map-object__sprites" aria-hidden="true">
@@ -122,13 +120,13 @@ function pinVars(pin: (typeof pins)[number]): string {
               data-map-pin={pin.mapObjectId}
               data-map-group={legend?.id || ''}
               data-map-group-ids={legend?.mapObjectIds.join(',') || pin.mapObjectId}
-              aria-label={legend ? `Выбрать: ${legend.title}` : pin.mapObjectId}
+              aria-label={legend ? `Выбрать: ${field('legends.' + legend.id + '.title', legend.title)}` : pin.mapObjectId}
               aria-pressed="false"
             >
               {pin.icon ? (
                 <Icon name={pin.icon} theme="light" size={18} class="map-pin__icon" />
               ) : (
-                <span class="map-pin__label">{pin.label}</span>
+                <span class="map-pin__label">{legend ? field('legends.' + legend.id + '.badgeLabel', pin.label!) : pin.label}</span>
               )}
             </button>
           );
@@ -138,7 +136,7 @@ function pinVars(pin: (typeof pins)[number]): string {
         {entryPin && (
           <div class="map-entry-badge" style={pinVars(entryPin)} aria-hidden="true">
             <Icon name="map_entry" theme="light" size={20} class="map-entry-badge__icon" />
-            <span set:html={phpBind('territoryMap.entryBadgeLabel', territoryMap.entryBadgeLabel)} />
+            <span data-cms-edit={edit('text', 'territoryMap.entryBadgeLabel')}>{field('territoryMap.entryBadgeLabel', territoryMap.entryBadgeLabel)}</span>
           </div>
         )}
 

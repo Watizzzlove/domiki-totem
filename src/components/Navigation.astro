@@ -38,7 +38,15 @@ const navItems = site.navigation.map((item, idx) => {
   <div class="site-nav__capsule glass-uniform-16" data-nav-capsule>
     <div class="site-nav__inner">
       <a href={withBase('/')} class="site-nav__logo" aria-label="База отдыха ТОТЕМ — на главную">
-        <img src={withBase('/assets/brand/logo-light.svg')} alt="Логотип ТОТЕМ" width="74" height="63" />
+        <img
+          src={withBase('/assets/brand/logo-light.svg')}
+          alt="Логотип ТОТЕМ"
+          width="74"
+          height="63"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+        />
       </a>
 
       <nav class="site-nav__links" aria-label="Основная навигация">
@@ -68,7 +76,7 @@ const navItems = site.navigation.map((item, idx) => {
           aria-expanded="false"
           aria-controls="totem-burger-overlay"
         >
-          <Icon name="burger" theme="light" size={25} class="site-nav__burger-icon" />
+          <Icon name="burger" theme="light" size={20} class="site-nav__burger-icon" />
         </button>
       </div>
     </div>
@@ -156,7 +164,7 @@ const navItems = site.navigation.map((item, idx) => {
     right: 0;
     margin-inline: auto;
     width: 100%;
-    max-width: min(144rem, 100vw);
+    max-width: 1900px;
     z-index: var(--z-header);
     display: flex;
     justify-content: center;
@@ -221,7 +229,7 @@ const navItems = site.navigation.map((item, idx) => {
     will-change: opacity, transform;
   }
 
-  .site-nav__chevron-icon {
+  .site-nav__chevron :global(.site-nav__chevron-icon) {
     width: 1.6rem;
     height: 1.6rem;
     display: block;
@@ -286,14 +294,14 @@ const navItems = site.navigation.map((item, idx) => {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.8rem;
+    height: 2.8rem;
     cursor: pointer;
   }
 
-  .site-nav__burger-icon {
-    width: 2.5rem;
-    height: 2.5rem;
+  .site-nav__burger :global(.site-nav__burger-icon) {
+    width: 2rem;
+    height: 2rem;
     display: block;
   }
 
@@ -315,7 +323,7 @@ const navItems = site.navigation.map((item, idx) => {
       gap: 2.4rem;
     }
 
-    .site-nav__chevron-icon {
+    .site-nav__chevron :global(.site-nav__chevron-icon) {
       width: 2rem;
       height: 2rem;
     }

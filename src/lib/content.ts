@@ -267,6 +267,7 @@ export interface SiteContent {
     description: string;
     ctaLabel: string;
     backgroundImage: MediaAsset;
+    backgroundImageMobile?: MediaAsset;
     rules: RuleItem[];
   };
 

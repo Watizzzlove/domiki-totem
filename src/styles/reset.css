@@ -51,7 +51,7 @@ body.is-locked {
 
 .site-canvas {
   width: 100%;
-  max-width: 144rem;
+  max-width: 1900px;
   margin-inline: auto;
   position: relative;
   overflow-x: clip;

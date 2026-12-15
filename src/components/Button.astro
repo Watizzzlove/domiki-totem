@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { phpBind } from '../lib/php-bridge';
 
 export interface Props {
@@ -9,6 +10,7 @@ export interface Props {
   target?: string;
   rel?: string;
   type?: 'button' | 'submit';
+  asSpan?: boolean;
   class?: string;
   id?: string;
   action?: 'open-booking' | 'scroll-map' | 'none';
@@ -25,6 +27,7 @@ const {
   target,
   rel,
   type = 'button',
+  asSpan = false,
   class: extraClass = '',
   id,
   action,
@@ -34,23 +37,40 @@ const {
 } = Astro.props;
 
 const displayLabel = bindPath ? phpBind(bindPath, label) : label;
-const Tag = href ? 'a' : 'button';
+const Tag = asSpan ? 'span' : href ? 'a' : 'button';
+const hasDarkDefault = variant === 'dark' || variant === 'accent-2';
 ---
 
 <Tag
   id={id}
-  href={href}
-  target={href ? target : undefined}
-  rel={href ? rel : undefined}
-  type={!href ? type : undefined}
+  href={!asSpan ? href : undefined}
+  target={!asSpan && href ? target : undefined}
+  rel={!asSpan && href ? rel : undefined}
+  type={!asSpan && !href ? type : undefined}
+  aria-hidden={asSpan ? 'true' : undefined}
   class:list={['totem-btn', `totem-btn--${variant}`, extraClass]}
-  data-action={action}
-  data-booking-action={bookingAction}
-  data-bnovo-room-id={bnovoRoomId !== undefined ? bnovoRoomId : undefined}
-  data-cabin-id={cabinId}
+  data-action={!asSpan ? action : undefined}
+  data-booking-action={!asSpan ? bookingAction : undefined}
+  data-bnovo-room-id={!asSpan && bnovoRoomId !== undefined ? bnovoRoomId : undefined}
+  data-cabin-id={!asSpan ? cabinId : undefined}
 >
   <span class="totem-btn__label" set:html={displayLabel} />
-  <span class="totem-btn__arrow" aria-hidden="true">→</span>
+  <span class="totem-btn__arrow" aria-hidden="true">
+    {hasDarkDefault ? (
+      <>
+        <span class="totem-btn__arrow-layer totem-btn__arrow-layer--dark">
+          <Icon name="arrow_straight" theme="dark" size={20} class="totem-btn__arrow-svg" />
+        </span>
+        <span class="totem-btn__arrow-layer totem-btn__arrow-layer--light">
+          <Icon name="arrow_straight" theme="light" size={20} class="totem-btn__arrow-svg" />
+        </span>
+      </>
+    ) : (
+      <span class="totem-btn__arrow-layer totem-btn__arrow-layer--solo">
+        <Icon name="arrow_straight" theme="light" size={20} class="totem-btn__arrow-svg" />
+      </span>
+    )}
+  </span>
 </Tag>
 
 <style>
@@ -106,7 +126,6 @@ const Tag = href ? 'a' : 'button';
     transition: transform 400ms var(--ease-btn-fill);
     z-index: 0;
     pointer-events: none;
-    will-change: transform;
   }
 
   .totem-btn__label {
@@ -120,10 +139,53 @@ const Tag = href ? 'a' : 'button';
   .totem-btn__arrow {
     position: relative;
     z-index: 1;
-    font-size: var(--fs-label-lg);
-    line-height: var(--lh-label-lg);
-    letter-spacing: var(--ls-label-lg);
+    width: 1.4rem;
+    height: 1.4rem;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition: transform 360ms var(--ease-btn-fill);
+  }
+
+  @media (min-width: 640px) {
+    .totem-btn__arrow {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .totem-btn__arrow {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  .totem-btn__arrow-layer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    transition: opacity 280ms var(--ease-btn-fill);
+  }
+
+  .totem-btn__arrow-layer--dark,
+  .totem-btn__arrow-layer--light {
+    position: absolute;
+    inset: 0;
+  }
+
+  .totem-btn__arrow-layer--light {
+    opacity: 0;
+  }
+
+  .totem-btn__arrow :global(.totem-btn__arrow-svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
   }
 
   /* Variants */
@@ -151,42 +213,79 @@ const Tag = href ? 'a' : 'button';
     color: var(--totem-spruce);
   }
 
-  /* Desktop hover + active */
+  /* Desktop hover + active (also triggered when hovering parent clickable cabin card) */
   @media (hover: hover) and (pointer: fine) {
-    .totem-btn:hover::before {
+    .totem-btn:hover::before,
+    :global(.totem-card-interactive:hover) .totem-btn::before {
       transform: translate(-50%, -50%) scale(1);
     }
 
-    .totem-btn:hover {
+    .totem-btn:hover,
+    :global(.totem-card-interactive:hover) .totem-btn {
       border-color: var(--totem-moss);
       color: var(--totem-white);
     }
 
-    .totem-btn:hover .totem-btn__arrow {
+    .totem-btn:hover .totem-btn__arrow,
+    :global(.totem-card-interactive:hover) .totem-btn .totem-btn__arrow {
       transform: translateX(0.3rem);
     }
 
-    .totem-btn:active {
+    .totem-btn:hover .totem-btn__arrow-layer--dark,
+    :global(.totem-card-interactive:hover) .totem-btn .totem-btn__arrow-layer--dark {
+      opacity: 0;
+    }
+
+    .totem-btn:hover .totem-btn__arrow-layer--light,
+    :global(.totem-card-interactive:hover) .totem-btn .totem-btn__arrow-layer--light {
+      opacity: 1;
+    }
+
+    .totem-btn:active,
+    :global(.totem-card-interactive:active) .totem-btn {
       background-color: var(--totem-spruce);
       border-color: var(--totem-spruce);
       color: var(--totem-white);
     }
 
-    .totem-btn:active::before {
+    .totem-btn:active::before,
+    :global(.totem-card-interactive:active) .totem-btn::before {
       transform: translate(-50%, -50%) scale(0);
       transition-duration: 80ms;
+    }
+
+    .totem-btn:active .totem-btn__arrow-layer--dark,
+    :global(.totem-card-interactive:active) .totem-btn .totem-btn__arrow-layer--dark {
+      opacity: 0;
+    }
+
+    .totem-btn:active .totem-btn__arrow-layer--light,
+    :global(.totem-card-interactive:active) .totem-btn .totem-btn__arrow-layer--light {
+      opacity: 1;
     }
   }
 
   /* Touch / tablet & mobile: default + active */
   @media (hover: none), (max-width: 1023px) {
-    .totem-btn:active::before {
+    .totem-btn:active::before,
+    :global(.totem-card-interactive:active) .totem-btn::before {
       transform: translate(-50%, -50%) scale(1);
     }
 
-    .totem-btn:active {
+    .totem-btn:active,
+    :global(.totem-card-interactive:active) .totem-btn {
       border-color: var(--totem-moss);
       color: var(--totem-white);
+    }
+
+    .totem-btn:active .totem-btn__arrow-layer--dark,
+    :global(.totem-card-interactive:active) .totem-btn .totem-btn__arrow-layer--dark {
+      opacity: 0;
+    }
+
+    .totem-btn:active .totem-btn__arrow-layer--light,
+    :global(.totem-card-interactive:active) .totem-btn .totem-btn__arrow-layer--light {
+      opacity: 1;
     }
   }
 </style>

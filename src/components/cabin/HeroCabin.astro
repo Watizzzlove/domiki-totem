@@ -1,5 +1,6 @@
 ---
 import Button from '../Button.astro';
+import ProgressiveBlur from '../ProgressiveBlur.astro';
 import { defaultContent, type CabinItem } from '../../lib/content';
 import { phpBind } from '../../lib/php-bridge';
 
@@ -19,14 +20,16 @@ const { booking } = defaultContent;
       alt={phpBind(`cabins.${cabinIdx}.heroImage.alt`, cabin.heroImage.alt, 'attr')}
       class="hero-cabin__img"
       fetchpriority="high"
-      decoding="sync"
+      loading="eager"
+      decoding="async"
     />
     <div class="hero-cabin__gradient"></div>
   </div>
 
   <div class="hero-cabin__spacer" aria-hidden="true"></div>
 
-  <div class="hero-cabin__info glass-progressive-16">
+  <div class="hero-cabin__info">
+    <ProgressiveBlur />
     <div class="hero-cabin__intro">
       <h1 class="hero-cabin__title" set:html={phpBind(`cabins.${cabinIdx}.title`, cabin.title)} />
       <p class="hero-cabin__capacity" set:html={phpBind(`cabins.${cabinIdx}.capacityLabel`, cabin.capacityLabel)} />
@@ -51,30 +54,36 @@ const { booking } = defaultContent;
   .hero-cabin {
     position: relative;
     width: 100%;
-    height: 62.4rem;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 48rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
     isolation: isolate;
+    background-color: var(--totem-spruce);
   }
 
   .hero-cabin__bg {
     position: absolute;
-    inset: 0;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
     z-index: 0;
   }
 
   .hero-cabin__img {
     width: 100%;
     height: 100%;
+    max-width: none;
     object-fit: cover;
   }
 
   .hero-cabin__gradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 56.25%, var(--totem-hero-bottom) 100%);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.24) 74%, var(--totem-hero-bottom) 100%);
     pointer-events: none;
   }
 
@@ -88,12 +97,19 @@ const { booking } = defaultContent;
     z-index: 2;
     margin-top: auto;
     width: 100%;
-    padding: 4rem var(--container-px) 2.4rem;
+    padding: 7.2rem var(--container-px) 2.4rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 2rem;
     color: var(--totem-white);
+    border: none;
+  }
+
+  .hero-cabin__intro,
+  .hero-cabin__summary {
+    position: relative;
+    z-index: 2;
   }
 
   .hero-cabin__intro {
@@ -140,10 +156,6 @@ const { booking } = defaultContent;
   }
 
   @media (min-width: 640px) {
-    .hero-cabin {
-      height: 72rem;
-    }
-
     .hero-cabin__spacer {
       height: 8.4rem;
     }
@@ -152,7 +164,7 @@ const { booking } = defaultContent;
       flex-direction: row;
       align-items: flex-end;
       justify-content: space-between;
-      padding: 4.8rem var(--container-px) 3.6rem;
+      padding: 9.6rem var(--container-px) 3.6rem;
       gap: 2.4rem;
     }
 
@@ -174,16 +186,12 @@ const { booking } = defaultContent;
   }
 
   @media (min-width: 1024px) {
-    .hero-cabin {
-      height: 86.4rem;
-    }
-
     .hero-cabin__spacer {
       height: 8.7rem;
     }
 
     .hero-cabin__info {
-      padding: 6.4rem 3.2rem 5.2rem;
+      padding: 13.6rem 3.2rem 5.2rem;
     }
 
     .hero-cabin__intro {

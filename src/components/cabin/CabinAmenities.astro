@@ -68,7 +68,7 @@ const heading = cabin.amenitiesHeading || 'ЧТО ЕСТЬ В ДОМИКЕ';
     min-width: 0;
   }
 
-  .amenity-item__icon {
+  .amenity-item :global(.amenity-item__icon) {
     width: 2.8rem;
     height: 2.8rem;
     flex-shrink: 0;
@@ -98,7 +98,7 @@ const heading = cabin.amenitiesHeading || 'ЧТО ЕСТЬ В ДОМИКЕ';
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .amenity-item__icon {
+    .amenity-item :global(.amenity-item__icon) {
       width: 3.2rem;
       height: 3.2rem;
     }
@@ -121,7 +121,7 @@ const heading = cabin.amenitiesHeading || 'ЧТО ЕСТЬ В ДОМИКЕ';
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .amenity-item__icon {
+    .amenity-item :global(.amenity-item__icon) {
       width: 3.6rem;
       height: 3.6rem;
     }

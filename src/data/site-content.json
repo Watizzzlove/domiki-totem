@@ -32,15 +32,39 @@
       "privacyPolicyUrl": "/documents/privacy-policy.pdf"
     },
     "navigation": [
-      { "id": "cabins", "label": "Домики", "href": "/#cabins" },
-      { "id": "territory", "label": "Территория", "href": "/territory/" },
-      { "id": "information", "label": "Информация", "href": "/information/" }
+      {
+        "id": "cabins",
+        "label": "Домики",
+        "href": "/#cabins"
+      },
+      {
+        "id": "territory",
+        "label": "Территория",
+        "href": "/territory/"
+      },
+      {
+        "id": "information",
+        "label": "Информация",
+        "href": "/information/"
+      }
     ],
     "footerLinks": [
-      { "label": "домики", "href": "/#cabins" },
-      { "label": "территория", "href": "/territory/" },
-      { "label": "документы", "href": "/information/#documents" },
-      { "label": "контакты", "href": "/information/#contacts" }
+      {
+        "label": "домики",
+        "href": "/#cabins"
+      },
+      {
+        "label": "территория",
+        "href": "/territory/"
+      },
+      {
+        "label": "документы",
+        "href": "/information/#documents"
+      },
+      {
+        "label": "контакты",
+        "href": "/information/#contacts"
+      }
     ],
     "footerCta": {
       "title": "Ждём вас на базе отдыха “Тотем”",
@@ -106,7 +130,7 @@
     "description": "Заезд с 14:00, выезд до 12:00. Для малышей бесплатно выдаём манеж и стульчик; с маленькими собаками можно без доплаты, с крупными — от 1 000 ₽.",
     "ctaLabel": "ПОКАЗАТЬ НАЛИЧИЕ",
     "backgroundImage": {
-      "src": "/assets/photos/rules-bg.jpg",
+      "src": "/assets/photos/section-culture_and_rules-desktop.webp",
       "alt": "Ветки пицундской сосны на фоне правил проживания"
     },
     "rules": [
@@ -145,7 +169,11 @@
         "body": "Можно с питомцами по предварительному согласованию при бронировании; манеж и стульчик для малышей бесплатно.",
         "defaultOpen": false
       }
-    ]
+    ],
+    "backgroundImageMobile": {
+      "src": "/assets/photos/section-culture_and_rules-mobile.webp",
+      "alt": "Ветки пицундской сосны на фоне правил проживания"
+    }
   },
   "homePage": {
     "hero": {
@@ -160,7 +188,7 @@
         "15 минут пешком до Чёрного моря."
       ],
       "backgroundImage": {
-        "src": "/assets/photos/hero-main.jpg",
+        "src": "/assets/photos/hero-main.webp",
         "alt": "Деревянные домики базы отдыха «Тотем» среди пицундских сосен на закате"
       }
     },
@@ -189,31 +217,35 @@
           "title": "БАССЕЙН С ПОДОГРЕВОМ",
           "description": "Чаша 10×4 м круглый год (08:00–23:00), бесплатно для гостей.",
           "image": {
-            "src": "/assets/photos/infra-pool.jpg",
+            "src": "/assets/photos/houses/pool_6.webp",
             "alt": "Подогреваемый открытый бассейн 10×4 м среди сосен"
           },
           "badgeValue": "до +30°",
           "badgeLabel": "КРУГЛЫЙ ГОД",
           "href": "/territory/#element-heated-pool",
-          "mapObjectIds": ["object-pool"]
+          "mapObjectIds": [
+            "object-pool"
+          ]
         },
         {
           "id": "banya",
           "title": "РУССКАЯ БАНЯ НА ДРОВАХ",
           "description": "2 000 ₽/час (от 2 ч): ведро, полотенца, шапочки, тапочки, чай и масла.",
           "image": {
-            "src": "/assets/photos/infra-banya.jpg",
+            "src": "/assets/photos/houses/pool_3.webp",
             "alt": "Русская баня на дровах с террасой и купелью в лесу"
           },
           "href": "/territory/#element-wood-sauna",
-          "mapObjectIds": ["object-banya"]
+          "mapObjectIds": [
+            "object-banya"
+          ]
         },
         {
           "id": "bbq",
           "title": "СВОЯ МАНГАЛЬНАЯ ЗОНА",
           "description": "Отдельный мангал и веранда у каждого дома, шампуры бесплатно.",
           "image": {
-            "src": "/assets/photos/infra-bbq.jpg",
+            "src": "/assets/photos/houses/50-exterior_6.webp",
             "alt": "Индивидуальная мангальная зона и веранда у домика"
           },
           "href": "/territory/#element-bbq-areas"
@@ -223,11 +255,13 @@
           "title": "РЕЛИКТОВЫЙ СОСНОВЫЙ БОР",
           "description": "60 соток закрытой территории: Wi-Fi, парковка и детские качели.",
           "image": {
-            "src": "/assets/photos/infra-forest.jpg",
+            "src": "/assets/photos/houses/50-exterior_4.webp",
             "alt": "Реликтовый сосновый лес с видом на море"
           },
           "href": "/territory/#element-outdoor-leisure",
-          "mapObjectIds": ["object-staff"]
+          "mapObjectIds": [
+            "object-staff"
+          ]
         }
       ],
       "metricCard": {
@@ -257,31 +291,63 @@
       "capacityLabel": "1 этаж · до 4 гостей (2+2)",
       "areaSqm": 50,
       "countOnSite": 3,
-      "specsParts": ["50 М²", "до 4 гостей (2+2)", "на базе 3 шт"],
+      "specsParts": [
+        "50 М²",
+        "до 4 гостей (2+2)",
+        "на базе 3 шт"
+      ],
       "priceFromRub": 6000,
       "priceLabel": "ОТ 6 000 ₽ / НОЧЬ",
       "cardImage": {
-        "src": "/assets/photos/cabin-50.jpg",
+        "src": "/assets/photos/houses/50-main_angle.webp",
         "alt": "Домик 50 м² в сосновом бору с террасой"
       },
       "heroImage": {
-        "src": "/assets/photos/rooms/50-hero.jpg",
+        "src": "/assets/photos/houses/50-main_angle.webp",
         "alt": "Одноэтажный деревянный домик 50 м² среди пицундских сосен"
       },
       "mapListTitle": "ДОМИКИ 50 М² (3 ШТ.)",
       "mapListSubtitle": "До 4 гостей · мангал · от 6 000 ₽",
       "mapPopupSummary": "1 этаж · до 4 гостей (2+2) · спальня · кухня-гостиная · мангал · Wi-Fi",
-      "mapObjectIds": ["object-cabin_50_1", "object-cabin_50_2", "object-cabin_50_3"],
+      "mapObjectIds": [
+        "object-cabin_50_1",
+        "object-cabin_50_2",
+        "object-cabin_50_3"
+      ],
       "amenitiesHeading": "ЧТО ЕСТЬ В ДОМИКЕ",
       "amenities": [
-        { "icon": "bedroom", "label": "Изолированная спальня" },
-        { "icon": "shower", "label": "Санузел с душем" },
-        { "icon": "kitchen", "label": "Кухня-гостиная" },
-        { "icon": "terrace", "label": "Терраса и качели" },
-        { "icon": "grill", "label": "Свой мангал" },
-        { "icon": "air_conditioner", "label": "Кондиционер" },
-        { "icon": "washer", "label": "Стиральная машина" },
-        { "icon": "television", "label": "Телевизор" }
+        {
+          "icon": "bedroom",
+          "label": "Изолированная спальня"
+        },
+        {
+          "icon": "shower",
+          "label": "Санузел с душем"
+        },
+        {
+          "icon": "kitchen",
+          "label": "Кухня-гостиная"
+        },
+        {
+          "icon": "terrace",
+          "label": "Терраса и качели"
+        },
+        {
+          "icon": "grill",
+          "label": "Свой мангал"
+        },
+        {
+          "icon": "air_conditioner",
+          "label": "Кондиционер"
+        },
+        {
+          "icon": "washer",
+          "label": "Стиральная машина"
+        },
+        {
+          "icon": "television",
+          "label": "Телевизор"
+        }
       ],
       "roomsSectionHeading": "ПОДРОБНЕЕ О ДОМИКЕ",
       "roomsSectionDescription": "Одноэтажный деревянный дом с изолированной спальней, просторной кухней-гостиной, тёплым полом и индивидуальной мангальной зоной среди сосен.",
@@ -290,59 +356,136 @@
           "id": "bedrooms",
           "title": "Спальня",
           "photos": [
-            { "src": "/assets/photos/rooms/50-bed-1.jpg", "alt": "Изолированная спальня с двуспальной кроватью в домике 50 м²" },
-            { "src": "/assets/photos/rooms/50-bed-2.jpg", "alt": "Уютная спальня с прикроватными тумбами в домике 50 м²" }
+            {
+              "src": "/assets/photos/houses/50-interior_5.webp",
+              "alt": "Изолированная спальня с двуспальной кроватью в домике 50 м²"
+            },
+            {
+              "src": "/assets/photos/houses/50-interior_6.webp",
+              "alt": "Уютная спальня с прикроватными тумбами в домике 50 м²"
+            }
           ],
           "emptyPhotoText": "Фото спальни пока недоступно",
           "features": [
-            { "icon": "bedroom", "text": "Изолированная спальня с двуспальной кроватью" },
-            { "icon": "television", "text": "Телевизор и затемняющие шторы" },
-            { "icon": "bedroom", "text": "Дополнительные спальные места в гостиной (формат 2+2)" }
+            {
+              "icon": "bedroom",
+              "text": "Изолированная спальня с двуспальной кроватью"
+            },
+            {
+              "icon": "television",
+              "text": "Телевизор и затемняющие шторы"
+            },
+            {
+              "icon": "bedroom",
+              "text": "Дополнительные спальные места в гостиной (формат 2+2)"
+            }
           ]
         },
         {
           "id": "kitchen",
           "title": "Кухня-гостиная",
           "photos": [
-            { "src": "/assets/photos/rooms/50-kitchen-1.jpg", "alt": "Просторная кухня-гостиная с обеденным столом и кондиционером в домике 50 м²" },
-            { "src": "/assets/photos/rooms/50-kitchen-2.jpg", "alt": "Гостиная с панорамными окнами и диваном в домике 50 м²" },
-            { "src": "/assets/photos/rooms/50-kitchen-3.jpg", "alt": "Обеденная зона и кухонный гарнитур в домике 50 м²" }
+            {
+              "src": "/assets/photos/houses/50-interior_2.webp",
+              "alt": "Просторная кухня-гостиная с обеденным столом в домике 50 м²"
+            },
+            {
+              "src": "/assets/photos/houses/50-interior_3.webp",
+              "alt": "Гостиная с панорамными окнами и диваном в домике 50 м²"
+            },
+            {
+              "src": "/assets/photos/houses/50-interior_4.webp",
+              "alt": "Обеденная зона и гостиная в домике 50 м²"
+            }
           ],
           "emptyPhotoText": "Фото кухни пока недоступно",
           "features": [
-            { "icon": "kitchen", "text": "Кухонная зона с варочной панелью и вытяжкой" },
-            { "icon": "refrigerator", "text": "Холодильник и тёплый пол" },
-            { "icon": "tableware", "text": "Обеденный стол, посуда и мягкий диван" },
-            { "icon": "air_conditioner", "text": "Кондиционер и телевизор" }
+            {
+              "icon": "kitchen",
+              "text": "Кухонная зона с варочной панелью и вытяжкой"
+            },
+            {
+              "icon": "refrigerator",
+              "text": "Холодильник и тёплый пол"
+            },
+            {
+              "icon": "tableware",
+              "text": "Обеденный стол, посуда и мягкий диван"
+            },
+            {
+              "icon": "air_conditioner",
+              "text": "Кондиционер и телевизор"
+            }
           ]
         },
         {
           "id": "bathrooms",
           "title": "Санузел",
           "photos": [
-            { "src": "/assets/photos/rooms/50-bath-1.jpg", "alt": "Санузел со стиральной машиной и душем в домике 50 м²" }
+            {
+              "src": "/assets/photos/houses/50-interior_1.webp",
+              "alt": "Санузел со стиральной машиной и душем в домике 50 м²"
+            }
           ],
           "emptyPhotoText": "Фото санузла пока недоступно",
           "features": [
-            { "icon": "toilet", "text": "Собственный совмещённый санузел" },
-            { "icon": "shower", "text": "Душевая зона и зеркало с подсветкой" },
-            { "icon": "washer", "text": "Стиральная машина и комплект полотенец" }
+            {
+              "icon": "toilet",
+              "text": "Собственный совмещённый санузел"
+            },
+            {
+              "icon": "shower",
+              "text": "Душевая зона и зеркало с подсветкой"
+            },
+            {
+              "icon": "washer",
+              "text": "Стиральная машина и комплект полотенец"
+            }
           ]
         },
         {
           "id": "terrace",
           "title": "Терраса и территория",
           "photos": [
-            { "src": "/assets/photos/rooms/50-terrace-1.jpg", "alt": "Терраса со столом и стульями среди сосен у домика 50 м²" },
-            { "src": "/assets/photos/rooms/50-terrace-2.jpg", "alt": "Индивидуальная мангальная зона у домика 50 м²" },
-            { "src": "/assets/photos/rooms/50-terrace-3.jpg", "alt": "Деревянные садовые качели в сосновом бору у домика 50 м²" }
+            {
+              "src": "/assets/photos/houses/50-exterior_3.webp",
+              "alt": "Терраса со столом и стульями среди сосен у домика 50 м²"
+            },
+            {
+              "src": "/assets/photos/houses/50-exterior_6.webp",
+              "alt": "Индивидуальная мангальная зона у домика 50 м²"
+            },
+            {
+              "src": "/assets/photos/houses/50-exterior_4.webp",
+              "alt": "Деревянные садовые качели в сосновом бору у домика 50 м²"
+            },
+            {
+              "src": "/assets/photos/houses/50-exterior_5.webp",
+              "alt": "Мангальная площадка под соснами у домика 50 м²"
+            },
+            {
+              "src": "/assets/photos/houses/50-exterior_2.webp",
+              "alt": "Фасад домика 50 м² среди пицундских сосен"
+            }
           ],
           "emptyPhotoText": "Фото террасы пока недоступно",
           "features": [
-            { "icon": "terrace", "text": "Собственная веранда с уличной мебелью и качелями" },
-            { "icon": "grill", "text": "Индивидуальная мангальная зона, шампуры включены" },
-            { "icon": "pool_included", "text": "Подогреваемый бассейн 10×4 м бесплатно для гостей" },
-            { "icon": "parking_included", "text": "Бесплатная парковка под видеонаблюдением и Wi-Fi" }
+            {
+              "icon": "terrace",
+              "text": "Собственная веранда с уличной мебелью и качелями"
+            },
+            {
+              "icon": "grill",
+              "text": "Индивидуальная мангальная зона, шампуры включены"
+            },
+            {
+              "icon": "pool_included",
+              "text": "Подогреваемый бассейн 10×4 м бесплатно для гостей"
+            },
+            {
+              "icon": "parking_included",
+              "text": "Бесплатная парковка под видеонаблюдением и Wi-Fi"
+            }
           ]
         }
       ],
@@ -364,31 +507,61 @@
       "capacityLabel": "2 этажа · до 6 гостей",
       "areaSqm": 90,
       "countOnSite": 1,
-      "specsParts": ["90 М²", "2 этажа · до 6 гостей", "на базе 1 шт"],
+      "specsParts": [
+        "90 М²",
+        "2 этажа · до 6 гостей",
+        "на базе 1 шт"
+      ],
       "priceFromRub": 10000,
       "priceLabel": "ОТ 10 000 ₽ / НОЧЬ",
       "cardImage": {
-        "src": "/assets/photos/cabin-90.jpg",
+        "src": "/assets/photos/houses/90-main_angle.webp",
         "alt": "Двухэтажный флагманский домик 90 м² с панорамными окнами"
       },
       "heroImage": {
-        "src": "/assets/photos/rooms/90-hero.jpg",
+        "src": "/assets/photos/houses/90-exterior_1.webp",
         "alt": "Двухэтажный коттедж 90 м² базы отдыха «Тотем» среди сосен"
       },
       "mapListTitle": "ДОМИК 90 М² · ФЛАГМАН",
       "mapListSubtitle": "2 этажа · до 6 гостей · от 10 000 ₽",
       "mapPopupSummary": "2 этажа · 4+2 гостей · 2 спальни · кухня-гостиная · мангальная зона",
-      "mapObjectIds": ["object-cabin_90_flagship"],
+      "mapObjectIds": [
+        "object-cabin_90_flagship"
+      ],
       "amenitiesHeading": "ЧТО ЕСТЬ В ДОМИКЕ",
       "amenities": [
-        { "icon": "bedroom", "label": "2 спальни" },
-        { "icon": "shower", "label": "2 душа" },
-        { "icon": "kitchen", "label": "Кухня с техникой" },
-        { "icon": "terrace", "label": "2 террасы" },
-        { "icon": "grill", "label": "Мангал" },
-        { "icon": "air_conditioner", "label": "Кондиционер" },
-        { "icon": "washer", "label": "Стиральная машина" },
-        { "icon": "television", "label": "Телевизор" }
+        {
+          "icon": "bedroom",
+          "label": "2 спальни"
+        },
+        {
+          "icon": "shower",
+          "label": "2 душа"
+        },
+        {
+          "icon": "kitchen",
+          "label": "Кухня с техникой"
+        },
+        {
+          "icon": "terrace",
+          "label": "2 террасы"
+        },
+        {
+          "icon": "grill",
+          "label": "Мангал"
+        },
+        {
+          "icon": "air_conditioner",
+          "label": "Кондиционер"
+        },
+        {
+          "icon": "washer",
+          "label": "Стиральная машина"
+        },
+        {
+          "icon": "television",
+          "label": "Телевизор"
+        }
       ],
       "roomsSectionHeading": "ПОДРОБНЕЕ О ДОМИКЕ",
       "roomsSectionDescription": "Просыпаться от света, а не от будильника. Двухэтажный коттедж для семьи или компании до 6 гостей с двумя спальнями, двумя санузлами и видовыми террасами.",
@@ -397,62 +570,172 @@
           "id": "bedrooms",
           "title": "Спальни",
           "photos": [
-            { "src": "/assets/photos/rooms/90-bed-1.jpg", "alt": "Просторная спальня с панорамными окнами на втором этаже домика 90 м²" },
-            { "src": "/assets/photos/rooms/90-bed-2.jpg", "alt": "Вторая спальня с двуспальной кроватью и телевизором в домике 90 м²" },
-            { "src": "/assets/photos/rooms/90-bed-3.jpg", "alt": "Вид из спальни на горы и террасу домика 90 м²" }
+            {
+              "src": "/assets/photos/houses/90-interior_17.webp",
+              "alt": "Просторная спальня с панорамными окнами в домике 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_18.webp",
+              "alt": "Светлая спальня второго этажа с видом на лес в домике 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_2.webp",
+              "alt": "Спальня с двуспальной кроватью и выходом на террасу в домике 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_4.webp",
+              "alt": "Спальня с панорамным остеклением на втором этаже домика 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_8.webp",
+              "alt": "Вторая спальня с подиумной кроватью в домике 90 м²"
+            }
           ],
           "emptyPhotoText": "Фото спален пока недоступно",
           "features": [
-            { "icon": "bedroom", "text": "Двуспальная кровать в каждой спальне" },
-            { "icon": "stairs", "text": "По одной спальне на 1-м и 2-м этажах" },
-            { "icon": "bedroom", "text": "Дополнительные спальные места" }
+            {
+              "icon": "bedroom",
+              "text": "Двуспальная кровать в каждой спальне"
+            },
+            {
+              "icon": "stairs",
+              "text": "По одной спальне на 1-м и 2-м этажах"
+            },
+            {
+              "icon": "bedroom",
+              "text": "Дополнительные спальные места"
+            }
           ]
         },
         {
           "id": "kitchen",
           "title": "Кухня",
           "photos": [
-            { "src": "/assets/photos/rooms/90-kitchen-1.jpg", "alt": "Оборудованная кухня с варочной панелью, вытяжкой и микроволновкой в домике 90 м²" },
-            { "src": "/assets/photos/rooms/90-kitchen-2.jpg", "alt": "Кухня-гостиная с панорамными окнами и обеденным столом в домике 90 м²" },
-            { "src": "/assets/photos/rooms/90-kitchen-3.jpg", "alt": "Зона отдыха с диваном и столом в гостиной домика 90 м²" }
+            {
+              "src": "/assets/photos/houses/90-interior_11.webp",
+              "alt": "Оборудованная кухня с варочной панелью, вытяжкой и микроволновкой в домике 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_10.webp",
+              "alt": "Кухня-гостиная с панорамными окнами и обеденным столом в домике 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_3.webp",
+              "alt": "Зона отдыха с диваном и столом в гостиной домика 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_7.webp",
+              "alt": "Панорамный вид гостиной и кухни первого этажа домика 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_12.webp",
+              "alt": "Кухонный гарнитур и техника в домике 90 м²"
+            }
           ],
           "emptyPhotoText": "Фото кухни пока недоступно",
           "features": [
-            { "icon": "kitchen", "text": "Варочная панель и микроволновая печь" },
-            { "icon": "refrigerator", "text": "Холодильник" },
-            { "icon": "dishwasher", "text": "Посудомоечная машина" },
-            { "icon": "tableware", "text": "Полный набор посуды и обеденная зона" }
+            {
+              "icon": "kitchen",
+              "text": "Варочная панель и микроволновая печь"
+            },
+            {
+              "icon": "refrigerator",
+              "text": "Холодильник"
+            },
+            {
+              "icon": "dishwasher",
+              "text": "Посудомоечная машина"
+            },
+            {
+              "icon": "tableware",
+              "text": "Полный набор посуды и обеденная зона"
+            }
           ]
         },
         {
           "id": "bathrooms",
           "title": "Санузлы",
           "photos": [
-            { "src": "/assets/photos/rooms/90-bath-1.jpg", "alt": "Санузел с отделкой под дерево и душевой в домике 90 м²" },
-            { "src": "/assets/photos/rooms/90-bath-2.jpg", "alt": "Второй санузел со стиральной машиной и душем в домике 90 м²" }
+            {
+              "src": "/assets/photos/houses/90-interior_1.webp",
+              "alt": "Санузел с отделкой под дерево и душевой в домике 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_14.webp",
+              "alt": "Второй санузел со стиральной машиной и зеркалом в домике 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_15.webp",
+              "alt": "Душевая зона и отделка санузла в домике 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-interior_5.webp",
+              "alt": "Санузел с душевой кабиной и стиральной машиной в домике 90 м²"
+            }
           ],
           "emptyPhotoText": "Фото санузлов пока недоступно",
           "features": [
-            { "icon": "toilet", "text": "Два санузла: на 1-м и 2-м этажах" },
-            { "icon": "shower", "text": "Душевая кабина" },
-            { "icon": "shower", "text": "Фен" },
-            { "icon": "washer", "text": "Комплект полотенец и гигиенические принадлежности" }
+            {
+              "icon": "toilet",
+              "text": "Два санузла: на 1-м и 2-м этажах"
+            },
+            {
+              "icon": "shower",
+              "text": "Душевая кабина"
+            },
+            {
+              "icon": "shower",
+              "text": "Фен"
+            },
+            {
+              "icon": "washer",
+              "text": "Комплект полотенец и гигиенические принадлежности"
+            }
           ]
         },
         {
           "id": "terrace",
           "title": "Терраса и территория",
           "photos": [
-            { "src": "/assets/photos/rooms/90-terrace-1.jpg", "alt": "Открытая видовая терраса второго этажа домика 90 м²" },
-            { "src": "/assets/photos/rooms/90-terrace-2.jpg", "alt": "Терраса с уличной мебелью и видом на сосны и горы" },
-            { "src": "/assets/photos/rooms/90-terrace-3.jpg", "alt": "Фасад и нижняя терраса двухэтажного коттеджа 90 м²" }
+            {
+              "src": "/assets/photos/houses/90-exterior_4.webp",
+              "alt": "Открытая видовая терраса второго этажа домика 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-exterior_13.webp",
+              "alt": "Терраса с уличной мебелью и видом на сосны и горы"
+            },
+            {
+              "src": "/assets/photos/houses/90-exterior_1.webp",
+              "alt": "Фасад и нижняя терраса двухэтажного коттеджа 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-exterior_8.webp",
+              "alt": "Подвесное кресло-кокон на террасе домика 90 м²"
+            },
+            {
+              "src": "/assets/photos/houses/90-exterior_12.webp",
+              "alt": "Гамак между соснами у двухэтажного домика 90 м²"
+            }
           ],
           "emptyPhotoText": "Фото террасы пока недоступно",
           "features": [
-            { "icon": "terrace", "text": "Собственная терраса с уличной мебелью" },
-            { "icon": "grill", "text": "Своя мангальная зона, шампуры включены" },
-            { "icon": "pool_included", "text": "Подогреваемый бассейн 10×4 м" },
-            { "icon": "parking_included", "text": "Детская площадка и парковка под видеонаблюдением" }
+            {
+              "icon": "terrace",
+              "text": "Собственная терраса с уличной мебелью"
+            },
+            {
+              "icon": "grill",
+              "text": "Своя мангальная зона, шампуры включены"
+            },
+            {
+              "icon": "pool_included",
+              "text": "Подогреваемый бассейн 10×4 м"
+            },
+            {
+              "icon": "parking_included",
+              "text": "Детская площадка и парковка под видеонаблюдением"
+            }
           ]
         }
       ],
@@ -474,29 +757,53 @@
       "capacityLabel": "1 этаж · до 6 гостей (4+2)",
       "areaSqm": 65,
       "countOnSite": 1,
-      "specsParts": ["65 М²", "до 6 гостей (4+2)", "на базе 1 шт"],
+      "specsParts": [
+        "65 М²",
+        "до 6 гостей (4+2)",
+        "на базе 1 шт"
+      ],
       "priceFromRub": 7000,
       "priceLabel": "ОТ 7 000 ₽ / НОЧЬ",
       "cardImage": {
-        "src": "/assets/photos/cabin-65.jpg",
+        "src": "/assets/photos/houses/65-main_angle.webp",
         "alt": "Семейный домик 65 м² с верандой в сосновом лесу"
       },
       "heroImage": {
-        "src": "/assets/photos/rooms/65-hero.jpg",
+        "src": "/assets/photos/houses/65-main_angle.webp",
         "alt": "Семейный домик 65 м² с широкой верандой и подвесными креслами"
       },
       "mapListTitle": "ДОМИК 65 М²",
       "mapListSubtitle": "До 6 гостей · веранда · от 7 000 ₽",
       "mapPopupSummary": "Семейный дом · до 6 гостей (4+2) · спальня · веранда · кухня · мангал · Wi-Fi",
-      "mapObjectIds": ["object-cabin_65"],
+      "mapObjectIds": [
+        "object-cabin_65"
+      ],
       "amenitiesHeading": "ЧТО ЕСТЬ В ДОМИКЕ",
       "amenities": [
-        { "icon": "bedroom", "label": "Спальня и гостиная (4+2)" },
-        { "icon": "shower", "label": "Санузел с душем" },
-        { "icon": "kitchen", "label": "Полноценная кухня" },
-        { "icon": "terrace", "label": "Широкая веранда" },
-        { "icon": "grill", "label": "Свой мангал" },
-        { "icon": "television", "label": "Телевизор" }
+        {
+          "icon": "bedroom",
+          "label": "Спальня и гостиная (4+2)"
+        },
+        {
+          "icon": "shower",
+          "label": "Санузел с душем"
+        },
+        {
+          "icon": "kitchen",
+          "label": "Полноценная кухня"
+        },
+        {
+          "icon": "terrace",
+          "label": "Широкая веранда"
+        },
+        {
+          "icon": "grill",
+          "label": "Свой мангал"
+        },
+        {
+          "icon": "television",
+          "label": "Телевизор"
+        }
       ],
       "roomsSectionHeading": "ПОДРОБНЕЕ О ДОМИКЕ",
       "roomsSectionDescription": "Просторный одноэтажный семейный дом с выделенной спальней, панорамной гостиной, полноценной кухней и широкой верандой среди сосен.",
@@ -505,56 +812,120 @@
           "id": "bedrooms",
           "title": "Спальня и гостиная",
           "photos": [
-            { "src": "/assets/photos/rooms/65-bed-1.jpg", "alt": "Светлая спальня с двуспальной кроватью и выходом на веранду в домике 65 м²" },
-            { "src": "/assets/photos/rooms/65-bed-2.jpg", "alt": "Спальня со шкафом и балконом в семейном домике 65 м²" },
-            { "src": "/assets/photos/rooms/65-living-1.jpg", "alt": "Просторная панорамная гостиная с диваном и столом в домике 65 м²" }
+            {
+              "src": "/assets/photos/houses/65-interior_3.webp",
+              "alt": "Светлая спальня с двуспальной кроватью и выходом на веранду в домике 65 м²"
+            },
+            {
+              "src": "/assets/photos/houses/65-interior_4.webp",
+              "alt": "Спальня со шкафом и балконом в семейном домике 65 м²"
+            },
+            {
+              "src": "/assets/photos/houses/65-interior_2.webp",
+              "alt": "Просторная панорамная гостиная с диваном и столом в домике 65 м²"
+            }
           ],
           "emptyPhotoText": "Фото спальни пока недоступно",
           "features": [
-            { "icon": "bedroom", "text": "Выделенная спальня с двуспальной кроватью и выходом на веранду" },
-            { "icon": "bedroom", "text": "Просторная гостиная с большим диваном (до 6 гостей, формат 4+2)" },
-            { "icon": "television", "text": "Телевизор, шкаф и панорамные окна с видом на сосны" }
+            {
+              "icon": "bedroom",
+              "text": "Выделенная спальня с двуспальной кроватью и выходом на веранду"
+            },
+            {
+              "icon": "bedroom",
+              "text": "Просторная гостиная с большим диваном (до 6 гостей, формат 4+2)"
+            },
+            {
+              "icon": "television",
+              "text": "Телевизор, шкаф и панорамные окна с видом на сосны"
+            }
           ]
         },
         {
           "id": "kitchen",
           "title": "Кухня",
           "photos": [
-            { "src": "/assets/photos/rooms/65-kitchen-1.jpg", "alt": "Кухонная зона с варочной панелью, вытяжкой, раковиной и посудой в домике 65 м²" },
-            { "src": "/assets/photos/rooms/65-kitchen-2.jpg", "alt": "Обеденная зона у панорамных окон в домике 65 м²" }
+            {
+              "src": "/assets/photos/houses/65-interior_5.webp",
+              "alt": "Кухонная зона с варочной панелью, вытяжкой, раковиной и посудой в домике 65 м²"
+            },
+            {
+              "src": "/assets/photos/houses/65-interior_1.webp",
+              "alt": "Обеденная зона у панорамных окон в домике 65 м²"
+            }
           ],
           "emptyPhotoText": "Фото кухни пока недоступно",
           "features": [
-            { "icon": "kitchen", "text": "Полноценная кухня с варочной панелью и вытяжкой" },
-            { "icon": "refrigerator", "text": "Холодильник" },
-            { "icon": "tableware", "text": "Набор посуды, столовые приборы и обеденный стол у окон" }
+            {
+              "icon": "kitchen",
+              "text": "Полноценная кухня с варочной панелью и вытяжкой"
+            },
+            {
+              "icon": "refrigerator",
+              "text": "Холодильник"
+            },
+            {
+              "icon": "tableware",
+              "text": "Набор посуды, столовые приборы и обеденный стол у окон"
+            }
           ]
         },
         {
           "id": "bathrooms",
           "title": "Санузел",
           "photos": [
-            { "src": "/assets/photos/rooms/65-bath-1.jpg", "alt": "Светлый санузел с бойлером, зеркалом и раковиной в домике 65 м²" }
+            {
+              "src": "/assets/photos/houses/65-interior_6.webp",
+              "alt": "Светлый санузел с бойлером, зеркалом и раковиной в домике 65 м²"
+            }
           ],
           "emptyPhotoText": "Фото санузла пока недоступно",
           "features": [
-            { "icon": "toilet", "text": "Собственный санузел с горячей водой" },
-            { "icon": "shower", "text": "Душевая, зеркало и комплект полотенец" }
+            {
+              "icon": "toilet",
+              "text": "Собственный санузел с горячей водой"
+            },
+            {
+              "icon": "shower",
+              "text": "Душевая, зеркало и комплект полотенец"
+            }
           ]
         },
         {
           "id": "terrace",
           "title": "Веранда и территория",
           "photos": [
-            { "src": "/assets/photos/rooms/65-terrace-1.jpg", "alt": "Широкая крытая веранда со столом и креслами с видом на лес в домике 65 м²" },
-            { "src": "/assets/photos/rooms/65-terrace-2.jpg", "alt": "Фасад домика 65 м² и подвесные кресла под соснами" }
+            {
+              "src": "/assets/photos/houses/65-exterior_1.webp",
+              "alt": "Широкая крытая веранда со столом и креслами с видом на лес в домике 65 м²"
+            },
+            {
+              "src": "/assets/photos/houses/65-exterior_2.webp",
+              "alt": "Фасад семейного домика 65 м² среди сосен"
+            },
+            {
+              "src": "/assets/photos/houses/65-main_angle.webp",
+              "alt": "Веранда и подвесные кресла под соснами у домика 65 м²"
+            }
           ],
           "emptyPhotoText": "Фото веранды пока недоступно",
           "features": [
-            { "icon": "terrace", "text": "Широкая веранда с уличным столом, диваном и креслами" },
-            { "icon": "grill", "text": "Собственная мангальная площадка, шампуры бесплатно" },
-            { "icon": "pool_included", "text": "Подогреваемый бассейн 10×4 м включён в проживание" },
-            { "icon": "parking_included", "text": "Бесплатная парковка и Wi-Fi на всей территории" }
+            {
+              "icon": "terrace",
+              "text": "Широкая веранда с уличным столом, диваном и креслами"
+            },
+            {
+              "icon": "grill",
+              "text": "Собственная мангальная площадка, шампуры бесплатно"
+            },
+            {
+              "icon": "pool_included",
+              "text": "Подогреваемый бассейн 10×4 м включён в проживание"
+            },
+            {
+              "icon": "parking_included",
+              "text": "Бесплатная парковка и Wi-Fi на всей территории"
+            }
           ]
         }
       ],
@@ -576,31 +947,63 @@
       "capacityLabel": "Студия · до 3 гостей (2+1)",
       "areaSqm": 30,
       "countOnSite": 3,
-      "specsParts": ["30 М²", "до 3 гостей (2+1)", "на базе 3 шт"],
+      "specsParts": [
+        "30 М²",
+        "до 3 гостей (2+1)",
+        "на базе 3 шт"
+      ],
       "priceFromRub": 5000,
       "priceLabel": "ОТ 5 000 ₽ / НОЧЬ",
       "cardImage": {
-        "src": "/assets/photos/cabin-30.jpg",
+        "src": "/assets/photos/houses/30-main_angle.webp",
         "alt": "Уютный домик-студия 30 м² среди пицундских сосен"
       },
       "heroImage": {
-        "src": "/assets/photos/rooms/30-hero.jpg",
+        "src": "/assets/photos/houses/30-main_angle.webp",
         "alt": "Домик-студия 30 м² среди пицундских сосен на базе отдыха «Тотем»"
       },
       "mapListTitle": "СТУДИИ 30 М² (3 ШТ.)",
       "mapListSubtitle": "До 3 гостей · терраса · от 5 000 ₽",
       "mapPopupSummary": "Студия · до 3 гостей (2+1) · мини-кухня · терраса · мангал · Wi-Fi",
-      "mapObjectIds": ["object-cabin_30_1", "object-cabin_30_2", "object-cabin_30_3"],
+      "mapObjectIds": [
+        "object-cabin_30_1",
+        "object-cabin_30_2",
+        "object-cabin_30_3"
+      ],
       "amenitiesHeading": "ЧТО ЕСТЬ В ДОМИКЕ",
       "amenities": [
-        { "icon": "bedroom", "label": "Студия до 3 гостей (2+1)" },
-        { "icon": "shower", "label": "Душ и санузел" },
-        { "icon": "kitchen", "label": "Мини-кухня" },
-        { "icon": "terrace", "label": "Собственная терраса" },
-        { "icon": "grill", "label": "Мангал" },
-        { "icon": "air_conditioner", "label": "Кондиционер" },
-        { "icon": "washer", "label": "Стиральная машина" },
-        { "icon": "television", "label": "Телевизор" }
+        {
+          "icon": "bedroom",
+          "label": "Студия до 3 гостей (2+1)"
+        },
+        {
+          "icon": "shower",
+          "label": "Душ и санузел"
+        },
+        {
+          "icon": "kitchen",
+          "label": "Мини-кухня"
+        },
+        {
+          "icon": "terrace",
+          "label": "Собственная терраса"
+        },
+        {
+          "icon": "grill",
+          "label": "Мангал"
+        },
+        {
+          "icon": "air_conditioner",
+          "label": "Кондиционер"
+        },
+        {
+          "icon": "washer",
+          "label": "Стиральная машина"
+        },
+        {
+          "icon": "television",
+          "label": "Телевизор"
+        }
       ],
       "roomsSectionHeading": "ПОДРОБНЕЕ О ДОМИКЕ",
       "roomsSectionDescription": "Уютная светлая студия для двоих или небольшой семьи: двуспальная кровать и дополнительное спальное место, мини-кухня, собственная терраса и мангал под соснами.",
@@ -609,58 +1012,132 @@
           "id": "studio",
           "title": "Пространство студии",
           "photos": [
-            { "src": "/assets/photos/rooms/30-studio-1.jpg", "alt": "Интерьер студии 30 м² с двуспальной кроватью, диваном и столом" },
-            { "src": "/assets/photos/rooms/30-studio-2.jpg", "alt": "Спальная зона с кроватью, шкафом и телевизором в студии 30 м²" },
-            { "src": "/assets/photos/rooms/30-studio-3.jpg", "alt": "Панорамные окна в лес из студии 30 м²" }
+            {
+              "src": "/assets/photos/houses/30-interior_1.webp",
+              "alt": "Интерьер студии 30 м² с двуспальной кроватью, диваном и столом"
+            },
+            {
+              "src": "/assets/photos/houses/30-interior_3.webp",
+              "alt": "Спальная зона с кроватью, шкафом и телевизором в студии 30 м²"
+            },
+            {
+              "src": "/assets/photos/houses/30-interior_4.webp",
+              "alt": "Общий вид светлой студии 30 м² с диваном и обеденным столом"
+            },
+            {
+              "src": "/assets/photos/houses/30-interior_9.webp",
+              "alt": "Панорамные окна в лес из студии 30 м²"
+            }
           ],
           "emptyPhotoText": "Фото студии пока недоступно",
           "features": [
-            { "icon": "bedroom", "text": "Двуспальная кровать и дополнительное место на диване (2+1)" },
-            { "icon": "air_conditioner", "text": "Кондиционер и панорамное остекление" },
-            { "icon": "television", "text": "Телевизор и вместительный шкаф" }
+            {
+              "icon": "bedroom",
+              "text": "Двуспальная кровать и дополнительное место на диване (2+1)"
+            },
+            {
+              "icon": "air_conditioner",
+              "text": "Кондиционер и панорамное остекление"
+            },
+            {
+              "icon": "television",
+              "text": "Телевизор и вместительный шкаф"
+            }
           ]
         },
         {
           "id": "kitchen",
           "title": "Мини-кухня",
           "photos": [
-            { "src": "/assets/photos/rooms/30-kitchen-1.jpg", "alt": "Мини-кухня с варочной панелью, вытяжкой и холодильником в студии 30 м²" },
-            { "src": "/assets/photos/rooms/30-kitchen-2.jpg", "alt": "Кухонная и обеденная зона в студии 30 м²" }
+            {
+              "src": "/assets/photos/houses/30-interior_5.webp",
+              "alt": "Мини-кухня с варочной панелью, вытяжкой и холодильником в студии 30 м²"
+            },
+            {
+              "src": "/assets/photos/houses/30-interior_1.webp",
+              "alt": "Кухонная и обеденная зона в студии 30 м²"
+            }
           ],
           "emptyPhotoText": "Фото мини-кухни пока недоступно",
           "features": [
-            { "icon": "kitchen", "text": "Варочная панель, вытяжка и раковина" },
-            { "icon": "refrigerator", "text": "Полноразмерный холодильник" },
-            { "icon": "tableware", "text": "Посуда и обеденный стол у окна" }
+            {
+              "icon": "kitchen",
+              "text": "Варочная панель, вытяжка и раковина"
+            },
+            {
+              "icon": "refrigerator",
+              "text": "Полноразмерный холодильник"
+            },
+            {
+              "icon": "tableware",
+              "text": "Посуда и обеденный стол у окна"
+            }
           ]
         },
         {
           "id": "bathrooms",
           "title": "Санузел",
           "photos": [
-            { "src": "/assets/photos/rooms/30-bath-1.jpg", "alt": "Санузел со стиральной машиной, зеркалом и раковиной в студии 30 м²" },
-            { "src": "/assets/photos/rooms/30-bath-2.jpg", "alt": "Душевая зона в санузле студии 30 м²" }
+            {
+              "src": "/assets/photos/houses/30-interior_2.webp",
+              "alt": "Санузел со стиральной машиной, зеркалом и раковиной в студии 30 м²"
+            },
+            {
+              "src": "/assets/photos/houses/30-interior_6.webp",
+              "alt": "Санузел со стиральной машиной и душем в студии 30 м²"
+            },
+            {
+              "src": "/assets/photos/houses/30-interior_7.webp",
+              "alt": "Душевая зона в санузле студии 30 м²"
+            }
           ],
           "emptyPhotoText": "Фото санузла пока недоступно",
           "features": [
-            { "icon": "toilet", "text": "Совмещённый санузел" },
-            { "icon": "shower", "text": "Душевая зона и комплект полотенец" },
-            { "icon": "washer", "text": "Стиральная машина в домике" }
+            {
+              "icon": "toilet",
+              "text": "Совмещённый санузел"
+            },
+            {
+              "icon": "shower",
+              "text": "Душевая зона и комплект полотенец"
+            },
+            {
+              "icon": "washer",
+              "text": "Стиральная машина в домике"
+            }
           ]
         },
         {
           "id": "terrace",
           "title": "Терраса и территория",
           "photos": [
-            { "src": "/assets/photos/rooms/30-terrace-1.jpg", "alt": "Собственная веранда с уличной мебелью у студии 30 м²" },
-            { "src": "/assets/photos/rooms/30-terrace-2.jpg", "alt": "Фасад домика-студии 30 м² среди сосен" }
+            {
+              "src": "/assets/photos/houses/30-exterior_1.webp",
+              "alt": "Собственная веранда с уличной мебелью у студии 30 м²"
+            },
+            {
+              "src": "/assets/photos/houses/30-main_angle.webp",
+              "alt": "Фасад домика-студии 30 м² среди сосен"
+            }
           ],
           "emptyPhotoText": "Фото террасы пока недоступно",
           "features": [
-            { "icon": "terrace", "text": "Собственная терраса с садовой мебелью под соснами" },
-            { "icon": "grill", "text": "Индивидуальный мангал, шампуры бесплатно" },
-            { "icon": "pool_included", "text": "Подогреваемый бассейн 10×4 м включён в проживание" },
-            { "icon": "parking_included", "text": "Бесплатная охраняемая парковка и Wi-Fi" }
+            {
+              "icon": "terrace",
+              "text": "Собственная терраса с садовой мебелью под соснами"
+            },
+            {
+              "icon": "grill",
+              "text": "Индивидуальный мангал, шампуры бесплатно"
+            },
+            {
+              "icon": "pool_included",
+              "text": "Подогреваемый бассейн 10×4 м включён в проживание"
+            },
+            {
+              "icon": "parking_included",
+              "text": "Бесплатная охраняемая парковка и Wi-Fi"
+            }
           ]
         }
       ],
@@ -704,23 +1181,39 @@
           "termsBody": "Бассейн открыт с 8:00 до 23:00. Вечером включается подсветка. Банные полотенца предоставляются.",
           "photos": [
             {
-              "src": "/assets/photos/territory-pool.jpg",
-              "alt": "Круглогодичный бассейн с подогревом до +30 °C на базе отдыха «Тотем»"
+              "src": "/assets/photos/houses/pool_6.webp",
+              "alt": "Круглогодичный бассейн с подогревом до +30 °C и шезлонгами на базе отдыха «Тотем»"
             },
             {
-              "src": "/assets/photos/rooms/pool-2.jpg",
+              "src": "/assets/photos/houses/pool_5.webp",
+              "alt": "Открытый подогреваемый бассейн 10×4 м среди сосен"
+            },
+            {
+              "src": "/assets/photos/houses/pool_3.webp",
               "alt": "Бассейн с подогревом и русская баня на фоне гор"
             },
             {
-              "src": "/assets/photos/rooms/pool-3.jpg",
-              "alt": "Зона с лежаками у открытого бассейна среди сосен"
+              "src": "/assets/photos/houses/pool_4.webp",
+              "alt": "Вид на чашу бассейна среди хвойных деревьев"
+            },
+            {
+              "src": "/assets/photos/houses/pool_8.webp",
+              "alt": "Кристально чистая вода подогреваемого бассейна «Тотем»"
             }
           ],
           "metrics": [
-            { "value": "ДО +30 °C", "label": "ТЕМПЕРАТУРА ВОДЫ" },
-            { "value": "8:00–23:00", "label": "ЧАСЫ РАБОТЫ" }
+            {
+              "value": "ДО +30 °C",
+              "label": "ТЕМПЕРАТУРА ВОДЫ"
+            },
+            {
+              "value": "8:00–23:00",
+              "label": "ЧАСЫ РАБОТЫ"
+            }
           ],
-          "mapObjectIds": ["object-pool"]
+          "mapObjectIds": [
+            "object-pool"
+          ]
         },
         {
           "id": "wood-sauna",
@@ -731,15 +1224,31 @@
           "termsBody": "Полотенца, шапочки, тапочки, чай и аромамасла входят в стоимость.",
           "photos": [
             {
-              "src": "/assets/photos/territory-banya.jpg",
-              "alt": "Русская баня на дровах с обливным ведром и купелью"
+              "src": "/assets/photos/houses/pool_3.webp",
+              "alt": "Русская баня на дровах рядом с бассейном на базе отдыха «Тотем»"
+            },
+            {
+              "src": "/assets/photos/houses/pool_2.webp",
+              "alt": "Деревянная баня в окружении цветущей зелени и сосен"
+            },
+            {
+              "src": "/assets/photos/houses/pool_1.webp",
+              "alt": "Территория бани и зоны отдыха у бассейна"
             }
           ],
           "metrics": [
-            { "value": "2 000 ₽/ЧАС", "label": "СТОИМОСТЬ" },
-            { "value": "ОТ 2 ЧАСОВ", "label": "МИНИМУМ АРЕНДЫ" }
+            {
+              "value": "2 000 ₽/ЧАС",
+              "label": "СТОИМОСТЬ"
+            },
+            {
+              "value": "ОТ 2 ЧАСОВ",
+              "label": "МИНИМУМ АРЕНДЫ"
+            }
           ],
-          "mapObjectIds": ["object-banya"]
+          "mapObjectIds": [
+            "object-banya"
+          ]
         },
         {
           "id": "bbq-areas",
@@ -750,17 +1259,27 @@
           "termsBody": "Шампуры предоставляются. Уголь и розжиг гости привозят самостоятельно.",
           "photos": [
             {
-              "src": "/assets/photos/territory-bbq.jpg",
-              "alt": "Индивидуальная мангальная зона и веранда у домика"
+              "src": "/assets/photos/houses/50-exterior_6.webp",
+              "alt": "Индивидуальная мангальная зона среди сосен на базе отдыха «Тотем»"
             },
             {
-              "src": "/assets/photos/rooms/bbq-2.jpg",
-              "alt": "Отдельный мангал в сосновом бору на территории базы отдыха «Тотем»"
+              "src": "/assets/photos/houses/50-exterior_5.webp",
+              "alt": "Отдельный мангал рядом с деревянным домиком"
+            },
+            {
+              "src": "/assets/photos/houses/50-exterior_3.webp",
+              "alt": "Обеденная зона на веранде домика под соснами"
             }
           ],
           "metrics": [
-            { "value": "У КАЖДОГО", "label": "ДОМИКА" },
-            { "value": "ШАМПУРЫ", "label": "ПРЕДОСТАВЛЯЮТСЯ" }
+            {
+              "value": "У КАЖДОГО",
+              "label": "ДОМИКА"
+            },
+            {
+              "value": "ШАМПУРЫ",
+              "label": "ПРЕДОСТАВЛЯЮТСЯ"
+            }
           ]
         },
         {
@@ -772,15 +1291,33 @@
           "termsBody": "Работает видеонаблюдение. Администратор на связи 24/7.",
           "photos": [
             {
-              "src": "/assets/photos/territory-parking.jpg",
-              "alt": "Охраняемая парковка и закрытая территория базы отдыха «Тотем»"
+              "src": "/assets/photos/houses/90-exterior_10.webp",
+              "alt": "Въезд и парковочная площадка на закрытой территории «Тотем»"
+            },
+            {
+              "src": "/assets/photos/houses/DSC07323.webp",
+              "alt": "Закрытая охраняемая территория 60 соток в сосновом бору"
+            },
+            {
+              "src": "/assets/photos/houses/90-exterior_9.webp",
+              "alt": "Благоустроенная закрытая территория базы отдыха «Тотем»"
             }
           ],
           "metrics": [
-            { "value": "60 СОТОК", "label": "ПЛОЩАДЬ БАЗЫ" },
-            { "value": "24/7", "label": "АДМИНИСТРАТОР" }
+            {
+              "value": "60 СОТОК",
+              "label": "ПЛОЩАДЬ БАЗЫ"
+            },
+            {
+              "value": "24/7",
+              "label": "АДМИНИСТРАТОР"
+            }
           ],
-          "mapObjectIds": ["object-parking_near_cabin_90", "object-parking_main", "object-staff"]
+          "mapObjectIds": [
+            "object-parking_near_cabin_90",
+            "object-parking_main",
+            "object-staff"
+          ]
         },
         {
           "id": "outdoor-leisure",
@@ -791,15 +1328,31 @@
           "termsBody": "До центрального галечного пляжа — 15–20 минут пешком (1 км) по прямой асфальтированной дороге.",
           "photos": [
             {
-              "src": "/assets/photos/territory-60sotok.jpg",
-              "alt": "Закрытая территория 60 соток в реликтовом сосновом бору Дивноморского"
+              "src": "/assets/photos/houses/50-exterior_4.webp",
+              "alt": "Деревянные качели и зона отдыха в реликтовом сосновом бору"
+            },
+            {
+              "src": "/assets/photos/houses/50-exterior_7.webp",
+              "alt": "Садовые качели в тени пицундских сосен"
+            },
+            {
+              "src": "/assets/photos/houses/90-exterior_12.webp",
+              "alt": "Гамак между высокими соснами на территории базы отдыха «Тотем»"
             }
           ],
           "metrics": [
-            { "value": "1 КМ", "label": "ДО ПЛЯЖА" },
-            { "value": "15–20 МИН", "label": "ПЕШКОМ" }
+            {
+              "value": "1 КМ",
+              "label": "ДО ПЛЯЖА"
+            },
+            {
+              "value": "15–20 МИН",
+              "label": "ПЕШКОМ"
+            }
           ],
-          "mapObjectIds": ["object-staff"]
+          "mapObjectIds": [
+            "object-staff"
+          ]
         }
       ]
     },
@@ -815,7 +1368,7 @@
           "title": "ЦЕНТРАЛЬНЫЙ ГАЛЕЧНЫЙ ПЛЯЖ",
           "description": "1.4 км по прямой дороге: набережная, кафе, рестораны и магазины.",
           "image": {
-            "src": "/assets/photos/nearby-beach.jpg",
+            "src": "/assets/photos/nearby-beach.webp",
             "alt": "Центральный галечный пляж в Дивноморском"
           },
           "badgeValue": "Море",
@@ -826,7 +1379,7 @@
           "title": "ЛЕСНЫЕ ТРОПЫ И ДЖИПИНГ",
           "description": "Выход в реликтовый сосновый лес прямо с базы; прогулки и джипинг в горы.",
           "image": {
-            "src": "/assets/photos/nearby-trails.jpg",
+            "src": "/assets/photos/nearby-trails.webp",
             "alt": "Лесные тропы в горах у Дивноморского"
           }
         },
@@ -835,7 +1388,7 @@
           "title": "ДЖАНХОТ И СКАЛА «ПАРУС»",
           "description": "Сосновые бухты, усадьба Короленко и скала «Парус» — 10–20 мин на авто.",
           "image": {
-            "src": "/assets/photos/nearby-dzhankhot.jpg",
+            "src": "/assets/photos/nearby-dzhankhot.webp",
             "alt": "Сосновые бухты Джанхота и скала Парус"
           }
         },
@@ -844,7 +1397,7 @@
           "title": "ЦЕНТР ГЕЛЕНДЖИКА",
           "description": "Набережная, Сафари-парк и «Золотая бухта» — 15 мин на авто или автобус № 102.",
           "image": {
-            "src": "/assets/photos/nearby-gelendzhik.jpg",
+            "src": "/assets/photos/nearby-gelendzhik.webp",
             "alt": "Набережная Геленджика и бухта"
           }
         }
@@ -878,7 +1431,7 @@
         "pagesLabel": "5 ЛИСТОВ",
         "fileUrl": "/documents/public-offer.pdf",
         "previewImage": {
-          "src": "/assets/photos/document-preview.jpg",
+          "src": "/assets/photos/document-preview.webp",
           "alt": "Превью договора публичной оферты базы отдыха «Тотем»"
         }
       },
@@ -889,7 +1442,7 @@
         "pagesLabel": "4 ЛИСТА",
         "fileUrl": "/documents/privacy-policy.pdf",
         "previewImage": {
-          "src": "/assets/photos/document-preview.jpg",
+          "src": "/assets/photos/document-preview.webp",
           "alt": "Превью политики обработки персональных данных базы отдыха «Тотем»"
         }
       },
@@ -900,7 +1453,7 @@
         "pagesLabel": "3 ЛИСТА",
         "fileUrl": "/documents/house-rules.pdf",
         "previewImage": {
-          "src": "/assets/photos/document-preview.jpg",
+          "src": "/assets/photos/document-preview.webp",
           "alt": "Превью правил проживания и пожарной безопасности базы отдыха «Тотем»"
         }
       },
@@ -911,7 +1464,7 @@
         "pagesLabel": "2 ЛИСТА",
         "fileUrl": "/documents/data-consent.pdf",
         "previewImage": {
-          "src": "/assets/photos/document-preview.jpg",
+          "src": "/assets/photos/document-preview.webp",
           "alt": "Превью согласия на обработку персональных данных базы отдыха «Тотем»"
         }
       }
@@ -944,7 +1497,9 @@
         "popupPrice": "ОТ 10 000 ₽ / НОЧЬ",
         "ctaLabel": "ПОДРОБНЕЕ",
         "ctaHref": "/domiki/domik-90/",
-        "mapObjectIds": ["object-cabin_90_flagship"]
+        "mapObjectIds": [
+          "object-cabin_90_flagship"
+        ]
       },
       {
         "id": "cabin-50",
@@ -957,7 +1512,11 @@
         "popupPrice": "ОТ 6 000 ₽ / НОЧЬ",
         "ctaLabel": "ПОДРОБНЕЕ",
         "ctaHref": "/domiki/domik-50/",
-        "mapObjectIds": ["object-cabin_50_1", "object-cabin_50_2", "object-cabin_50_3"]
+        "mapObjectIds": [
+          "object-cabin_50_1",
+          "object-cabin_50_2",
+          "object-cabin_50_3"
+        ]
       },
       {
         "id": "cabin-65",
@@ -970,7 +1529,9 @@
         "popupPrice": "ОТ 7 000 ₽ / НОЧЬ",
         "ctaLabel": "ПОДРОБНЕЕ",
         "ctaHref": "/domiki/domik-65/",
-        "mapObjectIds": ["object-cabin_65"]
+        "mapObjectIds": [
+          "object-cabin_65"
+        ]
       },
       {
         "id": "cabin-30",
@@ -983,7 +1544,11 @@
         "popupPrice": "ОТ 5 000 ₽ / НОЧЬ",
         "ctaLabel": "ПОДРОБНЕЕ",
         "ctaHref": "/domiki/domik-30/",
-        "mapObjectIds": ["object-cabin_30_1", "object-cabin_30_2", "object-cabin_30_3"]
+        "mapObjectIds": [
+          "object-cabin_30_1",
+          "object-cabin_30_2",
+          "object-cabin_30_3"
+        ]
       },
       {
         "id": "pool",
@@ -996,7 +1561,9 @@
         "popupPrice": "ВКЛЮЧЁН В ПРОЖИВАНИЕ",
         "ctaLabel": "ПОДРОБНЕЕ",
         "ctaHref": "/territory/#element-heated-pool",
-        "mapObjectIds": ["object-pool"]
+        "mapObjectIds": [
+          "object-pool"
+        ]
       },
       {
         "id": "banya",
@@ -1009,7 +1576,9 @@
         "popupPrice": "2 000 ₽ / ЧАС (ОТ 2 Ч)",
         "ctaLabel": "ПОДРОБНЕЕ",
         "ctaHref": "/territory/#element-wood-sauna",
-        "mapObjectIds": ["object-banya"]
+        "mapObjectIds": [
+          "object-banya"
+        ]
       },
       {
         "id": "parking",
@@ -1021,7 +1590,10 @@
         "popupSummary": "Две охраняемые парковки под видеонаблюдением 24/7 рядом с домиками 30 и 90 м².",
         "ctaLabel": "ПОДРОБНЕЕ",
         "ctaHref": "/territory/#element-parking-safety",
-        "mapObjectIds": ["object-parking_near_cabin_90", "object-parking_main"]
+        "mapObjectIds": [
+          "object-parking_near_cabin_90",
+          "object-parking_main"
+        ]
       },
       {
         "id": "staff",
@@ -1033,7 +1605,9 @@
         "popupSummary": "Закрытая территория 60 соток под видеонаблюдением. Дежурный администратор 24/7.",
         "ctaLabel": "ПОДРОБНЕЕ",
         "ctaHref": "/territory/#element-parking-safety",
-        "mapObjectIds": ["object-staff"]
+        "mapObjectIds": [
+          "object-staff"
+        ]
       }
     ],
     "pins": [
@@ -1041,126 +1615,252 @@
         "mapObjectId": "object-cabin_50_1",
         "label": "50",
         "coords": {
-          "desktop": { "cxPct": 18.35, "cyPct": 7.72 },
-          "tablet": { "cxPct": 20.73, "cyPct": 6.97 },
-          "mobile": { "cxPct": 21.54, "cyPct": 6.88 }
+          "desktop": {
+            "cxPct": 18.35,
+            "cyPct": 7.72
+          },
+          "tablet": {
+            "cxPct": 20.73,
+            "cyPct": 6.97
+          },
+          "mobile": {
+            "cxPct": 21.54,
+            "cyPct": 6.88
+          }
         }
       },
       {
         "mapObjectId": "object-cabin_90_flagship",
         "label": "90",
         "coords": {
-          "desktop": { "cxPct": 29.94, "cyPct": 7.72 },
-          "tablet": { "cxPct": 32.26, "cyPct": 6.97 },
-          "mobile": { "cxPct": 32.77, "cyPct": 6.88 }
+          "desktop": {
+            "cxPct": 29.94,
+            "cyPct": 7.72
+          },
+          "tablet": {
+            "cxPct": 32.26,
+            "cyPct": 6.97
+          },
+          "mobile": {
+            "cxPct": 32.77,
+            "cyPct": 6.88
+          }
         }
       },
       {
         "mapObjectId": "object-parking_near_cabin_90",
         "icon": "parking_included",
         "coords": {
-          "desktop": { "cxPct": 44.55, "cyPct": 24.19 },
-          "tablet": { "cxPct": 47.17, "cyPct": 19.08 },
-          "mobile": { "cxPct": 46.39, "cyPct": 18.71 }
+          "desktop": {
+            "cxPct": 44.55,
+            "cyPct": 24.19
+          },
+          "tablet": {
+            "cxPct": 47.17,
+            "cyPct": 19.08
+          },
+          "mobile": {
+            "cxPct": 46.39,
+            "cyPct": 18.71
+          }
         }
       },
       {
         "mapObjectId": "object-cabin_50_2",
         "label": "50",
         "coords": {
-          "desktop": { "cxPct": 15.17, "cyPct": 24.19 },
-          "tablet": { "cxPct": 17.55, "cyPct": 23.44 },
-          "mobile": { "cxPct": 18.36, "cyPct": 23.35 }
+          "desktop": {
+            "cxPct": 15.17,
+            "cyPct": 24.19
+          },
+          "tablet": {
+            "cxPct": 17.55,
+            "cyPct": 23.44
+          },
+          "mobile": {
+            "cxPct": 18.36,
+            "cyPct": 23.35
+          }
         }
       },
       {
         "mapObjectId": "object-cabin_65",
         "label": "65",
         "coords": {
-          "desktop": { "cxPct": 60.85, "cyPct": 26.25 },
-          "tablet": { "cxPct": 63.09, "cyPct": 25.5 },
-          "mobile": { "cxPct": 63.74, "cyPct": 25.41 }
+          "desktop": {
+            "cxPct": 60.85,
+            "cyPct": 26.25
+          },
+          "tablet": {
+            "cxPct": 63.09,
+            "cyPct": 25.5
+          },
+          "mobile": {
+            "cxPct": 63.74,
+            "cyPct": 25.41
+          }
         }
       },
       {
         "mapObjectId": "object-cabin_30_1",
         "label": "30",
         "coords": {
-          "desktop": { "cxPct": 75.86, "cyPct": 35.37 },
-          "tablet": { "cxPct": 78.22, "cyPct": 34.61 },
-          "mobile": { "cxPct": 79.09, "cyPct": 34.53 }
+          "desktop": {
+            "cxPct": 75.86,
+            "cyPct": 35.37
+          },
+          "tablet": {
+            "cxPct": 78.22,
+            "cyPct": 34.61
+          },
+          "mobile": {
+            "cxPct": 79.09,
+            "cyPct": 34.53
+          }
         }
       },
       {
         "mapObjectId": "object-cabin_50_3",
         "label": "50",
         "coords": {
-          "desktop": { "cxPct": 25.17, "cyPct": 36.84 },
-          "tablet": { "cxPct": 27.55, "cyPct": 36.08 },
-          "mobile": { "cxPct": 28.36, "cyPct": 36.0 }
+          "desktop": {
+            "cxPct": 25.17,
+            "cyPct": 36.84
+          },
+          "tablet": {
+            "cxPct": 27.55,
+            "cyPct": 36.08
+          },
+          "mobile": {
+            "cxPct": 28.36,
+            "cyPct": 36.0
+          }
         }
       },
       {
         "mapObjectId": "object-staff",
         "icon": "map_gear",
         "coords": {
-          "desktop": { "cxPct": 8.86, "cyPct": 44.49 },
-          "tablet": { "cxPct": 11.43, "cyPct": 44.34 },
-          "mobile": { "cxPct": 12.61, "cyPct": 44.72 }
+          "desktop": {
+            "cxPct": 8.86,
+            "cyPct": 44.49
+          },
+          "tablet": {
+            "cxPct": 11.43,
+            "cyPct": 44.34
+          },
+          "mobile": {
+            "cxPct": 12.61,
+            "cyPct": 44.72
+          }
         }
       },
       {
         "mapObjectId": "object-banya",
         "icon": "banya_steam",
         "coords": {
-          "desktop": { "cxPct": 56.59, "cyPct": 45.88 },
-          "tablet": { "cxPct": 59.19, "cyPct": 45.52 },
-          "mobile": { "cxPct": 60.26, "cyPct": 45.9 }
+          "desktop": {
+            "cxPct": 56.59,
+            "cyPct": 45.88
+          },
+          "tablet": {
+            "cxPct": 59.19,
+            "cyPct": 45.52
+          },
+          "mobile": {
+            "cxPct": 60.26,
+            "cyPct": 45.9
+          }
         }
       },
       {
         "mapObjectId": "object-pool",
         "icon": "pool_included",
         "coords": {
-          "desktop": { "cxPct": 45.68, "cyPct": 50.59 },
-          "tablet": { "cxPct": 46.46, "cyPct": 47.16 },
-          "mobile": { "cxPct": 44.44, "cyPct": 46.4 }
+          "desktop": {
+            "cxPct": 45.68,
+            "cyPct": 50.59
+          },
+          "tablet": {
+            "cxPct": 46.46,
+            "cyPct": 47.16
+          },
+          "mobile": {
+            "cxPct": 44.44,
+            "cyPct": 46.4
+          }
         }
       },
       {
         "mapObjectId": "object-cabin_30_2",
         "label": "30",
         "coords": {
-          "desktop": { "cxPct": 67.45, "cyPct": 50.96 },
-          "tablet": { "cxPct": 69.81, "cyPct": 50.2 },
-          "mobile": { "cxPct": 70.68, "cyPct": 50.12 }
+          "desktop": {
+            "cxPct": 67.45,
+            "cyPct": 50.96
+          },
+          "tablet": {
+            "cxPct": 69.81,
+            "cyPct": 50.2
+          },
+          "mobile": {
+            "cxPct": 70.68,
+            "cyPct": 50.12
+          }
         }
       },
       {
         "mapObjectId": "object-parking_main",
         "icon": "parking_included",
         "coords": {
-          "desktop": { "cxPct": 82.5, "cyPct": 60.81 },
-          "tablet": { "cxPct": 85.85, "cyPct": 56.01 },
-          "mobile": { "cxPct": 86.67, "cyPct": 56.12 }
+          "desktop": {
+            "cxPct": 82.5,
+            "cyPct": 60.81
+          },
+          "tablet": {
+            "cxPct": 85.85,
+            "cyPct": 56.01
+          },
+          "mobile": {
+            "cxPct": 86.67,
+            "cyPct": 56.12
+          }
         }
       },
       {
         "mapObjectId": "object-cabin_30_3",
         "label": "30",
         "coords": {
-          "desktop": { "cxPct": 71.77, "cyPct": 69.49 },
-          "tablet": { "cxPct": 74.13, "cyPct": 68.73 },
-          "mobile": { "cxPct": 75.0, "cyPct": 68.64 }
+          "desktop": {
+            "cxPct": 71.77,
+            "cyPct": 69.49
+          },
+          "tablet": {
+            "cxPct": 74.13,
+            "cyPct": 68.73
+          },
+          "mobile": {
+            "cxPct": 75.0,
+            "cyPct": 68.64
+          }
         }
       },
       {
         "mapObjectId": "marker-entry",
         "icon": "map_entry",
         "coords": {
-          "desktop": { "cxPct": 77.19, "cyPct": 93.27 },
-          "tablet": { "cxPct": 77.18, "cyPct": 93.17 },
-          "mobile": { "cxPct": 71.33, "cyPct": 85.43 }
+          "desktop": {
+            "cxPct": 77.19,
+            "cyPct": 93.27
+          },
+          "tablet": {
+            "cxPct": 77.18,
+            "cyPct": 93.17
+          },
+          "mobile": {
+            "cxPct": 71.33,
+            "cyPct": 85.43
+          }
         }
       }
     ]

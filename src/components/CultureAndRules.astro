@@ -7,12 +7,18 @@ import { phpBind } from '../lib/php-bridge';
 
 const { cultureAndRules } = defaultContent;
 const bgImg = phpBind('cultureAndRules.backgroundImage.src', cultureAndRules.backgroundImage.src, 'url');
+const bgImgMobile = cultureAndRules.backgroundImageMobile
+  ? phpBind('cultureAndRules.backgroundImageMobile.src', cultureAndRules.backgroundImageMobile.src, 'url')
+  : bgImg;
 const bgAlt = phpBind('cultureAndRules.backgroundImage.alt', cultureAndRules.backgroundImage.alt, 'attr');
 ---
 
 <section id="rules" class="rules-section">
   <div class="rules-section__bg" aria-hidden="true">
-    <img src={bgImg} alt={bgAlt} decoding="async" />
+    <picture>
+      <source media="(max-width: 639px)" srcset={bgImgMobile} />
+      <img src={bgImg} alt={bgAlt} loading="lazy" decoding="async" />
+    </picture>
     <div class="rules-section__scrim"></div>
   </div>
 
@@ -73,18 +79,24 @@ const bgAlt = phpBind('cultureAndRules.backgroundImage.alt', cultureAndRules.bac
     padding: 9.6rem var(--container-px);
     overflow: hidden;
     isolation: isolate;
+    background-color: var(--totem-spruce);
   }
 
   .rules-section__bg {
     position: absolute;
-    inset: 0;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
     z-index: 0;
     pointer-events: none;
   }
 
+  .rules-section__bg picture,
   .rules-section__bg img {
+    display: block;
     width: 100%;
     height: 100%;
+    max-width: none;
     object-fit: cover;
   }
 
@@ -139,7 +151,7 @@ const bgAlt = phpBind('cultureAndRules.backgroundImage.alt', cultureAndRules.bac
     text-align: left;
   }
 
-  .info-plate__icon {
+  .info-plate__header :global(.info-plate__icon) {
     width: 2.8rem;
     height: 2.8rem;
     flex-shrink: 0;
@@ -155,14 +167,14 @@ const bgAlt = phpBind('cultureAndRules.backgroundImage.alt', cultureAndRules.bac
     text-transform: uppercase;
   }
 
-  .info-plate__chevron {
+  .info-plate__header :global(.info-plate__chevron) {
     width: 1.6rem;
     height: 1.6rem;
     flex-shrink: 0;
     transition: transform 280ms var(--ease-out-expo);
   }
 
-  .info-plate.is-open .info-plate__chevron {
+  .info-plate.is-open .info-plate__header :global(.info-plate__chevron) {
     transform: rotate(180deg);
   }
 
@@ -196,12 +208,12 @@ const bgAlt = phpBind('cultureAndRules.backgroundImage.alt', cultureAndRules.bac
       width: auto;
     }
 
-    .info-plate__icon {
+    .info-plate__header :global(.info-plate__icon) {
       width: 3.2rem;
       height: 3.2rem;
     }
 
-    .info-plate__chevron {
+    .info-plate__header :global(.info-plate__chevron) {
       width: 1.8rem;
       height: 1.8rem;
     }
@@ -234,12 +246,12 @@ const bgAlt = phpBind('cultureAndRules.backgroundImage.alt', cultureAndRules.bac
       padding: 2.4rem;
     }
 
-    .info-plate__icon {
+    .info-plate__header :global(.info-plate__icon) {
       width: 3.6rem;
       height: 3.6rem;
     }
 
-    .info-plate__chevron {
+    .info-plate__header :global(.info-plate__chevron) {
       width: 2rem;
       height: 2rem;
     }

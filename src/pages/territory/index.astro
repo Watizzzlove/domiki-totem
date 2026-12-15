@@ -9,7 +9,7 @@ import TerritoryMap from '../../components/TerritoryMap.astro';
 import Footer from '../../components/Footer.astro';
 import { defaultContent } from '../../lib/content';
 
-const { seo } = defaultContent.territoryPage;
+const { seo, hero } = defaultContent.territoryPage;
 ---
 
 <BaseLayout
@@ -18,6 +18,7 @@ const { seo } = defaultContent.territoryPage;
   description={seo.description}
   ogTitle={seo.ogTitle}
   ogDescription={seo.ogDescription}
+  heroPreload={hero.illustration.src}
   canonicalPath="/territory/"
   titleBind="territoryPage.seo.title"
   descriptionBind="territoryPage.seo.description"

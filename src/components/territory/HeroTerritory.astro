@@ -39,7 +39,8 @@ const heroAlt = phpBind('territoryPage.hero.illustration.alt', hero.illustration
       alt={heroAlt}
       class="hero-territory__cottage"
       fetchpriority="high"
-      decoding="sync"
+      loading="eager"
+      decoding="async"
     />
   </div>
 </section>

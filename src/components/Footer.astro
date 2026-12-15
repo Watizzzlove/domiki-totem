@@ -58,7 +58,7 @@ const footerLinks = site.footerLinks.map((link, idx) => {
     <div class="site-footer__info">
       <div class="site-footer__brand-row">
         <a href={withBase('/')} class="site-footer__logo" aria-label="База отдыха ТОТЕМ">
-          <img src={withBase('/assets/brand/logo-dark.svg')} alt="Логотип ТОТЕМ" width="146" height="124" />
+          <img src={withBase('/assets/brand/logo-dark.svg')} alt="Логотип ТОТЕМ" width="146" height="124" loading="lazy" decoding="async" />
         </a>
 
         <div class="site-footer__contacts">
@@ -98,6 +98,7 @@ const footerLinks = site.footerLinks.map((link, idx) => {
         class="site-footer__decor-pine"
         width="225"
         height="150"
+        loading="lazy"
         decoding="async"
       />
     </div>
@@ -123,6 +124,8 @@ const footerLinks = site.footerLinks.map((link, idx) => {
             alt="KUPTSOFT ATELIER"
             width="33"
             height="31"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>
@@ -289,7 +292,8 @@ const footerLinks = site.footerLinks.map((link, idx) => {
     bottom: 0;
     left: 50%;
     transform: translate3d(-50%, 0, 0);
-    max-width: 144rem;
+    width: 100%;
+    max-width: 1900px;
     visibility: hidden;
     pointer-events: none;
   }

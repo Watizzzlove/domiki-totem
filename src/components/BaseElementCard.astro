@@ -49,6 +49,7 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
               src={bindPrefix ? phpBind(`${bindPrefix}.photos.${pIdx}.src`, photo.src, 'url') : photo.src}
               alt={bindPrefix ? phpBind(`${bindPrefix}.photos.${pIdx}.alt`, photo.alt, 'attr') : photo.alt}
               class="base-el__img"
+              loading="lazy"
               decoding="async"
             />
           </div>
@@ -210,15 +211,20 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
   }
 
   .base-el__slide {
+    position: relative;
     flex: 0 0 100%;
     width: 100%;
     height: 100%;
     scroll-snap-align: start;
+    overflow: hidden;
   }
 
   .base-el__img {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    max-width: none;
     object-fit: cover;
   }
 
@@ -275,16 +281,18 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
     }
   }
 
-  .base-el__arrow-icon {
-    width: 2rem;
-    height: 2rem;
+  .base-el__arrow :global(.base-el__arrow-icon) {
+    width: 1.6rem;
+    height: 1.6rem;
+    display: block;
+    object-fit: contain;
   }
 
-  .base-el__arrow-icon--prev {
+  .base-el__arrow :global(.base-el__arrow-icon--prev) {
     transform: rotate(90deg);
   }
 
-  .base-el__arrow-icon--next {
+  .base-el__arrow :global(.base-el__arrow-icon--next) {
     transform: rotate(-90deg);
   }
 
@@ -405,7 +413,7 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
     gap: 1.2rem;
   }
 
-  .base-el__terms-icon {
+  .base-el__terms-head :global(.base-el__terms-icon) {
     width: 2.4rem;
     height: 2.4rem;
     flex-shrink: 0;
@@ -445,7 +453,7 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
     gap: 1.2rem;
   }
 
-  .base-el__feature-icon {
+  .base-el__feature :global(.base-el__feature-icon) {
     width: 2.8rem;
     height: 2.8rem;
     flex-shrink: 0;
@@ -504,7 +512,7 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
       padding: 1.2rem;
     }
 
-    .base-el__feature-icon {
+    .base-el__feature :global(.base-el__feature-icon) {
       width: 3rem;
       height: 3rem;
     }
@@ -547,7 +555,7 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
       gap: 1.2rem;
     }
 
-    .base-el__terms-icon {
+    .base-el__terms-head :global(.base-el__terms-icon) {
       width: 2.8rem;
       height: 2.8rem;
     }
@@ -560,7 +568,7 @@ const hasMetrics = theme === 'dark' && metrics.length > 0;
       gap: 1.6rem;
     }
 
-    .base-el__feature-icon {
+    .base-el__feature :global(.base-el__feature-icon) {
       width: 3.6rem;
       height: 3.6rem;
     }

@@ -28,7 +28,8 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
       alt={heroAlt}
       class="hero-home__img"
       fetchpriority="high"
-      decoding="sync"
+      loading="eager"
+      decoding="async"
     />
     <div class="hero-home__scrim"></div>
   </div>
@@ -86,11 +87,14 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
     padding-bottom: 3.2rem;
     overflow: visible;
     z-index: 10;
+    background-color: var(--totem-spruce);
   }
 
   .hero-home__bg {
     position: absolute;
-    inset: 0;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
     z-index: 0;
     overflow: hidden;
   }
@@ -98,6 +102,7 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
   .hero-home__img {
     width: 100%;
     height: 100%;
+    max-width: none;
     object-fit: cover;
     object-position: center bottom;
     pointer-events: none;
@@ -172,7 +177,7 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
     }
   }
 
-  .yandex-rating__logo {
+  .yandex-rating :global(.yandex-rating__logo) {
     width: 2.2rem;
     height: 2.2rem;
     flex-shrink: 0;
@@ -199,7 +204,7 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
     gap: 0.3rem;
   }
 
-  .yandex-rating__star {
+  .yandex-rating__stars :global(.yandex-rating__star) {
     width: 1.5rem;
     height: 1.5rem;
   }
@@ -232,12 +237,12 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
       gap: 3.2rem;
     }
 
-    .yandex-rating__logo {
+    .yandex-rating :global(.yandex-rating__logo) {
       width: 2.4rem;
       height: 2.4rem;
     }
 
-    .yandex-rating__star {
+    .yandex-rating__stars :global(.yandex-rating__star) {
       width: 1.7rem;
       height: 1.7rem;
     }
@@ -272,7 +277,7 @@ const mapsUrl = phpBind('site.yandex.mapsPlaceUrl', yandex.mapsPlaceUrl, 'url');
       padding: 0.75rem 0.9rem;
     }
 
-    .yandex-rating__star {
+    .yandex-rating__stars :global(.yandex-rating__star) {
       width: 1.76rem;
       height: 1.76rem;
     }

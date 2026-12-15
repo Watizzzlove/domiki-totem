@@ -1,0 +1,114 @@
+---
+export interface Props {
+  class?: string;
+}
+
+const { class: extraClass = '' } = Astro.props;
+---
+
+<div class:list={['progressive-blur', extraClass]} aria-hidden="true">
+  <span class="progressive-blur__layer progressive-blur__layer--1"></span>
+  <span class="progressive-blur__layer progressive-blur__layer--2"></span>
+  <span class="progressive-blur__layer progressive-blur__layer--3"></span>
+  <span class="progressive-blur__layer progressive-blur__layer--4"></span>
+</div>
+
+<style>
+  .progressive-blur {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    overflow: hidden;
+  }
+
+  .progressive-blur__layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background: var(--totem-blur-transparent);
+  }
+
+  .progressive-blur__layer--1 {
+    height: 100%;
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.85) 52%,
+      rgba(0, 0, 0, 0.28) 80%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.85) 52%,
+      rgba(0, 0, 0, 0.28) 80%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .progressive-blur__layer--2 {
+    height: 82%;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.82) 44%,
+      rgba(0, 0, 0, 0.24) 76%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.82) 44%,
+      rgba(0, 0, 0, 0.24) 76%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .progressive-blur__layer--3 {
+    height: 62%;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.78) 40%,
+      rgba(0, 0, 0, 0.2) 74%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.78) 40%,
+      rgba(0, 0, 0, 0.2) 74%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .progressive-blur__layer--4 {
+    height: 42%;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.72) 38%,
+      rgba(0, 0, 0, 0.16) 72%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.72) 38%,
+      rgba(0, 0, 0, 0.16) 72%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+</style>

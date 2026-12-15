@@ -17,6 +17,8 @@ const rotDesktop = +(norm * 4).toFixed(2); // -6, -2, +2, +6 deg
 const rotTablet = +(norm * 3.33).toFixed(2); // -5, -1.67, +1.67, +5 deg
 const yDesktop = Math.round(Math.abs(norm) > 1 ? 14 : 0);
 const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
+const imgSrc = phpBind(`informationPage.documents.${index}.previewImage.src`, doc.previewImage.src, 'url');
+const imgAlt = phpBind(`informationPage.documents.${index}.previewImage.alt`, doc.previewImage.alt, 'attr');
 ---
 
 <a
@@ -30,22 +32,44 @@ const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
   style={`--fan-rot-d: ${rotDesktop}deg; --fan-rot-t: ${rotTablet}deg; --fan-y-d: ${yDesktop}px; --fan-y-t: ${yTablet}px; --fan-norm: ${norm};`}
 >
   <img
-    src={phpBind(`informationPage.documents.${index}.previewImage.src`, doc.previewImage.src, 'url')}
-    alt={phpBind(`informationPage.documents.${index}.previewImage.alt`, doc.previewImage.alt, 'attr')}
+    src={imgSrc}
+    alt={imgAlt}
     class="doc-card__bg"
+    loading="lazy"
+    decoding="async"
+  />
+  <!-- Rotation-safe optical progressive blur (zero Chromium rotated backdrop-filter seam in default, dimmed, and hover states) -->
+  <img
+    src={imgSrc}
+    alt=""
+    aria-hidden="true"
+    class="doc-card__bg-blur doc-card__bg-blur--soft"
+    loading="lazy"
+    decoding="async"
+  />
+  <img
+    src={imgSrc}
+    alt=""
+    aria-hidden="true"
+    class="doc-card__bg-blur doc-card__bg-blur--deep"
+    loading="lazy"
     decoding="async"
   />
   <div class="doc-card__gradient" aria-hidden="true"></div>
   <div class="doc-card__dimmer" aria-hidden="true"></div>
 
-  <div class="doc-card__content glass-progressive-16">
+  <div class="doc-card__content">
     <h3 class="doc-card__title" set:html={phpBind(`informationPage.documents.${index}.title`, doc.title)} />
     <p class="doc-card__meta" set:html={phpBind(`informationPage.documents.${index}.meta`, doc.meta)} />
     <div class="doc-card__footer">
       <span class="doc-card__pages" set:html={phpBind(`informationPage.documents.${index}.pagesLabel`, doc.pagesLabel)} />
       <span class="doc-card__btn" aria-hidden="true">
-        <Icon name="arrow_curved" theme="light" size={22} class="doc-card__arrow doc-card__arrow--curved" />
-        <Icon name="arrow_straight" theme="dark" size={22} class="doc-card__arrow doc-card__arrow--straight" />
+        <span class="doc-card__arrow-wrap doc-card__arrow-wrap--curved">
+          <Icon name="arrow_curved" theme="light" size={22} class="doc-card__arrow" />
+        </span>
+        <span class="doc-card__arrow-wrap doc-card__arrow-wrap--straight">
+          <Icon name="arrow_straight" theme="dark" size={22} class="doc-card__arrow" />
+        </span>
       </span>
     </div>
   </div>
@@ -70,24 +94,83 @@ const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
       transform 350ms var(--ease-out-expo),
       box-shadow 350ms ease,
       opacity 250ms ease;
-    will-change: transform;
   }
 
   .doc-card__bg {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    max-width: none;
     object-fit: cover;
     z-index: 0;
+  }
+
+  .doc-card__bg-blur {
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    max-width: none;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 1;
+    transform: scale(1.06);
+    transform-origin: center bottom;
+  }
+
+  .doc-card__bg-blur--soft {
+    filter: blur(4px);
+    mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.9) 34%,
+      rgba(0, 0, 0, 0.42) 56%,
+      rgba(0, 0, 0, 0.08) 72%,
+      rgba(0, 0, 0, 0) 84%
+    );
+    -webkit-mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.9) 34%,
+      rgba(0, 0, 0, 0.42) 56%,
+      rgba(0, 0, 0, 0.08) 72%,
+      rgba(0, 0, 0, 0) 84%
+    );
+  }
+
+  .doc-card__bg-blur--deep {
+    filter: blur(14px);
+    mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.85) 22%,
+      rgba(0, 0, 0, 0.35) 42%,
+      rgba(0, 0, 0, 0.06) 56%,
+      rgba(0, 0, 0, 0) 68%
+    );
+    -webkit-mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.85) 22%,
+      rgba(0, 0, 0, 0.35) 42%,
+      rgba(0, 0, 0, 0.06) 56%,
+      rgba(0, 0, 0, 0) 68%
+    );
   }
 
   .doc-card__gradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(47, 74, 58, 0.01) 0%, #2f4a3a 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(47, 74, 58, 0.01) 0%,
+      rgba(47, 74, 58, 0.22) 38%,
+      rgba(47, 74, 58, 0.72) 68%,
+      #2f4a3a 100%
+    );
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
   }
 
   .doc-card__dimmer {
@@ -96,7 +179,7 @@ const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
     background-color: var(--totem-blur-img-darker);
     opacity: 0;
     pointer-events: none;
-    z-index: 2;
+    z-index: 3;
     transition: opacity 250ms ease;
   }
 
@@ -106,7 +189,7 @@ const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
 
   .doc-card__content {
     position: relative;
-    z-index: 3;
+    z-index: 4;
     width: 100%;
     padding: 1.6rem;
     display: flex;
@@ -160,12 +243,22 @@ const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
     transition: background-color 250ms ease, border-color 250ms ease;
   }
 
-  .doc-card__arrow {
+  .doc-card__arrow-wrap {
     width: 2rem;
     height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .doc-card__arrow--straight {
+  .doc-card__arrow-wrap :global(.doc-card__arrow) {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  .doc-card__arrow-wrap--straight {
     display: none;
   }
 
@@ -174,12 +267,12 @@ const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
     border-color: var(--totem-white);
   }
 
-  .doc-card.is-focused .doc-card__arrow--curved {
+  .doc-card.is-focused .doc-card__arrow-wrap--curved {
     display: none;
   }
 
-  .doc-card.is-focused .doc-card__arrow--straight {
-    display: block;
+  .doc-card.is-focused .doc-card__arrow-wrap--straight {
+    display: inline-flex;
   }
 
   /* Tablet >= 640px — Fan layout */
@@ -208,7 +301,7 @@ const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
       height: 3.2rem;
     }
 
-    .doc-card__arrow {
+    .doc-card__arrow-wrap {
       width: 1.8rem;
       height: 1.8rem;
     }
@@ -239,7 +332,7 @@ const yTablet = Math.round(Math.abs(norm) > 1 ? 12 : 0);
       height: 4rem;
     }
 
-    .doc-card__arrow {
+    .doc-card__arrow-wrap {
       width: 2.2rem;
       height: 2.2rem;
     }

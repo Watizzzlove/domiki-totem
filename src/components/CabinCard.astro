@@ -17,11 +17,16 @@ const detailHref = withBase(`/domiki/${cabin.slug}/`);
 const specsJoined = cabin.specsParts.join('  /  ');
 ---
 
-<article class:list={['cabin-card totem-card-interactive', { 'cabin-card--compact-glass': compactGlass }, extraClass]}>
+<a
+  href={detailHref}
+  class:list={['cabin-card totem-card-interactive', { 'cabin-card--compact-glass': compactGlass }, extraClass]}
+  aria-label={`${cabin.cardTitle} — ${cabin.priceLabel}. Подробнее`}
+>
   <img
     src={phpBind(`cabins.${cabinIdx}.cardImage.src`, cabin.cardImage.src, 'url')}
     alt={phpBind(`cabins.${cabinIdx}.cardImage.alt`, cabin.cardImage.alt, 'attr')}
     class="cabin-card__bg totem-photo-zoom"
+    loading="lazy"
     decoding="async"
   />
   <div class="cabin-card__scrim" aria-hidden="true"></div>
@@ -38,12 +43,12 @@ const specsJoined = cabin.specsParts.join('  /  ');
         variant="light"
         label={booking.labels.detailsButton}
         bindPath="booking.labels.detailsButton"
-        href={detailHref}
+        asSpan={true}
         class="cabin-card__btn"
       />
     </div>
   </div>
-</article>
+</a>
 
 <style>
   .cabin-card {
@@ -58,13 +63,15 @@ const specsJoined = cabin.specsParts.join('  /  ');
     overflow: hidden;
     isolation: isolate;
     background-color: var(--totem-coniferous);
+    cursor: pointer;
   }
 
   .cabin-card__bg {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    max-width: none;
     object-fit: cover;
     z-index: 0;
   }

@@ -13,6 +13,7 @@ export interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  heroPreload?: string;
   canonicalPath: string;
   titleBind?: string;
   descriptionBind?: string;
@@ -27,6 +28,7 @@ const {
   ogTitle = title,
   ogDescription = description,
   ogImage = defaultContent.homePage.hero.backgroundImage.src,
+  heroPreload,
   canonicalPath,
   titleBind,
   descriptionBind,
@@ -109,6 +111,7 @@ const dynamicFaqLd = isPhpBuild()
     <link rel="icon" type="image/svg+xml" href={withBase('/assets/brand/logo-dark.svg')} />
     <link rel="preload" href={withBase('/fonts/futura-pt-book.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={withBase('/fonts/futura-pt-light.woff2')} as="font" type="font/woff2" crossorigin />
+    {heroPreload && <link rel="preload" as="image" href={heroPreload} fetchpriority="high" />}
 
     {jsonLdEnabledStart && <Fragment set:html={jsonLdEnabledStart} />}
     <script type="application/ld+json" set:html={dynamicLodgingLd} />
@@ -131,6 +134,7 @@ const dynamicFaqLd = isPhpBuild()
       import { initCarousels } from '../scripts/carousel';
       import { initPhotoSliders } from '../scripts/photo-slider';
       import { initDocumentsFan } from '../scripts/documents-fan';
+      import { initReveal } from '../scripts/reveal';
 
       const boot = () => {
         initSmoothScroll();
@@ -141,6 +145,7 @@ const dynamicFaqLd = isPhpBuild()
         initCarousels();
         initPhotoSliders();
         initDocumentsFan();
+        initReveal();
       };
 
       if (document.readyState === 'loading') {

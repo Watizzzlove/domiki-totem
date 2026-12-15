@@ -90,7 +90,7 @@ function pinVars(pin: (typeof pins)[number]): string {
           {mapRoadsLayer.sprites.map((sp) => (
             <div class="map-sprite-box" style={toCssStyle(sp.boxStyle)}>
               <div class="map-sprite-inner" style={toCssStyle(sp.innerStyle)}>
-                <img src={withBase(sp.src)} alt="" decoding="async" />
+                <img src={withBase(sp.src)} alt="" loading="lazy" decoding="async" />
               </div>
             </div>
           ))}
@@ -114,7 +114,7 @@ function pinVars(pin: (typeof pins)[number]): string {
                 {obj.sprites.map((sp) => (
                   <span class="map-sprite-box" style={toCssStyle(sp.boxStyle)}>
                     <span class="map-sprite-inner" style={toCssStyle(sp.innerStyle)}>
-                      <img src={withBase(sp.src)} alt="" decoding="async" />
+                      <img src={withBase(sp.src)} alt="" loading="lazy" decoding="async" />
                     </span>
                   </span>
                 ))}
@@ -138,10 +138,7 @@ function pinVars(pin: (typeof pins)[number]): string {
               aria-pressed="false"
             >
               {pin.icon ? (
-                <>
-                  <Icon name={pin.icon} theme="light" size={20} class="map-pin__icon map-pin__icon--light" />
-                  <Icon name={pin.icon} theme="dark" size={20} class="map-pin__icon map-pin__icon--dark" />
-                </>
+                <Icon name={pin.icon} theme="light" size={18} class="map-pin__icon" />
               ) : (
                 <span class="map-pin__label">{pin.label}</span>
               )}
@@ -171,7 +168,14 @@ function pinVars(pin: (typeof pins)[number]): string {
           <p class="map-popup__price" data-map-popup-price hidden></p>
           <a href={withBase('/')} class="map-popup__action" data-map-popup-action hidden>
             <span data-map-popup-action-label>ПОДРОБНЕЕ</span>
-            <span class="map-popup__arrow" aria-hidden="true">→</span>
+            <span class="map-popup__arrow" aria-hidden="true">
+              <span class="map-popup__arrow-layer map-popup__arrow-layer--dark">
+                <Icon name="arrow_straight" theme="dark" size={18} class="map-popup__arrow-svg" />
+              </span>
+              <span class="map-popup__arrow-layer map-popup__arrow-layer--light">
+                <Icon name="arrow_straight" theme="light" size={18} class="map-popup__arrow-svg" />
+              </span>
+            </span>
           </a>
         </div>
       </div>
@@ -256,11 +260,12 @@ function pinVars(pin: (typeof pins)[number]): string {
     transition: background-color 220ms ease, border-color 220ms ease;
   }
 
-  .map-marker-badge__img {
-    width: 1.8rem;
-    height: 1.8rem;
+  .map-marker-badge :global(.map-marker-badge__img) {
+    width: 1.4rem;
+    height: 1.4rem;
     object-fit: contain;
     flex-shrink: 0;
+    transition: filter 200ms ease;
   }
 
   .map-legend__item.is-hovered .map-marker-badge {
@@ -269,9 +274,13 @@ function pinVars(pin: (typeof pins)[number]): string {
   }
 
   .map-legend__item.is-active .map-marker-badge {
-    background-color: var(--totem-beige-brand);
-    border-color: var(--totem-beige-brand);
-    color: var(--totem-white);
+    background-color: var(--totem-white);
+    border-color: var(--totem-white);
+    color: var(--totem-coniferous);
+  }
+
+  .map-legend__item.is-active .map-marker-badge :global(.map-marker-badge__img) {
+    filter: brightness(0) saturate(100%) invert(24%) sepia(17%) saturate(750%) hue-rotate(96deg) brightness(94%) contrast(92%);
   }
 
   .map-legend__content {
@@ -409,14 +418,12 @@ function pinVars(pin: (typeof pins)[number]): string {
       filter 220ms ease;
   }
 
-  .map-pin__icon {
-    width: 1.5rem;
-    height: 1.5rem;
+  .map-pin :global(.map-pin__icon) {
+    width: 1.4rem;
+    height: 1.4rem;
     object-fit: contain;
-  }
-
-  .map-pin__icon--dark {
-    display: none;
+    display: block;
+    transition: filter 200ms ease;
   }
 
   .map-pin.is-hovered {
@@ -436,12 +443,8 @@ function pinVars(pin: (typeof pins)[number]): string {
     z-index: 12;
   }
 
-  .map-pin.is-active .map-pin__icon--light {
-    display: none;
-  }
-
-  .map-pin.is-active .map-pin__icon--dark {
-    display: block;
+  .map-pin.is-active :global(.map-pin__icon) {
+    filter: brightness(0) saturate(100%) invert(11%) sepia(24%) saturate(850%) hue-rotate(96deg) brightness(94%) contrast(94%);
   }
 
   /* 14th Pin: Entry Badge */
@@ -461,9 +464,10 @@ function pinVars(pin: (typeof pins)[number]): string {
     pointer-events: none;
   }
 
-  .map-entry-badge__icon {
+  .map-entry-badge :global(.map-entry-badge__icon) {
     width: 1.4rem;
     height: 1.4rem;
+    display: block;
   }
 
   .map-entry-badge span {
@@ -568,8 +572,32 @@ function pinVars(pin: (typeof pins)[number]): string {
   }
 
   .map-popup__arrow {
-    font-size: var(--fs-label-lg);
-    line-height: 1;
+    position: relative;
+    width: 1.4rem;
+    height: 1.4rem;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .map-popup__arrow-layer {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 200ms ease;
+  }
+
+  .map-popup__arrow-layer--light {
+    opacity: 0;
+  }
+
+  .map-popup__arrow :global(.map-popup__arrow-svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -577,6 +605,14 @@ function pinVars(pin: (typeof pins)[number]): string {
       background-color: var(--totem-moss);
       border-color: var(--totem-moss);
       color: var(--totem-white);
+    }
+
+    .map-popup__action:hover .map-popup__arrow-layer--dark {
+      opacity: 0;
+    }
+
+    .map-popup__action:hover .map-popup__arrow-layer--light {
+      opacity: 1;
     }
   }
 
@@ -611,6 +647,11 @@ function pinVars(pin: (typeof pins)[number]): string {
       min-width: 0;
     }
 
+    .map-marker-badge :global(.map-marker-badge__img) {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
     .map-pin {
       left: var(--cx-t);
       top: var(--cy-t);
@@ -618,9 +659,9 @@ function pinVars(pin: (typeof pins)[number]): string {
       height: 2.8rem;
     }
 
-    .map-pin__icon {
-      width: 1.7rem;
-      height: 1.7rem;
+    .map-pin :global(.map-pin__icon) {
+      width: 1.5rem;
+      height: 1.5rem;
     }
 
     .map-entry-badge {
@@ -629,9 +670,14 @@ function pinVars(pin: (typeof pins)[number]): string {
       padding: 0.4rem 1.1rem;
     }
 
-    .map-entry-badge__icon {
-      width: 1.8rem;
-      height: 1.8rem;
+    .map-entry-badge :global(.map-entry-badge__icon) {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+
+    .map-popup__arrow {
+      width: 1.6rem;
+      height: 1.6rem;
     }
 
     .map-popup {
@@ -688,6 +734,7 @@ function pinVars(pin: (typeof pins)[number]): string {
 
     .map-legend__item.is-active {
       background-color: var(--totem-moss);
+      gap: 1.6rem;
     }
 
     .map-legend__item.is-active .map-legend__selected {
@@ -699,22 +746,22 @@ function pinVars(pin: (typeof pins)[number]): string {
       height: 3.3rem;
     }
 
-    .map-marker-badge__img {
-      width: 2.2rem;
-      height: 2.2rem;
+    .map-marker-badge :global(.map-marker-badge__img) {
+      width: 1.8rem;
+      height: 1.8rem;
     }
 
     .map-pin {
       left: var(--cx-d);
       top: var(--cy-d);
-      width: 3.4rem;
-      height: 3.4rem;
+      width: 3.3rem;
+      height: 3.3rem;
       font-size: var(--fs-label-sm);
     }
 
-    .map-pin__icon {
-      width: 2.1rem;
-      height: 2.1rem;
+    .map-pin :global(.map-pin__icon) {
+      width: 1.8rem;
+      height: 1.8rem;
     }
 
     .map-entry-badge {
@@ -723,9 +770,14 @@ function pinVars(pin: (typeof pins)[number]): string {
       padding: 0.4rem 1.2rem;
     }
 
-    .map-entry-badge__icon {
-      width: 2rem;
-      height: 2rem;
+    .map-entry-badge :global(.map-entry-badge__icon) {
+      width: 1.8rem;
+      height: 1.8rem;
+    }
+
+    .map-popup__arrow {
+      width: 1.8rem;
+      height: 1.8rem;
     }
 
     .map-popup {

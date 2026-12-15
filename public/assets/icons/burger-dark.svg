@@ -1,5 +1,5 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="icon">
-<path id="contour_01" d="M24 11.5C24.5523 11.5 25 11.0523 25 10.5C25 9.94771 24.5523 9.5 24 9.5H6C5.44772 9.5 5 9.94771 5 10.5C5 11.0523 5.44772 11.5 6 11.5H24ZM24 19.5C24.5523 19.5 25 19.0523 25 18.5C25 17.9477 24.5523 17.5 24 17.5H6C5.44772 17.5 5 17.9477 5 18.5C5 19.0523 5.44772 19.5 6 19.5H24Z" fill="#2F4A3A"/>
+<path id="contour_01" d="M44.7 30.9C45.9703 30.9 47 31.9297 47 33.2C47 34.4703 45.9703 35.5 44.7 35.5H3.3C2.02974 35.5 1 34.4703 1 33.2C1 31.9297 2.02974 30.9 3.3 30.9H44.7ZM44.7 12.5C45.9703 12.5 47 13.5297 47 14.8C47 16.0703 45.9703 17.1 44.7 17.1H3.3C2.02974 17.1 1 16.0703 1 14.8C1 13.5297 2.02974 12.5 3.3 12.5H44.7Z" fill="#19271E"/>
 </g>
 </svg>

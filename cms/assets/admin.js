@@ -1,4 +1,5 @@
 import { attachEditor } from './editor.js';
+import { keep, recover, forget } from './recovery.js';
 
 const $ = (selector) => document.querySelector(selector);
 const frame = $('#site'),
@@ -6,6 +7,10 @@ const frame = $('#site'),
   fields = $('#fields'),
   form = $('#form');
 const narrow = matchMedia('(max-width:980px)');
+const panel = new URL('./', location.href);
+const timeout = Number($('meta[name=idle-timeout]').content);
+const expiredMessage = 'Сессия истекла. Войдите снова';
+let leaving = false, probing = false, idleTimer, editor, restored;
 const icons = {
   panel: 'M3 5h18v14H3z M9 5v14',
   menu: 'M3 5h18M3 12h18M3 19h18',
@@ -95,15 +100,70 @@ function notify(msg) {
   toastTimer = setTimeout(() => ($('#toast').hidden = true), 3800);
 }
 function report(error) {
+  if (leaving || error.message === expiredMessage) return;
   if (dialog.open) {
     $('#error').hidden = false;
     $('#error').textContent = error.message;
   } else notify(error.message);
 }
+async function expired() {
+  if (leaving) return;
+  leaving = true;
+  clearTimeout(idleTimer);
+  const changes = dialog.open && pending ? differences(state.draft, pending) : [];
+  const login = new URL('?expired=1', panel);
+  if (changes.length) {
+    try {
+      form.inert = true;
+      await keep({ changes, editor, page: route.path });
+    } catch {
+      // Do not navigate away from the only copy when storage is disabled/full.
+      form.inert = false;
+      leaving = false;
+      const link = el('a', 'Войти в другой вкладке');
+      link.href = login.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      $('#error').hidden = false;
+      $('#error').replaceChildren(expiredMessage + '. Хранилище браузера недоступно. Скопируйте правки перед обновлением страницы. ', link);
+      return;
+    }
+  }
+  document.body.inert = true;
+  document.body.classList.add('leaving');
+  setTimeout(() => location.replace(login.href), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160);
+}
+function scheduleProbe(seconds) {
+  clearTimeout(idleTimer);
+  if (!leaving) idleTimer = setTimeout(probe, Math.max(1, seconds) * 1000);
+}
+async function probe() {
+  if (leaving || probing) return;
+  probing = true;
+  try {
+    const { remaining } = await request('session');
+    scheduleProbe(remaining);
+  } catch {
+    if (!leaving) scheduleProbe(30);
+  } finally {
+    probing = false;
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state) probe();
+});
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) probe();
+});
+function checkMedia(event) {
+  const url = event.target.currentSrc || event.target.src;
+  if (typeof url === 'string' && url.startsWith(panel.href)) probe();
+}
+document.addEventListener('error', checkMedia, true);
 async function request(action, payload) {
   const multipart = payload instanceof FormData;
   const response = await fetch(
-    '/admin/' + action,
+    new URL(action, panel),
     payload === undefined
       ? {}
       : {
@@ -115,9 +175,14 @@ async function request(action, payload) {
           body: multipart ? payload : JSON.stringify(payload),
         },
   );
+  if (response.status === 401 || response.status === 403) {
+    await expired();
+    throw Error(expiredMessage);
+  }
+  if (action !== 'session' && response.ok) scheduleProbe(timeout);
+  if (!response.headers.get('Content-Type')?.includes('application/json'))
+    throw Error('Редактор временно недоступен. Повторите попытку.');
   const result = await response.json();
-  if (response.status === 401)
-    throw Error('Сессия истекла. Скопируйте несохранённые правки и обновите страницу для входа.');
   if (response.status === 422 && result.error?.startsWith('{')) {
     const key = Object.keys(JSON.parse(result.error))[0].replace(/^\//, '').replaceAll('/', '.');
     const el = form.elements.namedItem(key);
@@ -188,6 +253,10 @@ function navigate(page, hash = '', keep = false, reveal = '') {
   if (route.id) $('#pages details').open = true;
   frame.onload = () => {
     const current = frame.contentDocument?.location;
+    const status = frame.contentDocument?.defaultView?.performance.getEntriesByType('navigation')[0]?.responseStatus;
+    if (status === 401 || status === 403 || frame.contentDocument?.querySelector('meta[name="session-expired"]'))
+      return expired();
+    frame.contentDocument?.addEventListener('error', checkMedia, true);
     const fallback = state.routes.find((r) => r.path === current?.pathname);
     if (fallback) return navigate(fallback, current.hash);
     if (
@@ -214,7 +283,7 @@ function navigate(page, hash = '', keep = false, reveal = '') {
     doc.fonts.ready.then(restore);
   };
   const query = new URLSearchParams({ path: page.path, mode, revision: state.draft.revision });
-  frame.contentWindow.location.replace('/admin/preview?' + query);
+  frame.contentWindow.location.replace(new URL('preview?' + query, panel).href);
 }
 function sidebar() {
   const group = el('details'),
@@ -256,7 +325,7 @@ function differences(before, after, path = '') {
     path &&
     ((Array.isArray(after) && (path.endsWith('.photos') || path.endsWith('.documents'))) ||
       after?.assetId ||
-      typeof after !== 'object')
+      after === null || typeof after !== 'object')
   ) {
     return [{ path, before, after }];
   }
@@ -283,7 +352,8 @@ async function commit(action, data, message, reveal = '') {
   notify(message);
 }
 function open(title, save, apply = 'Применить', cls = '') {
-  pending = structuredClone(state.draft);
+  pending = restored ?? structuredClone(state.draft);
+  restored = null;
   dialog.className = cls;
   dialog.removeAttribute('style');
   form.removeAttribute('style');
@@ -313,15 +383,18 @@ function cancel() {
     dialog.close();
 }
 $('#close').onclick = $('#cancel').onclick = cancel;
+dialog.addEventListener('close', () => {
+  if (!leaving) forget();
+});
 dialog.oncancel = (event) => {
   event.preventDefault();
   cancel();
 };
 window.addEventListener('beforeunload', (event) => {
-  if (dialog.open && differences(state.draft, pending).length) event.preventDefault();
+  if (!leaving && dialog.open && differences(state.draft, pending).length) event.preventDefault();
 });
 function input(container, label, path, options = {}) {
-  const value = get(pending, path);
+  const value = get(pending, path) ?? NaN;
   const box = el('label', label);
   const multiline = options.rows || (typeof value === 'string' && value.length > 72);
   const tag = options.choices ? 'select' : multiline ? 'textarea' : 'input';
@@ -426,7 +499,7 @@ function reorder(row, list, idx, draw, canRemove = true) {
     );
 }
 function imageUrl(id) {
-  return state.images[id] || '/admin/thumb/' + id;
+  return state.images[id] || './thumb/' + id;
 }
 const formats = 'image/jpeg,image/png,image/webp';
 function gallery(path, multiple) {
@@ -538,6 +611,7 @@ function documentCard(path) {
   function draw() {
     const doc = docs[i],
       root = 'informationPage.documents.' + i;
+    editor.path = root;
     const policy = doc.id === 'privacy-policy';
     fields.replaceChildren();
     const row = el('div', '', 'row');
@@ -553,9 +627,9 @@ function documentCard(path) {
     );
     fields.append(row);
     const link = el('a', 'Открыть PDF');
-    link.href = '/admin/pdf/' + doc.pdfId;
+    link.href = './pdf/' + doc.pdfId;
     link.target = '_blank';
-    link.rel = 'noopener';
+    link.rel = 'noopener noreferrer';
     const actions = el('div', '', 'row');
     actions.append(
       link,
@@ -565,7 +639,7 @@ function documentCard(path) {
         false,
         async ([file]) => {
           doc.pdfId = await upload(file, 'pdf');
-          link.href = '/admin/pdf/' + doc.pdfId;
+          link.href = './pdf/' + doc.pdfId;
           link.textContent = 'Открыть новый PDF';
         },
         'outline',
@@ -606,6 +680,7 @@ function documentCard(path) {
           () => {
             if (!confirm('Убрать «' + doc.title + '» из черновика?')) return;
             docs.splice(i, 1);
+            editor.removal = true;
             fields.replaceChildren(
               el(
                 'p',
@@ -672,12 +747,13 @@ function seo() {
   const searchTab = button('Поиск и вкладка', () => draw(false), 'search');
   const socialTab = button('Социальные сети', () => draw(true), 'external');
   tabs.append(searchTab, socialTab);
-  const brandUrl = (role, id) => '/admin/brand/' + role + '/' + id;
+  const brandUrl = (role, id) => './brand/' + role + '/' + id;
   function draw(social) {
     if (!form.reportValidity()) return;
     fields.scrollTop = 0;
     searchTab.ariaPressed = String(!social);
     socialTab.ariaPressed = String(social);
+    editor.social = social;
     controls.replaceChildren();
     sample.replaceChildren(el('h3', social ? 'Ссылка в сообщении' : 'Вкладка браузера'));
     const path = root + '.seo.';
@@ -792,7 +868,7 @@ function seo() {
     refreshImage();
     refreshText();
   }
-  draw(false);
+  draw(!!editor.social);
 }
 function baseSettings() {
   open('Настройки базы');
@@ -886,6 +962,7 @@ function technical() {
         item.tab.ariaPressed = String(item.area === area);
       });
       fields.scrollTop = 0;
+      editor.tab = name;
     });
     items.push({ tab, area });
     tabs.append(tab);
@@ -936,7 +1013,7 @@ function technical() {
     box.append(area);
     return { box, area, name, key };
   });
-  items[0].tab.click();
+  (items.find((item) => item.tab.textContent === editor.tab) ?? items[0]).tab.click();
   request('technical?path=' + encodeURIComponent(route.path))
     .then((result) => {
       for (const { box, area, name, key } of generated) {
@@ -955,7 +1032,7 @@ function technical() {
         if (state.published && key !== 'schema') {
           const link = el('a', 'Открыть на сайте');
           link.href = '/' + name;
-          link.rel = 'noopener';
+          link.rel = 'noopener noreferrer';
           link.target = '_blank';
           row.append(link);
         }
@@ -965,6 +1042,7 @@ function technical() {
     .catch((error) => generated.forEach(({ area }) => (area.placeholder = error.message)));
 }
 function edit(type, path, rect) {
+  editor = { type, path };
   if (type === 'gallery' || type === 'image') return gallery(path, type === 'gallery');
   if (type === 'documents') return documentCard(path);
   if (type === 'yandex') {
@@ -1016,6 +1094,11 @@ function edit(type, path, rect) {
       fields.append(el('small', '[minPrice] подставляет минимальную цену.'));
   }
   const bounds = frame.getBoundingClientRect();
+  if (!rect) {
+    dialog.classList.remove('inline');
+    fields.querySelector('input,textarea')?.focus();
+    return;
+  }
   const x = bounds.left + rect.left * scale;
   const y = bounds.top + rect.top * scale;
   const w = dialog.offsetWidth,
@@ -1035,7 +1118,8 @@ function history() {
   for (const [i, entry] of state.history.entries()) {
     const row = el('div', '', 'box');
     const stamp = new Date(entry.date).toLocaleString('ru-RU');
-    row.append(el('strong', 'Версия ' + entry.revision + (i ? '' : ' · На сайте')), el('p', stamp));
+    const label = 'Версия ' + entry.revision + (entry.rebuilt ? ' · Пересборка' : '') + (i ? '' : ' · На сайте');
+    row.append(el('strong', label), el('p', stamp));
     const restore = button(
       'Восстановить в черновик',
       () => {
@@ -1200,7 +1284,7 @@ function review() {
         if (!id) line.append(el('p', 'По умолчанию'));
         else {
           const img = el('img');
-          img.src = '/admin/brand/' + role + '/' + id;
+          img.src = './brand/' + role + '/' + id;
           img.alt = 'Изображение';
           img.style.objectFit = 'contain';
           line.append(img);
@@ -1216,6 +1300,7 @@ for (const b of document.querySelectorAll('[data-action]'))
   b.onclick = () => {
     if (!state) return;
     hideMobile();
+    editor = { action: b.dataset.action };
     actions[b.dataset.action]();
   };
 $('#publish').onclick = $('#changes').onclick = () => {
@@ -1224,12 +1309,58 @@ $('#publish').onclick = $('#changes').onclick = () => {
 $('#logout').onclick = () =>
   busy(async () => {
     await request('logout', {});
-    location.reload();
+    forget();
+    location.replace(panel.href);
   });
+
+function reopen(saved) {
+  if (!saved) return;
+  const draft = structuredClone(state.draft);
+  const conflicts = [];
+  const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+  let changed = false;
+  for (const change of saved.changes) {
+    const { path, before, after } = change;
+    let current = draft;
+    for (const key of path.split('.')) {
+      if (!current || !Object.hasOwn(current, key) || key === '__proto__') throw Error('Форма изменилась.');
+      current = current[key];
+    }
+    if (same(current, after)) continue;
+    if (!same(current, before)) conflicts.push(change);
+    else set(draft, path, after);
+    changed = true;
+  }
+  if (!changed) {
+    forget();
+    return notify('Эти изменения уже сохранены.');
+  }
+  if (conflicts.length) {
+    open('Черновик изменён в другой вкладке', null, '');
+    fields.append(el('p', 'Скопируйте нужные правки перед закрытием. Серверный черновик не изменён.'));
+    for (const { path, after } of saved.changes) {
+      const value = el('textarea');
+      value.readOnly = true;
+      value.value = typeof after === 'object' ? JSON.stringify(after, null, 2) : String(after);
+      fields.append(el('strong', describe(path)), value);
+    }
+    return;
+  }
+  restored = draft;
+  editor = saved.editor;
+  if (editor.removal) {
+    open('Удаление документа', null, 'Убрать из черновика');
+    fields.append(el('p', 'Карточка будет удалена из черновика после применения.'));
+  } else if (editor.action) actions[editor.action]();
+  else edit(editor.type, editor.path);
+  fields.prepend(el('p', 'Восстановлены несохранённые правки. Проверьте их перед применением.', 'expiry'));
+}
 try {
   refresh(await request('state'));
   sidebar();
-  navigate(state.routes[0]);
+  const saved = await recover().catch((error) => { report(error); return null; });
+  navigate(state.routes.find((page) => page.path === saved?.page) ?? state.routes[0]);
+  reopen(saved);
 } catch (error) {
   report(error);
 }

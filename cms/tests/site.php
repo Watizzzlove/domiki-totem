@@ -69,7 +69,7 @@ $draft['cultureAndRules']['rules'][1]['body'] = 'Обновлённые усло
 $draft['territoryPage']['seo']['title'] = 'Сосновый бор';
 $draft['territoryPage']['elementsSection']['elements'][0]['photos'] = [];
 $draft['territoryMap']['legendItems'][4]['popupSummary'] = 'Описание бассейна';
-$draft['technical'] = ['robots' => "User-agent: *\nDisallow: /admin/", 'llms' => '# База ТОТЕМ'];
+$draft['technical'] = ['robots' => "User-agent: *\nAllow: /", 'llms' => '# База ТОТЕМ'];
 $docs = &$draft['informationPage']['documents'];
 $docs[1]['pdfId'] = $cms->media->importPdf("$build/astro/documents/privacy-policy.pdf");
 $docs[] = ['id' => 'new-test', 'title' => 'Новый документ'] + $docs[0];
@@ -130,3 +130,5 @@ check($cms->current() === $next, 'Restore must leave guests on the latest releas
 check($cms->draft()['technical'] === $state['draft']['technical'], 'Snapshot restore');
 check(count($cms->state()['history']) === 3, 'History must contain only successful publications');
 echo "PASS history and restore to draft\n";
+
+require __DIR__ . '/controls.php';

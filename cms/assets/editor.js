@@ -46,7 +46,7 @@ export function attachEditor(frame, mode, routes, navigate, edit, icon, docCount
 
   const style = doc.createElement('link');
   style.rel = 'stylesheet';
-  style.href = '/admin/edit.css';
+  style.href = new URL('./edit.css', import.meta.url).href;
   doc.head.append(style);
   doc.addEventListener('submit', (event) => event.preventDefault(), true);
   doc.querySelectorAll('[data-rule-item]').forEach((item) => {

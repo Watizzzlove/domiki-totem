@@ -10,7 +10,7 @@
     "build:cms": "astro check && node scripts/export-cms.mjs",
     "cms": "php cms/cli.php init && php -d upload_max_filesize=20M -d post_max_size=24M -d memory_limit=384M -S 127.0.0.1:8787 -t cms/public cms/router.php",
     "build:prototype": "astro check && node scripts/export-cms.mjs",
-    "test:cms": "php cms/tests/site.php",
+    "test:cms": "php cms/tests/site.php && node --test cms/tests/recovery.mjs",
     "test:prototype": "php cms/tests/prototype.php",
     "preview": "astro preview"
   },

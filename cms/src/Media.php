@@ -19,10 +19,20 @@ final class Media
 
     private array $pdfs = [];
 
-    public function __construct(private string $storage, private string $assets) {}
+    public function __construct(private string $storage, private string $assets, private string $panel) {}
+
+    private static function checkId(string $id): void
+    {
+        if (!preg_match('/^[a-f0-9]{64}$/D', $id)) {
+            throw new \InvalidArgumentException('Некорректный идентификатор файла.');
+        }
+    }
 
     public function registerPdf(string $url): string
     {
+        if (!preg_match('~^/documents/[a-zA-Z0-9_-]+\.pdf$~D', $url)) {
+            throw new RuntimeException('Invalid source document');
+        }
         $id = hash('sha256', $url);
         $this->pdfs[$id] = $url;
         return $id;
@@ -31,7 +41,8 @@ final class Media
     public function importPdf(string $file): string
     {
         if (!is_file($file) || filesize($file) > 20 * 1024 * 1024 || mime_content_type($file) !== 'application/pdf'
-            || file_get_contents($file, false, null, 0, 5) !== '%PDF-') {
+            || !preg_match('/^%PDF-(?:1\.[0-7]|2\.0)[\r\n]/', file_get_contents($file, false, null, 0, 10))
+            || !preg_match('/%%EOF\s*$/D', file_get_contents($file, false, null, max(0, filesize($file) - 1024)))) {
             throw new \InvalidArgumentException('Выберите PDF размером до 20 МБ.');
         }
         $id = hash_file('sha256', $file);
@@ -51,18 +62,19 @@ final class Media
 
     public function pdfUrl(string $id): string
     {
+        self::checkId($id);
         return $this->pdfs[$id] ?? "/documents/$id.pdf";
     }
 
     public function pdf(string $id, string $public): string
     {
         $url = $this->pdfUrl($id);
-        $source = isset($this->pdfs[$id]) ? $this->assets . $url : $this->storage . "/pdf/$id.pdf";
+        $source = $this->privatePdf($id);
         if (!is_file($source)) {
             throw new RuntimeException('Не найден PDF документа.');
         }
         if ($public === '') {
-            return '/admin/pdf/' . $id;
+            return $this->panel . 'pdf/' . $id;
         }
         if (!is_file($public . $url) && !copy($source, $public . $url)) {
             throw new RuntimeException('Cannot publish PDF');
@@ -72,6 +84,7 @@ final class Media
 
     public function privatePdf(string $id): string
     {
+        self::checkId($id);
         return isset($this->pdfs[$id]) ? $this->assets . $this->pdfs[$id] : $this->storage . "/pdf/$id.pdf";
     }
 
@@ -84,6 +97,11 @@ final class Media
     public function register(array $image, array $smaller = []): array
     {
         $paths = [...$smaller, $image['src']];
+        foreach ($paths as $path) {
+            if (!preg_match('~^/assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.webp$~D', $path)) {
+                throw new RuntimeException('Invalid source image');
+            }
+        }
         $key = hash('sha256', implode('|', $paths));
         $this->originals[$key] = $paths;
         return ['assetId' => $key, 'alt' => $image['alt']];
@@ -134,6 +152,10 @@ final class Media
 
     public function brandFile(string $role, string $hash): string
     {
+        self::checkId($hash);
+        if (!isset(self::BRAND_FILES[$role])) {
+            throw new \InvalidArgumentException('Неизвестный тип изображения.');
+        }
         $ext = self::BRAND_FILES[$role][2];
         return $this->storage . "/brand/$role-$hash.$ext";
     }
@@ -145,7 +167,7 @@ final class Media
             throw new \InvalidArgumentException('Загрузите изображение заново.');
         }
         if ($public === '') {
-            return "/admin/brand/$role/$hash";
+            return $this->panel . "brand/$role/$hash";
         }
         $url = '/assets/brand/' . basename($source);
         if (!is_file($public . $url) && !copy($source, $public . $url)) {
@@ -159,14 +181,16 @@ final class Media
     {
         $widths = self::WIDTHS[$role] ?? [];
         if (!$widths && !isset(self::BRAND_FILES[$role])) {
-            throw new RuntimeException('Unknown image role');
+            throw new \InvalidArgumentException('Неизвестный тип изображения.');
         }
         if (!is_file($file) || filesize($file) > 20 * 1024 * 1024) {
-            throw new RuntimeException('Image missing or larger than 20 MiB');
+            throw new \InvalidArgumentException('Выберите изображение до 20 МБ.');
         }
         $info = @getimagesize($file);
-        if (!$info || $info[0] * $info[1] > 24000000 || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) {
-            throw new RuntimeException('Expected a JPEG, PNG or WebP up to 24 MP');
+        if (!$info || min($info[0], $info[1]) < 1 || $info[0] * $info[1] > 24000000
+            || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)
+            || mime_content_type($file) !== image_type_to_mime_type($info[2])) {
+            throw new \InvalidArgumentException('Выберите JPEG, PNG или WebP до 24 Мп.');
         }
         $format = isset(self::BRAND_FILES[$role]) ? 'brand-v1' : 'webp-v1';
         $hash = hash('sha256', "$format|$role|" . hash_file('sha256', $file));
@@ -175,8 +199,8 @@ final class Media
             return $hash;
         }
         $source = @imagecreatefromstring(file_get_contents($file));
-        if (!$source) {
-            throw new RuntimeException('Unreadable image');
+        if (!$source || imagesx($source) !== $info[0] || imagesy($source) !== $info[1]) {
+            throw new \InvalidArgumentException('Не удалось прочитать изображение.');
         }
         if ($info[2] === IMAGETYPE_JPEG && function_exists('exif_read_data')) {
             $orientation = (@exif_read_data($file))['Orientation'] ?? 1;
@@ -223,6 +247,7 @@ final class Media
     public function resolve(array $reference, string $public): array
     {
         $id = $reference['assetId'];
+        self::checkId($id);
         $variants = [];
         if (isset($this->originals[$id])) {
             $paths = $this->originals[$id];
@@ -231,8 +256,11 @@ final class Media
             $dest = "$public/uploads/$id";
             foreach (glob($this->storage . "/media/$id/*.webp") as $file) {
                 $name = basename($file);
+                if (!preg_match('/^[0-9]+\.webp$/D', $name) || is_link($file)) {
+                    throw new RuntimeException('Invalid media variant');
+                }
                 if ($public === '') {
-                    $paths[] = "/admin/media/$id/$name";
+                    $paths[] = $this->panel . "media/$id/$name";
                     continue;
                 }
                 $paths[] = "/uploads/$id/$name";
@@ -246,7 +274,8 @@ final class Media
         }
         foreach ($paths as $path) {
             if ($public === '') {
-                $file = str_starts_with($path, '/admin/') ? $this->storage . substr($path, 6) : $this->assets . $path;
+                $file = str_starts_with($path, $this->panel)
+                    ? $this->storage . '/' . substr($path, strlen($this->panel)) : $this->assets . $path;
             } else {
                 $file = $public . $path;
             }

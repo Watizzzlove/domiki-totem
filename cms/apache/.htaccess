@@ -1,0 +1,14 @@
+# Root of the static release only. Keep the application and its storage outside this tree.
+Options -Indexes -Includes -ExecCGI -MultiViews
+DirectoryIndex index.html
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+AddType text/plain .txt
+AddCharset UTF-8 .txt
+
+RewriteEngine On
+RewriteRule "(^|/)(?:\.|cms(?:/|$)|vendor(?:/|$)|storage(?:/|$)|src(?:/|$)|templates(?:/|$)|releases(?:/|$)|previews(?:/|$)|backups?(?:/|$)|logs?(?:/|$))" - [F,NC]
+<FilesMatch "(?i)(^\.|\.(?:php[0-9]*|phtml|pht|phar|phps|cgi|pl|py|sh|shtml|twig|inc|ini|env|json|lock|log|sql|bak|backup|zip|gz|tar|tmp|hash|path|map)(?:\.|$)|~$)">
+    Require all denied
+</FilesMatch>

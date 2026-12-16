@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf" content="<?= $csrf ?>">
+  <meta name="idle-timeout" content="<?= \Totem\Panel::ttl() ?>">
   <title>ТОТЕМ · Редактор сайта</title>
-  <link rel="stylesheet" href="/admin/admin.css">
-  <script type="module" src="/admin/admin.js"></script>
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.js"></script>
 </head>
 <body class="admin">
   <header>
@@ -20,7 +21,7 @@
       <button data-icon="eye" data-mode="preview" aria-pressed="false">Просмотр</button>
     </div>
     <div class="utilities">
-      <a href="/" title="Открыть сайт" target="_blank" rel="noopener" data-icon="external"><span>Открыть сайт</span></a>
+      <a href="/" title="Открыть сайт" target="_blank" rel="noopener noreferrer" data-icon="external"><span>Открыть сайт</span></a>
       <button id="logout" data-icon="logout" title="Выйти" aria-label="Выйти"></button>
     </div>
   </header>

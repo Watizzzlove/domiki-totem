@@ -27,6 +27,17 @@ final class Renderer
         if (count($this->routes) !== 7 || count(array_unique(array_column($this->routes, 'path'))) !== 7) {
             throw new RuntimeException('Unexpected route manifest');
         }
+        foreach ($this->routes as $route) {
+            $expected = match ($route['template']) {
+                'home' => '/',
+                'territory', 'information' => '/' . $route['template'] . '/',
+                'cabin' => preg_match('~^/domiki/[a-z0-9-]+/$~D', $route['path']) ? $route['path'] : null,
+                default => null,
+            };
+            if (!$expected || $route['path'] !== $expected) {
+                throw new RuntimeException('Invalid route in manifest');
+            }
+        }
         $this->content = new Content($base, $media);
     }
 

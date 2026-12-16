@@ -16,7 +16,7 @@ final class Publisher
         if (!is_dir($storage) && !mkdir($storage, 0700, true)) {
             throw new RuntimeException("Cannot create $storage");
         }
-        $this->media = new Media($storage, "$build/astro");
+        $this->media = new Media($storage, "$build/astro", Panel::path($storage));
         $this->renderer = new Renderer("$build/templates", $this->media, $origin);
         $this->draftFile = "$storage/draft.json";
         $this->locked(function () {
@@ -63,6 +63,7 @@ final class Publisher
                 throw new RuntimeException('Stale draft revision');
             }
             $this->renderer->content->view($data, '');
+            StaticRelease::checkText(json_encode($data, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), Panel::path($this->storage));
             $data['revision']++;
             $this->writeJson($this->draftFile, $data);
             return $data['revision'];
@@ -75,8 +76,17 @@ final class Publisher
         return is_file($path) ? json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR) : [];
     }
 
+    public static function releaseId(string $id): string
+    {
+        if (!preg_match('/^[1-9][0-9]*-[a-f0-9]{12}$/D', $id)) {
+            throw new \InvalidArgumentException('Некорректный номер публикации.');
+        }
+        return $id;
+    }
+
     private function snapshot(string $id): array
     {
+        self::releaseId($id);
         $file = $this->storage . "/releases/$id/published.json";
         return Content::upgrade(json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR));
     }
@@ -123,7 +133,7 @@ final class Publisher
         if (!is_file($file)) {
             throw new RuntimeException('No published release');
         }
-        $id = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR)['release'];
+        $id = self::releaseId($this->pointer()['release']);
         return $this->storage . "/releases/$id/public";
     }
 
@@ -133,6 +143,9 @@ final class Publisher
             throw new RuntimeException("Cannot create $to");
         }
         foreach (new \FilesystemIterator($from) as $entry) {
+            if ($entry->isLink() || !preg_match('/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$/D', $entry->getFilename())) {
+                throw new RuntimeException('Unexpected asset');
+            }
             $dest = $to . '/' . $entry->getFilename();
             if ($entry->isDir()) {
                 $this->copyAssets($entry->getPathname(), $dest);
@@ -151,27 +164,43 @@ final class Publisher
             if ($data['revision'] !== $revision) {
                 throw new RuntimeException('Stale publish revision');
             }
-            $id = $revision . '-' . bin2hex(random_bytes(6));
-            $folder = $this->storage . ($preview ? '/previews/' : '/releases/') . $id;
-            $public = "$folder/public";
-            if (!mkdir("$public/documents", 0755, true)) {
-                throw new RuntimeException('Cannot prepare release');
-            }
-            foreach (['_astro', 'assets', 'fonts'] as $dir) {
-                $this->copyAssets($this->build . "/astro/$dir", "$public/$dir");
-            }
-            $this->renderer->render($data, $public, $preview);
-            if (!$preview) {
-                $this->writeJson("$folder/published.json", $data);
-                $this->writeJson($this->storage . '/current.json', [
-                    'release' => $id, 'revision' => $revision,
-                    'history' => [
-                        ['release' => $id, 'revision' => $revision, 'date' => gmdate(DATE_ATOM)],
-                        ...($this->pointer()['history'] ?? []),
-                    ],
-                ]);
-            }
-            return $public;
+            return $this->buildRelease($data, $preview);
         });
+    }
+
+    // CLI maintenance: rebuild only the active snapshot, even when there are pending edits.
+    public function rebuild(): string
+    {
+        return $this->locked(function () {
+            $id = $this->pointer()['release'] ?? throw new RuntimeException('No published release');
+            return $this->buildRelease($this->snapshot($id), false, true);
+        });
+    }
+
+    private function buildRelease(array $data, bool $preview, bool $rebuilt = false): string
+    {
+        $revision = $data['revision'];
+        $id = $revision . '-' . bin2hex(random_bytes(6));
+        $folder = $this->storage . ($preview ? '/previews/' : '/releases/') . $id;
+        $public = "$folder/public";
+        if (!mkdir("$public/documents", 0755, true)) {
+            throw new RuntimeException('Cannot prepare release');
+        }
+        foreach (['_astro', 'assets', 'fonts'] as $dir) {
+            $this->copyAssets($this->build . "/astro/$dir", "$public/$dir");
+        }
+        $this->renderer->render($data, $public, $preview);
+        if (!$preview) {
+            StaticRelease::prepare($public, Panel::path($this->storage));
+            $this->writeJson("$folder/published.json", $data);
+            $this->writeJson($this->storage . '/current.json', [
+                'release' => $id, 'revision' => $revision,
+                'history' => [
+                    ['release' => $id, 'revision' => $revision, 'date' => gmdate(DATE_ATOM), 'rebuilt' => $rebuilt],
+                    ...($this->pointer()['history'] ?? []),
+                ],
+            ]);
+        }
+        return $public;
     }
 }

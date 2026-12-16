@@ -19,7 +19,7 @@ final class Content
         $data['revision'] = 1;
         $data['site'] += ['checkIn' => '14:00', 'checkOut' => '12:00', 'petsAllowed' => true];
         $data['technical'] = [
-            'robots' => "User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: https://domikitotem.ru/sitemap.xml\n",
+            'robots' => "User-agent: *\nAllow: /\nSitemap: https://domikitotem.ru/sitemap.xml\n",
             'llms' => "# База отдыха «ТОТЕМ»\n\n> Дивноморское, Краснодарский край\n\n"
                 . "- [Домики](https://domikitotem.ru/)\n- [Территория](https://domikitotem.ru/territory/)\n"
                 . "- [Контакты и документы](https://domikitotem.ru/information/)\n",
@@ -88,6 +88,9 @@ final class Content
     // Read old snapshots without rewriting their history or advancing the draft.
     public static function upgrade(array $data): array
     {
+        if (isset($data['technical']['robots'])) {
+            $data['technical']['robots'] = preg_replace('~^Disallow:[ \t]*/admin/[ \t]*(?:\r?\n|$)~mi', '', $data['technical']['robots']);
+        }
         if (($data['schemaVersion'] ?? null) !== 2) {
             return $data;
         }
@@ -123,10 +126,20 @@ final class Content
 
     public function validate(array $data): void
     {
+        array_walk_recursive($data, static function ($value): void {
+            if (is_string($value) && preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', $value)) {
+                throw new InvalidArgumentException('Удалите непечатаемые символы из текста.');
+            }
+        });
         $object = json_decode(json_encode($data, JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR);
         $check = (new Validator())->validate($object, $this->schema);
         if (!$check->isValid()) {
             throw new InvalidArgumentException(json_encode((new ErrorFormatter())->format($check->error()), JSON_UNESCAPED_UNICODE));
+        }
+        foreach ($data['technical'] as $value) {
+            if (strlen($value) > 65536) {
+                throw new InvalidArgumentException('Размер технического файла превышает 64 КБ.');
+            }
         }
         $this->sameKeys($this->seed['cabins'], $data['cabins']);
         foreach ($data['cabins'] as $id => $cabin) {

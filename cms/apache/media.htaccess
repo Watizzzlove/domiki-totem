@@ -1,0 +1,6 @@
+# Inherited by image variants. Only single-extension public media are served.
+Options -Indexes -ExecCGI -Includes -MultiViews
+SetHandler default-handler
+<FilesMatch "^(?![A-Za-z0-9_-]+\.(?:webp|png|jpg|svg|pdf)$)">
+    Require all denied
+</FilesMatch>

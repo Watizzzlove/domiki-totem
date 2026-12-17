@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -20,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -31,7 +31,11 @@ jobs:
         run: npm ci
 
       - name: Build static site
-        run: npm run build
+        env:
+          TOTEM_BNOVO_JSON: ${{ secrets.TOTEM_BNOVO_JSON }}
+        run: |
+          npm run build
+          npm run check:bnovo
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -40,6 +44,9 @@ jobs:
 
   deploy:
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages

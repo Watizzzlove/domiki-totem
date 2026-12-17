@@ -923,14 +923,29 @@ function booking() {
   );
   group('Модуль', 'booking.bnovo', {
     enabled: 'Включить переход в Bnovo',
-    uid: ['ID модуля (UID)', { optional: true }],
+    bookingBaseUrl: ['Базовый адрес Bnovo (HTTPS, без пути и параметров)', { type: 'url', optional: true }],
+    uid: ['UID модуля (UUID)', { optional: true }],
     lang: ['Язык', { choices: { ru: 'Русский', en: 'Английский' } }],
     openInNewTab: 'Открывать в новой вкладке',
   });
+  fields.append(el('p', 'После публикации UID и ID видны гостям в ссылках. Не вводите ключи API или пароли.'));
   fields.append(el('h3', 'ID категорий номеров'));
-  state.routes
+  const rooms = state.routes
     .filter((p) => p.id)
-    .forEach((p) => input(fields, pageName(p), 'cabins.' + p.id + '.bnovoRoomId', { optional: true }));
+    .map((p) => input(fields, pageName(p), 'cabins.' + p.id + '.bnovoRoomId', { optional: true }));
+  for (const room of rooms) {
+    room.inputMode = 'numeric';
+    room.pattern = '[1-9][0-9]{0,9}';
+    room.title = 'От 1 до 10 цифр, без нуля в начале';
+  }
+  const moduleField = (name) => form.elements.namedItem('booking.bnovo.' + name);
+  const enabled = moduleField('enabled');
+  const required = [...rooms, moduleField('uid'), moduleField('bookingBaseUrl')];
+  const requireSettings = () => {
+    for (const item of required) item.required = enabled.checked;
+  };
+  enabled.addEventListener('change', requireSettings);
+  requireSettings();
   group('Гости', 'booking.limits', {
     minAdults: 'Минимум взрослых',
     defaultAdults: 'Взрослых по умолчанию',
@@ -1219,6 +1234,7 @@ function describe(path) {
     robots: 'robots.txt',
     llms: 'llms.txt',
     uid: 'ID модуля',
+    bookingBaseUrl: 'Базовый адрес Bnovo',
     enabled: 'Переход в Bnovo',
     bnovoRoomId: 'ID категории',
     lang: 'Язык',

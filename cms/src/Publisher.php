@@ -20,6 +20,11 @@ final class Publisher
         $this->renderer = new Renderer("$build/templates", $this->media, $origin);
         $this->draftFile = "$storage/draft.json";
         $this->locked(function () {
+            // Defence in depth if an Apache alias ever points at the private storage.
+            $deny = $this->storage . '/.htaccess';
+            if (!file_exists($deny) && !copy(dirname(__DIR__) . '/public/.htaccess', $deny)) {
+                throw new RuntimeException('Cannot protect CMS storage');
+            }
             if (!file_exists($this->draftFile)) {
                 $seed = $this->renderer->content->seed();
                 $this->renderer->content->validate($seed);

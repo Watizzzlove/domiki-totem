@@ -23,6 +23,7 @@ check($login->attempt('one', $denied, 1005) === -1, 'Reset after success');
 echo "PASS sign-in limiter, expiry and independent counters\n";
 
 $panel = Panel::path($store);
+check(trim(file_get_contents("$store/.htaccess")) === 'Require all denied', 'Private storage Apache protection');
 check($panel !== '/admin/' && $panel === Panel::path($store), 'Stable private route');
 $options = Panel::cookieOptions($panel, ['HTTPS' => 'on', 'SERVER_PORT' => 8443]);
 check($options['cookie_path'] === $panel && $options['cookie_httponly'] && $options['cookie_secure']

@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "required": ["schemaVersion","revision","site","booking","cultureAndRules","homePage","cabins","territoryPage","informationPage","territoryMap","technical"],
   "properties": {
-    "schemaVersion": {"const":3},
+    "schemaVersion": {"const":4},
     "revision": {"type":"integer","minimum":1},
     "site": {
       "type": "object",
@@ -100,10 +100,11 @@
         "bnovo": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["enabled","uid","lang","openInNewTab"],
+          "required": ["enabled","bookingBaseUrl","uid","lang","openInNewTab"],
           "properties": {
             "enabled": {"type":"boolean"},
-            "uid": {"type":"string","maxLength":100,"pattern":"^[a-zA-Z0-9_-]*$"},
+            "bookingBaseUrl": {"type":"string","enum":["","https://reservationsteps.ru","https://reservationsteps.ru/"]},
+            "uid": {"type":"string","maxLength":36,"pattern":"^(?:[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[1-8][a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12})?(?![\\s\\S])"},
             "lang": {"enum":["ru","en"]},
             "openInNewTab": {"type":"boolean"}
           }
@@ -374,7 +375,7 @@
         "roomsSectionDescription": {"$ref":"#/$defs/copy"},
         "cardImage": {"$ref":"#/$defs/image"},
         "heroImage": {"$ref":"#/$defs/image"},
-        "bnovoRoomId": {"type":"string","maxLength":80,"pattern":"^[0-9]*$"},
+        "bnovoRoomId": {"type":"string","maxLength":10,"pattern":"^(?:[1-9][0-9]{0,9})?(?![\\s\\S])"},
         "priceFromRub": {"type":"integer","minimum":1,"maximum":9999999},
         "specsParts": {"type":"array","minItems":3,"maxItems":3,"items":{"$ref":"#/$defs/text"}},
         "rooms": {

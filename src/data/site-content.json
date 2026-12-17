@@ -99,7 +99,7 @@
     "bnovo": {
       "enabled": false,
       "uid": "",
-      "bookingBaseUrl": "https://reservationsteps.ru/rooms/index/",
+      "bookingBaseUrl": "",
       "lang": "ru",
       "openInNewTab": true
     },

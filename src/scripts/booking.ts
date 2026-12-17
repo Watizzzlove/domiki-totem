@@ -65,11 +65,25 @@ function sameDay(a: Date | null, b: Date | null): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
-function toIsoDate(d: Date): string {
+// Calendar cells represent civil dates in Divnomorskoye, even for a guest abroad.
+function propertyToday(): Date {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Moscow', day: 'numeric', month: 'numeric', year: 'numeric',
+  }).formatToParts(new Date());
+  const part = (type: string) => Number(parts.find(p => p.type === type)?.value);
+  return new Date(part('year'), part('month') - 1, part('day'));
+}
+
+function validDates(from?: Date | null, to?: Date | null): boolean {
+  return from instanceof Date && to instanceof Date && stripTime(from) >= propertyToday()
+    && stripTime(to) > stripTime(from) && to.getFullYear() <= 9999;
+}
+
+function toBookingDate(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
+  return `${day}-${m}-${y}`;
 }
 
 function formatShortDay(d: Date): string {
@@ -94,6 +108,10 @@ function formatGuestsSummary(adults: number, childrenCount: number): string {
   return `${adultsPart}, ${childrenPart}`;
 }
 
+const rules = import.meta.env.TOTEM_BNOVO_RULES;
+const uidPattern = new RegExp(rules.uid);
+const roomPattern = new RegExp(rules.room);
+
 export function buildBnovoUrl(params: {
   checkIn?: Date | null;
   checkOut?: Date | null;
@@ -101,28 +119,36 @@ export function buildBnovoUrl(params: {
   childrenAges?: Array<number | null>;
   onlyRooms?: string;
 }): string | null {
-  const data = getRuntimeContent();
-  const bnovo = data?.booking?.bnovo;
-  if (!bnovo?.enabled || !bnovo.uid?.trim()) return null;
+  const booking = getRuntimeContent()?.booking;
+  const bnovo = booking?.bnovo;
+  if (!params || !booking || bnovo?.enabled !== true || !rules.origins.includes(bnovo.bookingBaseUrl)
+    || !rules.languages.includes(bnovo.lang) || typeof bnovo.uid !== 'string'
+    || !bnovo.uid || !uidPattern.test(bnovo.uid)) return null;
 
-  const baseClean = (bnovo.bookingBaseUrl || 'https://reservationsteps.ru/rooms/index/').replace(/\/+$/, '');
-  const url = new URL(`${baseClean}/${encodeURIComponent(bnovo.uid.trim())}`);
-  if (params.checkIn) url.searchParams.set('dfrom', toIsoDate(params.checkIn));
-  if (params.checkOut) url.searchParams.set('dto', toIsoDate(params.checkOut));
-  if (params.adults) url.searchParams.set('adults', String(params.adults));
-  if (params.childrenAges && params.childrenAges.length > 0) {
-    url.searchParams.set('children', String(params.childrenAges.length));
-    const resolvedAges = params.childrenAges.filter((a): a is number => a !== null);
-    if (resolvedAges.length) {
-      url.searchParams.set('children_ages', resolvedAges.join(','));
+  const url = new URL('/rooms/index/' + bnovo.uid, bnovo.bookingBaseUrl);
+  const query = new URLSearchParams({ lang: bnovo.lang });
+  if ('onlyRooms' in params) {
+    const id = params.onlyRooms;
+    if (typeof id !== 'string' || !id || !roomPattern.test(id)) return null;
+    query.set('onlyrooms', id);
+  }
+  if ('checkIn' in params || 'checkOut' in params || 'adults' in params || 'childrenAges' in params) {
+    const { checkIn, checkOut, adults, childrenAges = [] } = params;
+    const n = booking.limits;
+    if (!checkIn || !checkOut || !validDates(checkIn, checkOut) || !n
+      || typeof adults !== 'number' || !Number.isInteger(adults) || adults < n.minAdults || adults > n.maxAdults
+      || !Array.isArray(childrenAges) || childrenAges.length > n.maxChildren
+      || adults + childrenAges.length > n.maxTotalGuests) return null;
+    for (const age of childrenAges) {
+      if (age === null || !Number.isInteger(age) || age < 0 || age > n.maxChildAge) return null;
     }
+    query.set('dfrom', toBookingDate(checkIn));
+    query.set('dto', toBookingDate(checkOut));
+    query.set('adults', String(adults));
+    // Bnovo expects a JSON array of ages, including zero for an infant.
+    query.set('children', JSON.stringify(childrenAges));
   }
-  if (params.onlyRooms?.trim()) {
-    url.searchParams.set('onlyrooms', params.onlyRooms.trim());
-  }
-  if (bnovo.lang) {
-    url.searchParams.set('lang', bnovo.lang);
-  }
+  url.search = query.toString();
   return url.toString();
 }
 
@@ -231,7 +257,7 @@ export function initBooking(): void {
   };
   const datesPlaceholder = data?.booking?.labels?.datesPlaceholder || 'Выбрать даты';
 
-  const today = stripTime(new Date());
+  let today = propertyToday();
 
   forms.forEach((form) => {
     const calState: CalendarState = {
@@ -324,6 +350,7 @@ export function initBooking(): void {
       if (next) {
         document.body.setAttribute('data-booking-popup-open', next);
         if (next === 'dates') {
+          today = propertyToday();
           if (!calState.checkIn) {
             calState.mode = 'checkIn';
           }
@@ -689,10 +716,19 @@ export function initBooking(): void {
     // Submit
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!calState.checkIn) {
+      if (!validDates(calState.checkIn, calState.checkOut)) {
+        calState.mode = !calState.checkIn || calState.checkIn < propertyToday() ? 'checkIn' : 'checkOut';
         setPopupOpen('dates');
+        (calState.mode === 'checkIn' ? tabCheckIn : tabCheckOut)?.focus({ preventScroll: true });
         datesTrigger.classList.add('is-attention');
         window.setTimeout(() => datesTrigger.classList.remove('is-attention'), 900);
+        return;
+      }
+      const missingAge = guestsState.childrenAges.indexOf(null);
+      if (missingAge !== -1) {
+        guestsState.expandedChildIdx = missingAge;
+        setPopupOpen('guests');
+        childrenAgesEl?.querySelector<HTMLButtonElement>('.child-age-chip')?.focus();
         return;
       }
       setPopupOpen(null);

@@ -350,6 +350,12 @@ export function priceLabel(cabin: CabinItem): string {
 
 function prepareContent(input: SiteContent): SiteContent {
   const data = prefixAssetPathsDeep(input);
+  const demo = import.meta.env.TOTEM_DEMO_BOOKING;
+  if (demo) {
+    data.booking.bnovo = demo.bnovo;
+    data.booking.limits = demo.limits;
+    for (const cabin of data.cabins) cabin.bnovoRoomId = demo.rooms[cabin.id];
+  }
   const minimum = money(Math.min(...data.cabins.map(c => c.priceFromRub)));
   data.homePage.seo.description = data.homePage.seo.description.replaceAll('[minPrice]', minimum);
   data.homePage.hero.descriptionLines[1] = data.homePage.hero.descriptionLines[1].replaceAll('[minPrice]', minimum);

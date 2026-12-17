@@ -15,7 +15,7 @@ final class Content
     public function __construct(private readonly array $base, private readonly Media $media)
     {
         $this->schema = json_decode(file_get_contents(__DIR__ . '/../content.schema.json'), false, 512, JSON_THROW_ON_ERROR);
-        $data = self::withBrandFields($base);
+        $data = self::upgrade(self::withBrandFields($base));
         $data['revision'] = 1;
         $data['site'] += ['checkIn' => '14:00', 'checkOut' => '12:00', 'petsAllowed' => true];
         $data['technical'] = [
@@ -91,10 +91,14 @@ final class Content
         if (isset($data['technical']['robots'])) {
             $data['technical']['robots'] = preg_replace('~^Disallow:[ \t]*/admin/[ \t]*(?:\r?\n|$)~mi', '', $data['technical']['robots']);
         }
-        if (($data['schemaVersion'] ?? null) !== 2) {
-            return $data;
+        if (($data['schemaVersion'] ?? null) === 2) {
+            $data = self::withBrandFields($data);
         }
-        return self::withBrandFields($data);
+        if (($data['schemaVersion'] ?? null) === 3) {
+            $data['booking']['bnovo']['bookingBaseUrl'] ??= '';
+            $data['schemaVersion'] = 4;
+        }
+        return $data;
     }
 
     private static function withBrandFields(array $data): array
@@ -134,7 +138,19 @@ final class Content
         $object = json_decode(json_encode($data, JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR);
         $check = (new Validator())->validate($object, $this->schema);
         if (!$check->isValid()) {
-            throw new InvalidArgumentException(json_encode((new ErrorFormatter())->format($check->error()), JSON_UNESCAPED_UNICODE));
+            $errors = (new ErrorFormatter())->format($check->error());
+            foreach (array_keys($errors) as $path) {
+                if ($path === '/booking/bnovo/bookingBaseUrl') {
+                    throw new InvalidArgumentException('Bnovo принимает только разрешённый адрес HTTPS без пути и параметров.');
+                }
+                if ($path === '/booking/bnovo/uid') {
+                    throw new InvalidArgumentException('Укажите UID модуля Bnovo в формате UUID.');
+                }
+                if (str_ends_with($path, '/bnovoRoomId')) {
+                    throw new InvalidArgumentException('ID категории Bnovo должен содержать от 1 до 10 цифр, без нуля в начале.');
+                }
+            }
+            throw new InvalidArgumentException(json_encode($errors, JSON_UNESCAPED_UNICODE));
         }
         foreach ($data['technical'] as $value) {
             if (strlen($value) > 65536) {
@@ -161,11 +177,15 @@ final class Content
         }
         $bnovo = $data['booking']['bnovo'];
         $n = $data['booking']['limits'];
-        if ($bnovo['enabled'] && !$bnovo['uid']) {
-            throw new InvalidArgumentException('Укажите ID модуля Bnovo или отключите бронирование.');
+        $ids = array_filter(array_column($data['cabins'], 'bnovoRoomId'), 'strlen');
+        if (count($ids) !== count(array_unique($ids))) {
+            throw new InvalidArgumentException('Каждому домику нужен свой ID категории Bnovo.');
+        }
+        if ($bnovo['enabled'] && (!$bnovo['bookingBaseUrl'] || !$bnovo['uid'] || count($ids) !== count($data['cabins']))) {
+            throw new InvalidArgumentException('Укажите адрес Bnovo, UID и все ID категорий или отключите бронирование.');
         }
         if ($n['minAdults'] > $n['defaultAdults'] || $n['defaultAdults'] > $n['maxAdults']
-            || $n['maxAdults'] > $n['maxTotalGuests'] || $n['maxChildren'] > $n['maxTotalGuests']) {
+            || $n['maxAdults'] > $n['maxTotalGuests'] || $n['maxChildren'] + $n['minAdults'] > $n['maxTotalGuests']) {
             throw new InvalidArgumentException('Проверьте ограничения числа гостей.');
         }
         foreach ($this->base['territoryMap']['legendItems'] as $i => $item) {
@@ -257,7 +277,13 @@ final class Content
         $site['phoneHref'] = 'tel:+' . preg_replace('/\D/', '', $site['phoneDisplay']);
         $site['hasMessengers'] = (bool) array_filter($site['messengers']);
         $site['yandex'] += $this->base['site']['yandex'];
-        $data['booking']['bnovo'] += $this->base['booking']['bnovo'];
+        // Keep disabled identifiers in the private draft and snapshots only.
+        if (!$data['booking']['bnovo']['enabled']) {
+            $data['booking']['bnovo']['uid'] = $data['booking']['bnovo']['bookingBaseUrl'] = '';
+            foreach (array_keys($data['cabins']) as $id) {
+                $data['cabins'][$id]['bnovoRoomId'] = '';
+            }
+        }
         $n = $data['booking']['limits']['defaultAdults'];
         $data['defaultGuests'] = $n . ($n % 10 === 1 && $n !== 11 ? ' взрослый' : ' взрослых');
         $age = $data['booking']['limits']['maxChildAge'];
